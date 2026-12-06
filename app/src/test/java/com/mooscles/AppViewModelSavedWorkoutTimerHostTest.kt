@@ -102,6 +102,27 @@ class AppViewModelSavedWorkoutTimerHostTest {
         assertEquals(before, runBlocking(Dispatchers.IO) { app.repository.workoutSet(saved.setId) })
     }
 
+    @Test fun savedTimeCommandsReportFailureAndLeaveActiveWorkoutAndTimerAlone() {
+        val saved = seedSaved()
+        val active = runBlocking(Dispatchers.IO) {
+            val id = app.repository.startEmpty("Active", now = 70_000)
+            id to app.repository.addWorkoutExercise(id, saved.exerciseId)
+        }
+        val model = model()
+        awaitUi(model) { !it.loading && it.active?.id == active.first }
+        model.startTimer("Active workout rest", 300, active.second)
+        awaitUi(model) { it.timer.running && it.timer.workoutExerciseId == active.second }
+        val beforeTimer = app.timer.state.value
+        val beforeActive = activeSnapshot(active.first)
+        model.updateSavedWorkoutEnd(saved.workoutId, 500)
+        model.updateSavedWorkoutEnd(saved.workoutId, 31_000)
+        awaitUi(model) { ui -> ui.history.any { it.id == saved.workoutId && it.endedAt == 31_000L } }
+        assertEquals(1, model.contentUi.value.subjectFailures[saved.workoutId])
+        assertEquals(saved.workoutId, model.contentUi.value.errorSubject)
+        assertEquals(beforeTimer, app.timer.state.value)
+        assertEquals(beforeActive, activeSnapshot(active.first))
+    }
+
     private fun activeSnapshot(id: String) = runBlocking(Dispatchers.IO) {
         val data = app.repository.snapshot()
         val entries = data.workoutExercises.filter { it.workoutId == id }

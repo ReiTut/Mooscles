@@ -202,6 +202,8 @@ interface MoosclesActions : UpdateActions, DataActions {
     fun saveCustomExercise(id: String?, name: String, muscle: String, equipment: String, convention: String)
     fun startWorkout(routineId: String?)
     fun renameWorkout(id: String, name: String)
+    fun updateSavedWorkoutStart(id: String, start: Long)
+    fun updateSavedWorkoutEnd(id: String, end: Long)
     fun addWorkoutExercise(workoutId: String, exerciseId: String)
     fun replaceWorkoutExercise(entryId: String, exerciseId: String)
     fun removeWorkoutExercise(entryId: String)

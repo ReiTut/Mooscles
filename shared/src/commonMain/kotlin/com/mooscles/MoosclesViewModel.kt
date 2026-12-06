@@ -237,6 +237,8 @@ abstract class MoosclesViewModel(
         }
     }
     override fun renameWorkout(id: String, name: String) = act { repo.renameWorkout(id, name) }
+    override fun updateSavedWorkoutStart(id: String, start: Long) = act(id) { repo.updateSavedWorkoutStart(id, start) }
+    override fun updateSavedWorkoutEnd(id: String, end: Long) = act(id) { repo.updateSavedWorkoutEnd(id, end) }
     override fun addWorkoutExercise(workoutId: String, exerciseId: String) = act(workoutId) { repo.addWorkoutExercise(workoutId, exerciseId, services.preferences.snapshot().defaultRestSeconds) }
     override fun replaceWorkoutExercise(entryId: String, exerciseId: String) = act { repo.replaceWorkoutExercise(entryId, exerciseId) }
     override fun removeWorkoutExercise(entryId: String) = act { repo.removeWorkoutExercise(entryId) }
