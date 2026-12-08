@@ -54,8 +54,7 @@ On macOS and Linux, run the scripts with PowerShell 7 (`pwsh ./build.ps1`). Rele
 
 ## Documentation
 
-- [Release notes](docs/superpowers/releases/v1.5.11.md) for the current release, 1.5.11 / Build 34
+- [Release notes](https://github.com/ReiTut/Mooscles/releases) for every release
 - [VERIFICATION.md](VERIFICATION.md): what each release was tested on, and what was not
 - [UPDATES.md](UPDATES.md): the update channel and the release procedure
-- [PERFORMANCE.md](PERFORMANCE.md) and [SHARING.md](SHARING.md)
-- [AGENTS.md](AGENTS.md): architecture, conventions and compatibility rules for contributors
+- [PERFORMANCE.md](PERFORMANCE.md): workout responsiveness measurements
