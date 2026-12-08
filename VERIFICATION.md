@@ -1,5 +1,15 @@
 # Verification — 2026-10-25
 
+## Release 1.5.12 / Build 35
+
+Exercises in the active workout can be dragged to a new place by the grip handle on their card, as in the routine editor. Move up and Move down left the workout's and the routine editor's exercise menus; screen readers keep all four moves on the handle, and the routine editor keeps Move to top and Move to bottom. The order is written with the existing repository reorder, so Room schema 7, the backup format and the DataStore keys are unchanged.
+
+The Windows workstation ran 1,370 Android host tests across the four modules (`:app` 578, `:shared` 325, `:designsystem` 126, `:screens` 341). The only failures were the 19 previously recorded Windows-only ones (`ExercisePhotoStoreHostTest` at API 26 and the temp-file rename in `RestTimerExerciseOwnershipPersistenceTest`). `SystemBarsThemeHostTest`, which had failed once under load, now waits for the app's dark theme and passed in the full run. Lint, the debug and Preview builds, and design-token validation passed.
+
+On an Android 15 emulator, the whole screens device suite passed (1,024 tests, 1 intentional skip) and the app device tests passed (27 tests, 3 intentional skips). In the real debug app, an exercise of an 80-exercise workout was dragged below the next one: the cards collapsed while dragging, the new order was shown on release and was still there after a force-stop, and the exercise menu showed five items.
+
+On a moto g05 with Android 15 in Brazilian Portuguese, the whole screens device suite ran: 1,017 of 1,024 passed, including the new drag, handle and menu tests. The 7 failures also fail on that phone with the previous `main`: four recreation tests that expect an English device language, `HistoryScreenTest.workoutListRestoresItsNonzeroOffsetAndNewSearchStillReturnsToTheTop`, `WorkoutAccessibilitySweepTest.recordToast` (the test process crashes) and the `ProgressIndexDeviceTimingTest` budget. The app device tests were not run on the phone, because they replace and uninstall the installed `com.mooscles`; the Preview build was installed beside it instead. Dragging by hand on the phone was left to the owner. Release checks use Build 35, the original Android signing certificate and application ID `com.mooscles`.
+
 ## Release 1.5.11 / Build 34
 
 The Windows workstation ran 1,370 Android host tests across the four modules (`:app` 578, `:shared` 325, `:designsystem` 126, `:screens` 341). The only failures were the 19 previously recorded Windows-only ones: `ExercisePhotoStoreHostTest` at API 26 and the temp-file rename in `RestTimerExerciseOwnershipPersistenceTest`. Lint, the debug and Preview builds, and design-token validation passed. Six host tests that covered the removed First-record split were retired, so `MIN_HOST_TESTS` went from 1,373 to 1,370.
