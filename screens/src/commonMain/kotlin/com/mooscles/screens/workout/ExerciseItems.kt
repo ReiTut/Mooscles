@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -32,6 +33,10 @@ import com.mooscles.designsystem.components.SetRowColumns
 import com.mooscles.designsystem.components.setsDoneOf
 import com.mooscles.designsystem.format.MoosclesNumbers
 import com.mooscles.designsystem.icons.MIcons
+import com.mooscles.designsystem.interaction.ReorderHandle
+import com.mooscles.designsystem.interaction.ReorderState
+import com.mooscles.designsystem.interaction.rememberReorderState
+import com.mooscles.designsystem.interaction.reorderItem
 import com.mooscles.designsystem.theme.MTheme
 import com.mooscles.screens.exercise.photo.rememberExerciseMedia
 import com.mooscles.screens.format.conventionCaption
@@ -90,9 +95,38 @@ internal fun exerciseFooterTag(entryId: String): String = "exercise-footer-$entr
 /** The test tag of the rest chip of the card of [entryId]. */
 internal fun exerciseRestTag(entryId: String): String = "exercise-rest-$entryId"
 
+/** The test tag of the drag handle of the card of [entryId]. */
+internal fun exerciseHandleTag(entryId: String): String = "exercise-handle-$entryId"
+
+private const val HEADER_KEY = "header-"
+
+/** The lazy key of the header of the card of [entryId], which is also its key in the reorder state. */
+internal fun exerciseHeaderKey(entryId: String): String = HEADER_KEY + entryId
+
 /**
- * Every card of [exercises] with [exerciseItems], each open or collapsed as [CardExpansion]
- * says. Put [CardAdvance] beside the list once, so the cards advance on their own.
+ * The drag reorder of the cards of [exercises] of the workout [workoutId] in [listState]: a long
+ * press on a card's handle lifts it, and the new order is written once, when the finger lifts
+ * ([MoosclesActions.reorderWorkoutExercises]). Its keys are the headers' lazy keys. Place a
+ * [com.mooscles.designsystem.interaction.ReorderAnnouncer] beside the list.
+ */
+@Composable
+internal fun rememberExerciseReorder(
+    listState: LazyListState,
+    workoutId: String,
+    exercises: List<WorkoutExerciseUi>,
+    actions: MoosclesActions,
+): ReorderState<String> {
+    val keys = remember(exercises) { exercises.map { exerciseHeaderKey(it.id) } }
+    return rememberReorderState(listState, keys, onDrop = { order ->
+        actions.reorderWorkoutExercises(workoutId, order.map { it.removePrefix(HEADER_KEY) })
+    })
+}
+
+/**
+ * Every card of [exercises] with [exerciseItems], in the order [reorder] shows, each open or
+ * collapsed as [CardExpansion] says. While one is dragged every card is its header alone, so the
+ * reorderable items touch, and the list spaces them. Put [CardAdvance] beside the list once, so
+ * the cards advance on their own.
  */
 internal fun LazyListScope.exerciseCards(
     exercises: List<WorkoutExerciseUi>,
@@ -100,14 +134,19 @@ internal fun LazyListScope.exerciseCards(
     screen: ActiveWorkoutScreenState,
     actions: MoosclesActions,
     callbacks: ExerciseCallbacks,
+    reorder: ReorderState<String>,
 ) {
-    exercises.forEachIndexed { index, entry ->
-        exerciseItems(entry, index, exercises.size, pounds, screen, actions, callbacks, CardExpansion.isOpen(entry.id, exercises, screen))
+    val byKey = exercises.associateBy { exerciseHeaderKey(it.id) }
+    val dragging = reorder.dragging != null
+    for (key in reorder.order) {
+        val entry = byKey[key] ?: continue
+        val open = !dragging && CardExpansion.isOpen(entry.id, exercises, screen)
+        exerciseItems(entry, pounds, screen, actions, callbacks, reorder, dragging, open)
     }
 }
 
 /**
- * The card of [entry], the [index]-th of [count] exercises, as lazy list items that draw one
+ * The card of [entry] as lazy list items that draw one
  * card: the header (key `header-<id>`) and, when [open], the column header (`cols-<id>`), one
  * [WorkoutSetRow] per set (`row-<setId>`) and the "Add set" footer (`footer-<id>`). Only the rows
  * on screen are composed, so an exercise of 100 sets does not compose 100 rows. The items enter
@@ -122,16 +161,19 @@ internal fun LazyListScope.exerciseCards(
  */
 internal fun LazyListScope.exerciseItems(
     entry: WorkoutExerciseUi,
-    index: Int,
-    count: Int,
     pounds: Boolean,
     screen: ActiveWorkoutScreenState,
     actions: MoosclesActions,
     callbacks: ExerciseCallbacks,
+    reorder: ReorderState<String>,
+    dragging: Boolean,
     open: Boolean,
 ) {
-    item(key = "header-${entry.id}", contentType = "exercise-header") {
-        ExerciseHeaderItem(entry, index, count, open, pounds, screen, actions, callbacks, setRowItemMotion())
+    val key = exerciseHeaderKey(entry.id)
+    item(key = key, contentType = "exercise-header") {
+        // [reorderItem] first, on the item's root; during a drag it alone moves the headers (no placement of its own).
+        val motion = Modifier.reorderItem(reorder, key).then(setRowItemMotion(placement = !dragging))
+        ExerciseHeaderItem(entry, open, dragging, pounds, screen, actions, callbacks, reorder, motion)
     }
     if (!open) return
     item(key = "cols-${entry.id}", contentType = "exercise-columns") {
@@ -169,13 +211,13 @@ internal fun LazyListScope.exerciseItems(
 @Composable
 private fun ExerciseHeaderItem(
     entry: WorkoutExerciseUi,
-    index: Int,
-    count: Int,
     open: Boolean,
+    dragging: Boolean,
     pounds: Boolean,
     screen: ActiveWorkoutScreenState,
     actions: MoosclesActions,
     callbacks: ExerciseCallbacks,
+    reorder: ReorderState<String>,
     modifier: Modifier,
 ) {
     RecompositionProbe("card-${entry.id}")
@@ -199,8 +241,9 @@ private fun ExerciseHeaderItem(
     val media = rememberExerciseMedia(entry.exercise, thumbnail = true)
     val reduced = MTheme.reducedMotion
     val snappy = MTheme.motion.springSnappy
+    val name = exerciseName(entry.exercise)
     ExerciseCardHeader(
-        name = exerciseName(entry.exercise),
+        name = name,
         meta = meta,
         media = media,
         equipmentIcon = EquipmentIcons.forEquipment(entry.exercise.equipment),
@@ -209,21 +252,24 @@ private fun ExerciseHeaderItem(
         onToggle = { screen.toggleCard(entry.id, open) },
         modifier = modifier
             .testTag(exerciseHeaderTag(entry.id))
-            // The gap under a collapsed card animates with the card.
+            // The gap under a collapsed card animates with the card. While one is dragged the list spaces the cards, so
+            // the lifted card's shadow or outline is the card's own.
             .animateContentSize(if (reduced) snap() else spring<IntSize>(snappy.dampingRatio, snappy.stiffness))
-            .then(if (open) Modifier else Modifier.padding(bottom = MTheme.space.s3)),
+            .then(if (open || dragging) Modifier else Modifier.padding(bottom = MTheme.space.s3)),
         progress = setsDoneOf(done, total),
         done = total > 0 && done == total,
         caption = conventionCaption(entry.exercise.convention),
         support = { SupportLine(entry, callbacks) },
+        handle = {
+            val key = exerciseHeaderKey(entry.id)
+            ReorderHandle(reorder, key, name, Modifier.testTag(exerciseHandleTag(entry.id)))
+        },
         subline = targetLine(entry.target, pounds),
     )
 
     if (menu) {
         ExerciseMenuSheet(
             entry = entry,
-            index = index,
-            count = count,
             onAbout = {
                 menu = false
                 callbacks.onAbout(entry.exercise.id)
@@ -236,10 +282,6 @@ private fun ExerciseHeaderItem(
                 menu = false
                 // As drawn: a check the database has not echoed yet counts too.
                 if (entry.sets.any { screen.completedOf(it) }) confirm = ExerciseConfirm.SWAP.name else callbacks.onSwap(entry)
-            },
-            onMove = { direction ->
-                menu = false
-                actions.moveWorkoutExercise(entry.id, direction)
             },
             onHowToLog = {
                 menu = false

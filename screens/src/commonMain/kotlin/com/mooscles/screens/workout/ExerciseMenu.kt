@@ -40,8 +40,6 @@ import com.mooscles.screens.resources.workout_keep_training
 import com.mooscles.screens.resources.workout_menu_about
 import com.mooscles.screens.resources.workout_menu_history
 import com.mooscles.screens.resources.workout_menu_how_to_log
-import com.mooscles.screens.resources.workout_menu_move_down
-import com.mooscles.screens.resources.workout_menu_move_up
 import com.mooscles.screens.resources.workout_menu_remove
 import com.mooscles.screens.resources.workout_menu_swap
 import com.mooscles.screens.resources.workout_remove
@@ -56,11 +54,9 @@ internal object ExerciseMenuTags {
     const val ABOUT = "exercise-menu-about"
     const val HISTORY = "exercise-menu-history"
     const val SWAP = "exercise-menu-swap"
-    const val MOVE_UP = "exercise-menu-move-up"
-    const val MOVE_DOWN = "exercise-menu-move-down"
     const val HOW_TO_LOG = "exercise-menu-how-to-log"
     const val REMOVE = "exercise-menu-remove"
-    val all = listOf(ABOUT, HISTORY, SWAP, MOVE_UP, MOVE_DOWN, HOW_TO_LOG, REMOVE)
+    val all = listOf(ABOUT, HISTORY, SWAP, HOW_TO_LOG, REMOVE)
 }
 
 /** What the exercise menu asks to confirm before doing it. */
@@ -68,20 +64,16 @@ internal enum class ExerciseConfirm { REMOVE, SWAP }
 
 /**
  * The menu of an exercise card, a bottom sheet under the exercise's name: About the exercise (the
- * library's detail of the catalog exercise), Exercise history, Swap exercise, Move up, Move down,
- * How to log and Remove exercise (destructive, last). Moving up is disabled for the first exercise
- * ([index] 0) and down for the last of [count]. Each item closes the menu (the caller takes it out
- * of composition) and then does its part.
+ * library's detail of the catalog exercise), Exercise history, Swap exercise, How to log and Remove
+ * exercise (destructive, last); the card's drag handle moves the exercise. Each item closes the
+ * menu (the caller takes it out of composition) and then does its part.
  */
 @Composable
 internal fun ExerciseMenuSheet(
     entry: WorkoutExerciseUi,
-    index: Int,
-    count: Int,
     onAbout: () -> Unit,
     onHistory: () -> Unit,
     onSwap: () -> Unit,
-    onMove: (direction: Int) -> Unit,
     onHowToLog: () -> Unit,
     onRemove: () -> Unit,
     onDismiss: () -> Unit,
@@ -91,14 +83,6 @@ internal fun ExerciseMenuSheet(
         MenuItem(MIcons.Dumbbell, stringResource(Res.string.workout_menu_about), ExerciseMenuTags.ABOUT, onClick = onAbout)
         MenuItem(MIcons.ChartLine, stringResource(Res.string.workout_menu_history), ExerciseMenuTags.HISTORY, onClick = onHistory)
         MenuItem(MIcons.ArrowLeftRight, stringResource(Res.string.workout_menu_swap), ExerciseMenuTags.SWAP, onClick = onSwap)
-        MenuItem(
-            MIcons.ArrowUp, stringResource(Res.string.workout_menu_move_up), ExerciseMenuTags.MOVE_UP,
-            enabled = index > 0, onClick = { onMove(-1) },
-        )
-        MenuItem(
-            MIcons.ArrowDown, stringResource(Res.string.workout_menu_move_down), ExerciseMenuTags.MOVE_DOWN,
-            enabled = index < count - 1, onClick = { onMove(1) },
-        )
         MenuItem(MIcons.Info, stringResource(Res.string.workout_menu_how_to_log), ExerciseMenuTags.HOW_TO_LOG, onClick = onHowToLog)
         MenuItem(
             MIcons.Trash2, stringResource(Res.string.workout_menu_remove), ExerciseMenuTags.REMOVE,

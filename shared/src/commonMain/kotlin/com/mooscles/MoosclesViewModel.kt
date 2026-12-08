@@ -241,6 +241,7 @@ abstract class MoosclesViewModel(
     override fun replaceWorkoutExercise(entryId: String, exerciseId: String) = act { repo.replaceWorkoutExercise(entryId, exerciseId) }
     override fun removeWorkoutExercise(entryId: String) = act { repo.removeWorkoutExercise(entryId) }
     override fun moveWorkoutExercise(entryId: String, direction: Int) = act { repo.moveWorkoutExercise(entryId, direction) }
+    override fun reorderWorkoutExercises(workoutId: String, ids: List<String>) = act { repo.reorderWorkoutExercises(workoutId, ids) }
     override fun updateWorkoutExerciseRest(entryId: String, seconds: Int) = act { repo.updateWorkoutExerciseRest(entryId, seconds) }
     override fun addSet(entryId: String) = act { repo.addSet(entryId) }
     override fun removeSet(setId: String) = act { repo.removeSet(setId) }

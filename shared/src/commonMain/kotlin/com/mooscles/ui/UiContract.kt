@@ -206,6 +206,8 @@ interface MoosclesActions : UpdateActions, DataActions {
     fun replaceWorkoutExercise(entryId: String, exerciseId: String)
     fun removeWorkoutExercise(entryId: String)
     fun moveWorkoutExercise(entryId: String, direction: Int)
+    /** Writes the order of the exercises of [workoutId] as [ids] (every exercise of the workout, once each). */
+    fun reorderWorkoutExercises(workoutId: String, ids: List<String>)
     fun updateWorkoutExerciseRest(entryId: String, seconds: Int)
     fun addSet(entryId: String)
     fun removeSet(setId: String)

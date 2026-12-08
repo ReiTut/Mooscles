@@ -633,34 +633,30 @@ class RoutineEditorScreenTest {
     }
 
     @Test
-    fun menuMovesUpDownTopBottom() = runComposeUiTest {
+    fun menuMovesToTopAndBottom() = runComposeUiTest {
         val fake = Fake(stateOf())
         show(state = fake.state, fake = fake)
         openExerciseMenu("e1")
         for (tag in RoutineEditorTags.EXERCISE_ITEMS) onNodeWithTag(tag).assertHasClickAction()
-        onNodeWithTag(RoutineEditorTags.EXERCISE_UP).assertIsNotEnabled()
+        // Moving one place at a time is the handle's drag (and its screen reader actions), not the menu's.
+        onNodeWithText("Mover para cima").assertDoesNotExist()
+        onNodeWithText("Mover para baixo").assertDoesNotExist()
         onNodeWithTag(RoutineEditorTags.EXERCISE_TOP).assertIsNotEnabled()
-        pick(RoutineEditorTags.EXERCISE_DOWN)
-        assertEquals("reorderRoutineExercises:r,e2|e1|e3", fake.calls.last())
-        assertEquals(listOf("e2", "e1", "e3"), headerIds())
-        openExerciseMenu("e3")
-        onNodeWithTag(RoutineEditorTags.EXERCISE_DOWN).assertIsNotEnabled()
+        pick(RoutineEditorTags.EXERCISE_BOTTOM)
+        assertEquals("reorderRoutineExercises:r,e2|e3|e1", fake.calls.last())
+        assertEquals(listOf("e2", "e3", "e1"), headerIds())
+        openExerciseMenu("e1")
         onNodeWithTag(RoutineEditorTags.EXERCISE_BOTTOM).assertIsNotEnabled()
         pick(RoutineEditorTags.EXERCISE_TOP)
-        assertEquals("reorderRoutineExercises:r,e3|e2|e1", fake.calls.last())
-        openExerciseMenu("e3")
-        pick(RoutineEditorTags.EXERCISE_BOTTOM)
-        assertEquals("reorderRoutineExercises:r,e2|e1|e3", fake.calls.last())
-        openExerciseMenu("e3")
-        pick(RoutineEditorTags.EXERCISE_UP)
-        assertEquals("reorderRoutineExercises:r,e2|e3|e1", fake.calls.last())
+        assertEquals("reorderRoutineExercises:r,e1|e2|e3", fake.calls.last())
+        assertEquals(listOf("e1", "e2", "e3"), headerIds())
         // The write has not come back: the list already shows the new order, and the move is announced.
         fake.applyReorder = false
         openExerciseMenu("e2")
         mainClock.autoAdvance = false
         onNodeWithTag(RoutineEditorTags.EXERCISE_BOTTOM).performClick()
         mainClock.advanceTimeBy(200)
-        assertEquals("reorderRoutineExercises:r,e3|e1|e2", fake.calls.last())
+        assertEquals("reorderRoutineExercises:r,e1|e3|e2", fake.calls.last())
         onNodeWithTag(ReorderAnnouncerTag).assertContentDescriptionEquals("Remada curvada agora na posição 3 de 3")
     }
 

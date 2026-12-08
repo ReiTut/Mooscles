@@ -77,6 +77,7 @@ class RecordingActions : MoosclesActions {
     override fun replaceWorkoutExercise(entryId: String, exerciseId: String) = record("replaceWorkoutExercise", entryId, exerciseId)
     override fun removeWorkoutExercise(entryId: String) = record("removeWorkoutExercise", entryId)
     override fun moveWorkoutExercise(entryId: String, direction: Int) = record("moveWorkoutExercise", entryId, direction)
+    override fun reorderWorkoutExercises(workoutId: String, ids: List<String>) = record("reorderWorkoutExercises", workoutId, ids)
     override fun updateWorkoutExerciseRest(entryId: String, seconds: Int) = record("updateWorkoutExerciseRest", entryId, seconds)
     override fun addSet(entryId: String) = record("addSet", entryId)
     override fun removeSet(setId: String) = record("removeSet", setId)

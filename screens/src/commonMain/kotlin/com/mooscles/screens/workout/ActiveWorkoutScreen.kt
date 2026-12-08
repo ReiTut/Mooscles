@@ -45,6 +45,7 @@ import com.mooscles.designsystem.components.MText
 import com.mooscles.designsystem.components.MToastHostState
 import com.mooscles.designsystem.components.Skeleton
 import com.mooscles.designsystem.icons.MIcons
+import com.mooscles.designsystem.interaction.ReorderAnnouncer
 import com.mooscles.designsystem.interaction.HapticEvent
 import com.mooscles.designsystem.theme.MTheme
 import com.mooscles.screens.resources.Res
@@ -187,6 +188,7 @@ internal fun ActiveWorkoutScreen(
             )
         }
         val listState = rememberLazyListState()
+        val reorder = rememberExerciseReorder(listState, workout.id, workout.exercises, actions)
         // A traversal group of its own, so a screen reader reads the record toast (first in it,
         // RecordReaction) before the cards, between the header and the rest timer.
         Box(
@@ -204,9 +206,11 @@ internal fun ActiveWorkoutScreen(
                     .testTag(ActiveWorkoutTags.LIST),
                 state = listState,
                 contentPadding = PaddingValues(start = space.s4, end = space.s4, top = space.s3, bottom = space.s6),
+                // While a card is dragged the cards are headers alone, and the list spaces them.
+                verticalArrangement = if (reorder.dragging != null) Arrangement.spacedBy(space.s3) else Arrangement.Top,
             ) {
                 // The cards from index 0: CardAdvance scrolls by that.
-                exerciseCards(workout.exercises, pounds, screen, actions, callbacks)
+                exerciseCards(workout.exercises, pounds, screen, actions, callbacks, reorder)
                 item(key = ActiveWorkoutTags.END, contentType = ActiveWorkoutTags.END) {
                     WorkoutListEnd(
                         hasExercises = workout.exercises.isNotEmpty(),
@@ -218,6 +222,7 @@ internal fun ActiveWorkoutScreen(
                     )
                 }
             }
+            ReorderAnnouncer(reorder)
             // Over the top of the list, under the header: the record toast (D17).
             RecordReaction(workout, pounds, screen, Modifier.align(Alignment.TopCenter))
         }
