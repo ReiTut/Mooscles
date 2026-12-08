@@ -384,10 +384,11 @@ internal fun AddSetFooter(entry: WorkoutExerciseUi, actions: MoosclesActions, mo
  * How a set row's list item enters and moves: a new row (an added set, a set put back) fades in
  * and the rows around it slide with `spring.snappy`; with reduced motion, a `motion.fast` fade
  * and no slide. A removed row leaves at once: the undo toast is its feedback, and a row fading
- * out would still take touches.
+ * out would still take touches. Without [placement] the item does not slide (a reordered header,
+ * which [com.mooscles.designsystem.interaction.reorderItem] moves).
  */
 @Composable
-internal fun LazyItemScope.setRowItemMotion(): Modifier {
+internal fun LazyItemScope.setRowItemMotion(placement: Boolean = true): Modifier {
     val motion = MTheme.motion
     val snappy = motion.springSnappy
     return if (MTheme.reducedMotion) {
@@ -395,7 +396,7 @@ internal fun LazyItemScope.setRowItemMotion(): Modifier {
     } else {
         Modifier.animateItem(
             fadeInSpec = spring(snappy.dampingRatio, snappy.stiffness),
-            placementSpec = spring(snappy.dampingRatio, snappy.stiffness),
+            placementSpec = if (placement) spring(snappy.dampingRatio, snappy.stiffness) else null,
             fadeOutSpec = null,
         )
     }

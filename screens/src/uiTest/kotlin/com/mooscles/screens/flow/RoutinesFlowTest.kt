@@ -174,7 +174,7 @@ class RoutinesFlowTest {
             await("the drag is saved") { routine(vm, created.id).exercises.map { it.id } == listOf(third, entries[0], entries[1]) }
             waitForIdle()
             openExerciseMenu(entries[0])
-            onNodeWithTag(RoutineEditorTags.EXERCISE_DOWN).performClick()
+            onNodeWithTag(RoutineEditorTags.EXERCISE_BOTTOM).performClick()
             waitForIdle()
             await("the order is saved") { routine(vm, created.id).exercises.map { it.id } == listOf(third, entries[1], entries[0]) }
             waitForIdle()
