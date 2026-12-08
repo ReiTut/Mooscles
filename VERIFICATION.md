@@ -8,7 +8,7 @@ On an Android 15 emulator, the screens device tests in the packages these change
 
 On a Redmi Note 12 with Android 15, 320 of 321 screens logic tests passed. The failure is the same `ProgressIndexDeviceTimingTest` budget seen since v1.5.9 (356.4 ms median against 60 ms). UI tests did not run on the phone because MIUI blocks test packages from starting activities, and the app device tests were not run there because they replace and uninstall the installed `com.mooscles`.
 
-An isolated Preview with these changes was installed on the same phone. The owner's test workout, a first leg-extension session at 40 kg × 4, showed PRs 1 with a load record and no "First" label. Records are computed from saved sets, so Room schema 7, the backup format and the DataStore keys are unchanged. Release checks use Build 34, the original Android signing certificate and application ID `com.mooscles`. [Release notes](docs/superpowers/releases/v1.5.11.md)
+An isolated Preview with these changes was installed on the same phone. The owner's test workout, a first leg-extension session at 40 kg × 4, showed PRs 1 with a load record and no "First" label. Records are computed from saved sets, so Room schema 7, the backup format and the DataStore keys are unchanged. Release checks use Build 34, the original Android signing certificate and application ID `com.mooscles`. Release notes
 
 ## Release 1.5.10 / Build 33
 
@@ -18,7 +18,7 @@ All device tests passed on an Android 15 emulator: 429 design-system tests, 27 a
 
 On a Redmi Note 12 with Android 15, the device logic tests passed: 119 design-system tests and 324 screens tests. `ProgressIndexDeviceTimingTest` missed its 60 ms median build budget on the phone. It measured 325.7 ms on this release and 358.7 ms on v1.5.9 with the same test, so the gap predates this release. UI tests and `ShareCardTimingTest` did not run on the phone because MIUI blocks test packages from starting activities. The app device tests were not run on the phone because they replace and uninstall the installed `com.mooscles`.
 
-An isolated Preview with these changes was installed on the same phone for the owner's own checks. Before the empty-workout fix, the reported case (a cable crunch whose second set started at the 50 kg × 10 record instead of the Previous 45 kg × 15) was reproduced from that Preview's database. Its corrected start is covered by `RoutineTargetPersistenceTest.emptyWorkoutSetsCopyThePreviousColumnIncludingAddedSets`. After the fix, the owner tested the Preview on the phone and reported that it worked as intended: the new sets started with the expected weight and reps, and the cable crunch's second set started at the Previous 45 kg × 15. Release checks use Build 33, the original Android signing certificate, application ID `com.mooscles` and Room schema 7. [Release notes](docs/superpowers/releases/v1.5.10.md)
+An isolated Preview with these changes was installed on the same phone for the owner's own checks. Before the empty-workout fix, the reported case (a cable crunch whose second set started at the 50 kg × 10 record instead of the Previous 45 kg × 15) was reproduced from that Preview's database. Its corrected start is covered by `RoutineTargetPersistenceTest.emptyWorkoutSetsCopyThePreviousColumnIncludingAddedSets`. After the fix, the owner tested the Preview on the phone and reported that it worked as intended: the new sets started with the expected weight and reps, and the cable crunch's second set started at the Previous 45 kg × 15. Release checks use Build 33, the original Android signing certificate, application ID `com.mooscles` and Room schema 7. Release notes
 
 ## Release 1.5.9 / Build 32
 
@@ -26,11 +26,11 @@ The feature checks used the same application code before the version bump. The l
 
 An isolated Preview on a Redmi Note 12 with Android 15 verified aligned set rows, the compact timer, PR selection in the exported PNG, four-page sharing, and the Android share chooser. In a synthetic bodyweight squat workout, the next quick workout filled both 5 kg and 12 reps. After a new 5.25 kg × 8 PR was saved and the app reopened, the next quick workout used the new pair. A routine-based PR updated its matching set and kept the other set's unweighted target. The phone ran the Preview variant with its own test data.
 
-Release checks use Build 32, the original Android signing certificate, application ID `com.mooscles`, and Room schema 7. [Release notes](docs/superpowers/releases/v1.5.9.md)
+Release checks use Build 32, the original Android signing certificate, application ID `com.mooscles`, and Room schema 7. Release notes
 
 ## Recovery release 1.5.7 / Build 31
 
-The runtime source matches the original `v1.5.7` tag at `ce87bcebec0cbd90103ab87b858089af5428ed7e`. The four source and test files from the Build 30 share-card change were restored from that tag. The separate Build 30 Robolectric test setup fix and later repository documentation are retained. Build 31 uses the original package, signer, Room schema 7, and updater format. [Recovery notes](docs/superpowers/releases/v1.5.7-build31.md)
+The runtime source matches the original `v1.5.7` tag at `ce87bcebec0cbd90103ab87b858089af5428ed7e`. The four source and test files from the Build 30 share-card change were restored from that tag. The separate Build 30 Robolectric test setup fix and later repository documentation are retained. Build 31 uses the original package, signer, Room schema 7, and updater format. Recovery notes
 
 The share-card tests cover the restored per-load PR rows, the per-workout count, and the best working set. Recovery verification covers three independent paths: exact-commit Android CI and packaging, installation over Build 30 with synthetic saved workouts, and discovery through the public stable channel.
 
@@ -38,13 +38,13 @@ The share-card tests cover the restored per-load PR rows, the per-workout count,
 
 Feature verification passed **193 focused Android host tests** and **61 Android 15 emulator tests**. A synthetic workout with a prior **15 kg × 5** lateral raise record reproduced **5 kg × 8** in the card's Records list and a total of **5 PRs**. The corrected preview and actual PNG showed **4 PRs**, with **15 kg × 3** still listed as the workout's best set. A four-page export repeated the same PR total in every header. The emulator opened Android's share chooser and stopped there. Saved workout details still show per-load records.
 
-The release increments the Android build number and keeps application ID `com.mooscles`, minimum API 26, Room schema 7, and the existing updater format. Release packaging uses the original signing certificate. The feature emulator run used synthetic data on the same application code before the version bump. GitHub Actions covers the release source, and public updater discovery is checked separately from installation. [Release notes](docs/superpowers/releases/v1.5.8.md)
+The release increments the Android build number and keeps application ID `com.mooscles`, minimum API 26, Room schema 7, and the existing updater format. Release packaging uses the original signing certificate. The feature emulator run used synthetic data on the same application code before the version bump. GitHub Actions covers the release source, and public updater discovery is checked separately from installation. Release notes
 
 The first pull request host run timed out in `UiFlowHostTest` while setting preferences on Robolectric's paused main thread before the activity started. The test now uses its existing asynchronous preference setup after launch, with the same values and assertions. The focused host test passed locally after the adjustment.
 
 ## Release 1.5.7 / Build 29
 
-Build 29 adds swipe-to-remove with Undo in the Train routine editor and independent **Follow the record** targets for each planned set. The additive Room v6 → v7 migration adds the nullable `workout_sets.sourceRoutineSetId` column. Older workout sets keep their saved values with a missing origin, so an unlinked result leaves existing targets in place. Backup format v1 accepts older files and validates optional planned-set origins during import. The release uses application ID `com.mooscles`, minimum API 26, and the original debug signing certificate. [Release notes](docs/superpowers/releases/v1.5.7.md) · [Implementation plan](docs/superpowers/plans/2026-11-17-per-set-pr-targets.md)
+Build 29 adds swipe-to-remove with Undo in the Train routine editor and independent **Follow the record** targets for each planned set. The additive Room v6 → v7 migration adds the nullable `workout_sets.sourceRoutineSetId` column. Older workout sets keep their saved values with a missing origin, so an unlinked result leaves existing targets in place. Backup format v1 accepts older files and validates optional planned-set origins during import. The release uses application ID `com.mooscles`, minimum API 26, and the original debug signing certificate. Release notes · Implementation plan
 
 Reused feature verification from November 17 includes **100 focused host checks** and **13 Android 15 emulator checks** for per-set targets, migration, backup, and workout completion. The earlier swipe implementation passed **13 focused host checks** and **50 Android 15 emulator checks** for navigation, removal, and Undo. These runs overlap, so the counts are individual results. The broader Windows run reproduced 19 known photo and rest-timer host failures. The final focused rerun passed.
 
@@ -52,9 +52,9 @@ Release verification uses a separate Preview app with synthetic data for the two
 
 ## Release 1.5.6 / Build 28
 
-Weekly Sets by Muscle uses the existing saved History index. The feature run passed 34 History model tests, seven resource parity tests, all 20 History screen tests on an Android 15 emulator with synthetic workouts, lint, design tokens, and APK budgets. See the [Weekly verification](docs/superpowers/plans/2026-11-15-weekly-muscle-sets.md#verification) for the tested cases and screenshots.
+Weekly Sets by Muscle uses the existing saved History index. The feature run passed 34 History model tests, seven resource parity tests, all 20 History screen tests on an Android 15 emulator with synthetic workouts, lint, design tokens, and APK budgets. See the Weekly verification for the tested cases and screenshots.
 
-Release checks cover Android CI, fresh debug packaging, the original signer, and public updater discovery from Build 26. Build 28 uses the existing `com.mooscles` application ID, schema 6, and update metadata format. Updater discovery and on-device installation are separate checks. [Release notes](docs/superpowers/releases/v1.5.6.md)
+Release checks cover Android CI, fresh debug packaging, the original signer, and public updater discovery from Build 26. Build 28 uses the existing `com.mooscles` application ID, schema 6, and update metadata format. Updater discovery and on-device installation are separate checks. Release notes
 
 The JVM progress-index scaling check warms and alternates the full and half histories, then uses current-thread CPU time where the clock is suitable to reduce the effect of runner scheduling. Windows uses elapsed time because its JVM CPU clock reported coarse increments. The check keeps the original scaling threshold and elapsed-time build and query limits.
 
@@ -62,7 +62,7 @@ The History tab host tests now wait for the workout card after navigation. Tag C
 
 ## Release candidate 1.5.4 / Build 26
 
-See the [release notes](docs/superpowers/releases/v1.5.4.md), [Phase 5B verification](docs/superpowers/reports/2026-11-05-phase5b-verificacao.md) and [performance comparison](docs/superpowers/reports/2026-11-05-phase5b-performance.md). The version bump preserves package `com.mooscles`, schema 6, the original distribution signer and the updater contract. Build 26 is above the latest distributed Build 25.
+See the release notes, Phase 5B verification and performance comparison. The version bump preserves package `com.mooscles`, schema 6, the original distribution signer and the updater contract. Build 26 is above the latest distributed Build 25.
 
 The previously verified Phase 5B source passed 20 affected Android History/Progress UI tests after the muscle-map change. The isolated offline upgrade preserved encoded data and preferences, exact set values and the running timer. Phone rendering measurements used an isolated Build 25 with synthetic data. Android-only local release preparation is separate from public delivery and installation.
 
@@ -72,19 +72,19 @@ The owner approved a v1.5.4-only condition in [CI](.github/workflows/ci.yml). Th
 
 ## Full release 1.5.3 / Build 25 — 2026-11-04
 
-Combines the unchanged startup fast path/forward-entry fade removal from beta Build 24 with the [PR-statistic follow-up](docs/superpowers/reports/2026-11-04-workout-pr-statistic-verification.md). Fresh release checks select all relevant host classes across startup, state preservation, navigation, summary/sharing/localization and updater/signing, plus the retained affected Android screen classes, lint, common metadata, design tokens, clean packaging and APK budgets. Prior performance traces and real preview/chooser observations remain separately identified; they do not establish a general performance improvement.
+Combines the unchanged startup fast path/forward-entry fade removal from beta Build 24 with the PR-statistic follow-up. Fresh release checks select all relevant host classes across startup, state preservation, navigation, summary/sharing/localization and updater/signing, plus the retained affected Android screen classes, lint, common metadata, design tokens, clean packaging and APK budgets. Prior performance traces and real preview/chooser observations remain separately identified; they do not establish a general performance improvement.
 
 The PC-only backup is outside the project and excluded from all commits and assets. Package `com.mooscles`, original debug signer, minimum API 26, schema 6 and saved formats stay compatible. Build 25 exceeds published beta 24 and the connected phone's stable 23. Final metadata must come from the fresh Build 25 APK, followed by independent draft/public asset downloads and actual stable-channel update discovery for installed Builds 23 and 24. Discovery is not installation verification.
 
-The normal PR process is used for stable main. The release helper's broad default test run and clean-tree requirement are unsuitable for the preserved unrelated `gradle.properties` edit, so publication uses the equivalent guarded draft/upload/download-verify/publish path with the existing `prepare-release.ps1` signer checks. The final publication is explicitly `draft=false`, `prerelease=false`, Latest. [Release notes](docs/superpowers/releases/v1.5.3.md).
+The normal PR process is used for stable main. The release helper's broad default test run and clean-tree requirement are unsuitable for the preserved unrelated `gradle.properties` edit, so publication uses the equivalent guarded draft/upload/download-verify/publish path with the existing `prepare-release.ps1` signer checks. The final publication is explicitly `draft=false`, `prerelease=false`, Latest. Release notes.
 
 Fresh local release verification passed **163 relevant host tests**, **22 affected Android 15 emulator screen tests**, common metadata, clean debug build, design tokens (169 files) and APK/font/icon budgets. Lint has **0 errors / 21 existing warnings**. The final APK is **24,964,066 bytes**, SHA-256 `2fd38c9bb10a8c7e0c7ecab3c35c7219ddf1b3c0cec8cb8e6ef1c41ce791784c`; its original `0cd093b2…bb35` signer is retained. Updater source matches both distributed v1.5.2 and beta Build 24. Final public discovery is exercised against the actual unchanged implementation after publication. Physical-phone production data remains untouched; prior phone evidence and final-version release checks are separate.
 
 ## Prerelease 1.5.3-beta.1 / Build 24
 
-Reuses the unchanged implementation's [70 passing focused host tests, optimized Redmi Note 12 / Android 15 measurements, decoded early frames and state-preservation checks](docs/superpowers/reports/2026-11-03-routine-startup-latency.md). These established less PR preparation CPU and removal of translucent forward-entry overlap, **not** a consistent overall startup or scrolling speedup. Initial layout and occasional shader compilation remain. The old literal starting overlay is not present in this checkout; skeleton placeholders are preserved.
+Reuses the unchanged implementation's 70 passing focused host tests, optimized Redmi Note 12 / Android 15 measurements, decoded early frames and state-preservation checks. These established less PR preparation CPU and removal of translucent forward-entry overlap, **not** a consistent overall startup or scrolling speedup. Initial layout and occasional shader compilation remain. The old literal starting overlay is not present in this checkout; skeleton placeholders are preserved.
 
-Fresh release checks cover updater channel/metadata/signing policy, final versioned debug packaging, APK budgets, actual package/version/original certificate and metadata generated from the final bytes. Published assets must be independently downloaded and compared, and the unchanged distributed updater exercised against the public prerelease and stable channels. The prior full release v1.5.2 must remain Latest. [Release notes](docs/superpowers/releases/v1.5.3-beta.1.md).
+Fresh release checks cover updater channel/metadata/signing policy, final versioned debug packaging, APK budgets, actual package/version/original certificate and metadata generated from the final bytes. Published assets must be independently downloaded and compared, and the unchanged distributed updater exercised against the public prerelease and stable channels. The prior full release v1.5.2 must remain Latest. Release notes.
 
 Version 24 exceeds all inspected published metadata and connected production/test installations (maximum 23). Application ID `com.mooscles`, minimum API 26, schema 6, original debug signer, preferences, timer and updater formats remain unchanged. No additional production-phone installation or performance recording is performed merely for the version bump. Reused phone input/state checks and update discovery do not prove installation of this final APK; Android may require approval. Phase 5/5B remains paused.
 
@@ -94,9 +94,9 @@ Fresh local checks passed: **25 updater/signing tests** (ReleaseClientTest 15, A
 
 ## Release 1.5.2 / Build 23
 
-Shared-workout wordmark release. Reuses [22 passing host checks, 6 passing Android 15 device checks, real preview/chooser observations and PNG inspections](docs/superpowers/reports/2026-11-02-share-wordmark-verification.md) for the unchanged implementation. Version-only preparation uses a fresh clean APK build, lint, package/version/original-signer and size checks, then metadata generated from the final APK. Source changes follow normal PR CI; publication includes independent asset downloads and stable updater-discovery verification.
+Shared-workout wordmark release. Reuses 22 passing host checks, 6 passing Android 15 device checks, real preview/chooser observations and PNG inspections for the unchanged implementation. Version-only preparation uses a fresh clean APK build, lint, package/version/original-signer and size checks, then metadata generated from the final APK. Source changes follow normal PR CI; publication includes independent asset downloads and stable updater-discovery verification.
 
-The app remains `com.mooscles`, schema 6, minimum API 26, debug-signed with the original distribution certificate. Build 23 exceeds all inspected distributed metadata (maximum 22); no device is connected for this publication. Source artwork is 260×72 and can be soft when enlarged. Physical-device/iPhone installation and WhatsApp recipient UI were not repeated. [Release notes](docs/superpowers/releases/v1.5.2.md). Phase 5/5B remains paused.
+The app remains `com.mooscles`, schema 6, minimum API 26, debug-signed with the original distribution certificate. Build 23 exceeds all inspected distributed metadata (maximum 22); no device is connected for this publication. Source artwork is 260×72 and can be soft when enlarged. Physical-device/iPhone installation and WhatsApp recipient UI were not repeated. Release notes. Phase 5/5B remains paused.
 
 Fresh local preparation passed the clean debug build, lint (**0 errors / 21 warnings**), design tokens (169 files), and APK/font/icon budgets. The APK is 24,963,674 bytes, SHA-256 `bbef39264f7776699b3093ed87c38d34330ef47d4beee07a20b6a38e2b4e67c6`, using the original `0cd093b2…bb35` certificate. The unchanged implementation's 28 focused checks and recordings were reused, without another local full-suite or benchmark run.
 
@@ -104,7 +104,7 @@ Fresh local preparation passed the clean debug build, lint (**0 errors / 21 warn
 
 Language selection and launcher-icon release, preserving `com.mooscles`, the original debug distribution signing identity, schema 6 and existing workout data. Phase 5/5B remains paused.
 
-The unchanged implementation reuses its [70 passing focused checks and Android 15 emulator observations](docs/superpowers/reports/2026-11-01-language-launcher-verification.md). New version information requires fresh packaging, package/version/signer verification and metadata generation; release preparation additionally checks Android lint and APK size. [Release notes and limits](docs/superpowers/releases/v1.5.1.md) distinguish reused implementation evidence, fresh artifact verification and unverified physical-device installation.
+The unchanged implementation reuses its 70 passing focused checks and Android 15 emulator observations. New version information requires fresh packaging, package/version/signer verification and metadata generation; release preparation additionally checks Android lint and APK size. Release notes and limits distinguish reused implementation evidence, fresh artifact verification and unverified physical-device installation.
 
 Fresh local release checks: **25 updater tests passed** (`ReleaseClientTest` 15, `ApkVerifierTest` 10); clean debug build passed; lint **0 errors / 21 warnings**; APK/font/icon budgets passed. The versioned APK is 24,948,237 bytes with SHA-256 `4577ec583d2050350749848c391b33f2bb01ce137b07999663557400db5a66da`, signed by the same `0cd093b2…bb35` certificate. All inspected distributed metadata and the authorized connected test phone were at Build 21 or lower. The phone was queried read-only; no new installation or data reset was performed for publication.
 
@@ -112,12 +112,12 @@ Fresh local release checks: **25 updater tests passed** (`ReleaseClientTest` 15,
 
 Version name **1.5.0**, version code **21**, above the 1.4.6 stable release (Build 17) and the 1.4.7 prereleases (Builds 18-20, beta.3 on 2026-10-31). It brings the whole redesign from the fork, phases 0 to 5A:
 
-- Phases 0-1: export/import, records off the main thread, portable build scripts and CI, new toolchain (Room 2.8 with the SQLite driver) and the `:shared` Kotlin Multiplatform module: [1A](docs/superpowers/reports/2026-10-27-phase1a-verificacao.md), [1B](docs/superpowers/reports/2026-10-27-phase1b-verificacao.md), [export/import](docs/superpowers/reports/2026-10-27-export-import-verificacao.md), [macOS build](docs/superpowers/reports/2026-10-27-macos-build-ci-verificacao.md).
-- Phase 2: the `:designsystem` module and Settings in Portuguese: [report](docs/superpowers/reports/2026-10-28-phase2-verificacao.md).
-- Phase 3: active workout, summary, share card and app shell (`:screens`): [report](docs/superpowers/reports/2026-10-29-phase3-verificacao.md).
-- Phase 4A: exercise library, detail, body map and custom exercise form: [report](docs/superpowers/reports/2026-10-30-phase4a-verificacao.md).
-- Phase 4B: routines, folders, editor, photos: [report](docs/superpowers/reports/2026-10-30-phase4b-verificacao.md); and the exercise figures (20-exercise pilot to 285 of 287): [final](docs/superpowers/reports/2026-10-31-phase4-figuras-final.md).
-- Phase 5A: charts, exercise progress and the Records timeline: [report](docs/superpowers/reports/2026-10-31-phase5a-verificacao.md).
+- Phases 0-1: export/import, records off the main thread, portable build scripts and CI, new toolchain (Room 2.8 with the SQLite driver) and the `:shared` Kotlin Multiplatform module: 1A, 1B, export/import, macOS build.
+- Phase 2: the `:designsystem` module and Settings in Portuguese: report.
+- Phase 3: active workout, summary, share card and app shell (`:screens`): report.
+- Phase 4A: exercise library, detail, body map and custom exercise form: report.
+- Phase 4B: routines, folders, editor, photos: report; and the exercise figures (20-exercise pilot to 285 of 287): final.
+- Phase 5A: charts, exercise progress and the Records timeline: report.
 
 Compatibility: Room goes from schema 5 to **6** through the additive `MIGRATION_5_6` (`routine_sets.warmup`, `INTEGER NOT NULL DEFAULT 0`), covered by host and iOS migration tests. No DataStore key changed. The `applicationId` (`com.mooscles`), the signing identity and the `update.json` contract are the same. The 1.4.7 beta features are not included.
 
@@ -198,7 +198,7 @@ Not verified:
 
 ## Phase 4B routines (unreleased, fork branch) — 2026-10-30
 
-Branch `feat/phase4b-routines` in the fork, not in a published release. It adds the new Train tab (folders, routine cards), the routine editor (drag and drop, planned sets with warm-ups, per-exercise rest), the target line on the active workout card, the custom exercise photo (gallery or camera, Android only) and the multi-select exercise picker, in the `:screens` module (English and Brazilian Portuguese), the reorder component in `:designsystem`, and the routine commands in `:shared`. The old Train and routine screens are gone. Room moved from version 5 to **6** (`routine_sets.warmup`, `INTEGER NOT NULL DEFAULT 0`, additive `MIGRATION_5_6`; `6.json` is KSP-generated); the backup gains an optional `warmup` field and keeps format version 1. versionCode 16 and versionName 1.4.5 are unchanged; no DataStore key, updater contract or signing change. Full report, in Portuguese: [docs/superpowers/reports/2026-10-30-phase4b-verificacao.md](docs/superpowers/reports/2026-10-30-phase4b-verificacao.md).
+Branch `feat/phase4b-routines` in the fork, not in a published release. It adds the new Train tab (folders, routine cards), the routine editor (drag and drop, planned sets with warm-ups, per-exercise rest), the target line on the active workout card, the custom exercise photo (gallery or camera, Android only) and the multi-select exercise picker, in the `:screens` module (English and Brazilian Portuguese), the reorder component in `:designsystem`, and the routine commands in `:shared`. The old Train and routine screens are gone. Room moved from version 5 to **6** (`routine_sets.warmup`, `INTEGER NOT NULL DEFAULT 0`, additive `MIGRATION_5_6`; `6.json` is KSP-generated); the backup gains an optional `warmup` field and keeps format version 1. versionCode 16 and versionName 1.4.5 are unchanged; no DataStore key, updater contract or signing change. Full report, in Portuguese: docs/superpowers/reports/2026-10-30-phase4b-verificacao.md.
 
 Verified:
 
@@ -227,7 +227,7 @@ Not verified:
 
 ## Phase 4A exercise library (unreleased, fork branch) — 2026-10-30
 
-Branch `feat/phase4a-library` in the fork, not in a published release. It adds the new Library tab, exercise detail, custom exercise form and exercise picker (in the `:screens` module, English and Brazilian Portuguese), the figure renderer and body map in `:designsystem`, and the exercise data in `:shared` (anatomy, pt-BR names, aliases, bilingual search index and the `createCustomExercise` action) for all 287 catalog exercises, with figures for a pilot of 20. versionCode 16 and versionName 1.4.5 are unchanged; no Room schema, DataStore key, updater contract or signing change. Full report, in Portuguese: [docs/superpowers/reports/2026-10-30-phase4a-verificacao.md](docs/superpowers/reports/2026-10-30-phase4a-verificacao.md).
+Branch `feat/phase4a-library` in the fork, not in a published release. It adds the new Library tab, exercise detail, custom exercise form and exercise picker (in the `:screens` module, English and Brazilian Portuguese), the figure renderer and body map in `:designsystem`, and the exercise data in `:shared` (anatomy, pt-BR names, aliases, bilingual search index and the `createCustomExercise` action) for all 287 catalog exercises, with figures for a pilot of 20. versionCode 16 and versionName 1.4.5 are unchanged; no Room schema, DataStore key, updater contract or signing change. Full report, in Portuguese: docs/superpowers/reports/2026-10-30-phase4a-verificacao.md.
 
 Verified:
 
@@ -252,7 +252,7 @@ Not verified:
 
 ## Phase 3 active workout redesign (unreleased, fork branch) — 2026-10-29
 
-Branch `feat/phase3-active-workout` in the fork, not in a published release. It adds the `:screens` module (the new active workout, end-of-workout summary, share card and app shell, in shared Compose Multiplatform code, English and Brazilian Portuguese), the ongoing rest notification with actions, a new launcher icon and a side-by-side `preview` build. versionCode 16 and versionName 1.4.5 are unchanged; no Room schema, DataStore key, updater contract or signing change. Full report, in Portuguese: [docs/superpowers/reports/2026-10-29-phase3-verificacao.md](docs/superpowers/reports/2026-10-29-phase3-verificacao.md).
+Branch `feat/phase3-active-workout` in the fork, not in a published release. It adds the `:screens` module (the new active workout, end-of-workout summary, share card and app shell, in shared Compose Multiplatform code, English and Brazilian Portuguese), the ongoing rest notification with actions, a new launcher icon and a side-by-side `preview` build. versionCode 16 and versionName 1.4.5 are unchanged; no Room schema, DataStore key, updater contract or signing change. Full report, in Portuguese: docs/superpowers/reports/2026-10-29-phase3-verificacao.md.
 
 Verified:
 
@@ -279,7 +279,7 @@ Not verified:
 
 ## Phase 2 design system and Settings (unreleased, fork branch) — 2026-10-28
 
-Branch `feat/phase2-design-system` in the fork, not in a published release. It adds the `:designsystem` module (tokens, components, fonts, icons, English and Brazilian Portuguese strings, a hidden component gallery and an open-source licenses screen) and rebuilds Settings with it. versionCode 16 and versionName 1.4.5 are unchanged; no Room, DataStore, updater or signing change. Full report, in Portuguese: [docs/superpowers/reports/2026-10-28-phase2-verificacao.md](docs/superpowers/reports/2026-10-28-phase2-verificacao.md).
+Branch `feat/phase2-design-system` in the fork, not in a published release. It adds the `:designsystem` module (tokens, components, fonts, icons, English and Brazilian Portuguese strings, a hidden component gallery and an open-source licenses screen) and rebuilds Settings with it. versionCode 16 and versionName 1.4.5 are unchanged; no Room, DataStore, updater or signing change. Full report, in Portuguese: docs/superpowers/reports/2026-10-28-phase2-verificacao.md.
 
 Verified:
 
@@ -578,7 +578,7 @@ Finished summaries and history details expose Share workout. A saved snapshot fe
 
 Thirty-seven focused sharing tests were added: 19 card data/best-set/bodyweight/PR tests, 5 native renderer/pagination/cache tests, 6 intent/provider/retention tests, 6 preview/action tests, and 1 real Room-to-native-PNG integration test. All prior 199 tests continue to pass. The integration sample derives workout #2, two bench sets, three bodyweight sets, 22 kg × 6, Bodyweight × 12, 44:00, 272 kg and two PR exercises from actual saved sample history; export leaves the saved snapshot unchanged.
 
-Visual review covered `representative-kg.png`, short/multiple-PR cards, wrapped long names in pounds, and all three pages of a 48-exercise workout, including the final statistics. Files are under `app/build/outputs/share-previews/`; icon previews are under `app/build/outputs/icon-previews/`. These are synthetic test data, not private user workouts. Physical launcher/splash display, Android recipient selection and WhatsApp/Business behavior were not tested on a device. See [SHARING.md](SHARING.md) and [artwork/README.md](artwork/README.md).
+Visual review covered `representative-kg.png`, short/multiple-PR cards, wrapped long names in pounds, and all three pages of a 48-exercise workout, including the final statistics. Files are under `app/build/outputs/share-previews/`; icon previews are under `app/build/outputs/icon-previews/`. These are synthetic test data, not private user workouts. Physical launcher/splash display, Android recipient selection and WhatsApp/Business behavior were not tested on a device. See [artwork/README.md](artwork/README.md).
 
 ## v1.2.0 routine targets and rest defaults
 

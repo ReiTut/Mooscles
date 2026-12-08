@@ -1,9 +1,7 @@
 # Workout responsiveness verification
 
 > **Note (2026-10-27):** the 23 October thread placement below is superseded by
-> `fix/pr-off-main-thread`. See the
-> [spec](docs/superpowers/specs/2026-10-27-pr-off-main-thread-design.md) and the
-> [emulator verification](docs/superpowers/reports/2026-10-27-pr-off-main-thread-verificacao.md).
+> `fix/pr-off-main-thread`.
 
 ## Current implementation: background presentation and preference filtering
 
