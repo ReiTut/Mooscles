@@ -22,7 +22,8 @@ kotlin {
         // Packs the Compose resources (fonts, strings, files) into the Android assets.
         androidResources { enable = true }
         withHostTest { isIncludeAndroidResources = true }
-        withDeviceTestBuilder { sourceSetTreeName = "test" }.configure {
+        // Device tests are the UI tests only: commonTest runs once, on the JVM host.
+        withDeviceTestBuilder {}.configure {
             instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         }
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
