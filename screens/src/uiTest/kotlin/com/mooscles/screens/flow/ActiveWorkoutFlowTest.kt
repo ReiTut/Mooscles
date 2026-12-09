@@ -276,7 +276,7 @@ class ActiveWorkoutFlowTest {
             assertEquals(listOf(85.0 to 6, 86.0 to 6, 86.0 to 6),
                 active(vm).exercises.first().sets.map { it.weightKg to it.reps })
         } finally {
-            runOnUiThread { harness.close() }
+            harness.close()
         }
     }
 

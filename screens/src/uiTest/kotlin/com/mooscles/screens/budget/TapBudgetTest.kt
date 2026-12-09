@@ -639,7 +639,7 @@ class TapBudgetTest {
             if (done < ids.size) scrollToRow(ids[done])
             flow(vm, ids)
         } finally {
-            runOnUiThread { harness.close() }
+            harness.close()
         }
     }
 
@@ -668,7 +668,7 @@ class TapBudgetTest {
             waitForIdle()
             flow(vm, routineId, screen)
         } finally {
-            runOnUiThread { harness.close() }
+            harness.close()
         }
     }
 
@@ -692,7 +692,7 @@ class TapBudgetTest {
             waitForIdle()
             flow(vm, seed, screen)
         } finally {
-            runOnUiThread { harness.close() }
+            harness.close()
         }
     }
 
@@ -711,7 +711,7 @@ class TapBudgetTest {
             waitForIdle()
             flow(vm)
         } finally {
-            runOnUiThread { harness.close() }
+            harness.close()
         }
     }
 
