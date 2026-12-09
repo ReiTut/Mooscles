@@ -47,7 +47,6 @@ import com.mooscles.designsystem.components.ExerciseEquipmentIconTag
 import com.mooscles.designsystem.components.StepperIncreaseTag
 import com.mooscles.designsystem.components.StepperValueTag
 import com.mooscles.designsystem.i18n.LocalAppLocale
-import com.mooscles.designsystem.interaction.ReorderAnnouncerTag
 import com.mooscles.designsystem.tokens.MoosclesTiming
 import com.mooscles.screens.INJECTS_DRAG
 import com.mooscles.screens.LINEAR_TWO_X_FONT_SCALE
@@ -143,9 +142,6 @@ class RoutineEditorScreenTest {
         /** False: a copy or an addition does not come back until [deliver]. */
         var echo = true
 
-        /** False: a reorder is recorded but the state keeps its order. */
-        var applyReorder = true
-
         /** False: a delete is recorded but the routine stays until [removeRoutine]. */
         var applyDelete = true
         private val undelivered = mutableListOf<() -> Unit>()
@@ -195,7 +191,6 @@ class RoutineEditorScreenTest {
 
         override fun reorderRoutineExercises(routineId: String, ids: List<String>) {
             recording.reorderRoutineExercises(routineId, ids)
-            if (!applyReorder) return
             edit(routineId) { r -> r.copy(exercises = ids.mapNotNull { id -> r.exercises.firstOrNull { it.id == id } }) }
         }
 
@@ -633,31 +628,15 @@ class RoutineEditorScreenTest {
     }
 
     @Test
-    fun menuMovesToTopAndBottom() = runComposeUiTest {
+    fun menuHoldsNoMoves() = runComposeUiTest {
         val fake = Fake(stateOf())
         show(state = fake.state, fake = fake)
-        openExerciseMenu("e1")
-        for (tag in RoutineEditorTags.EXERCISE_ITEMS) onNodeWithTag(tag).assertHasClickAction()
-        // Moving one place at a time is the handle's drag (and its screen reader actions), not the menu's.
-        onNodeWithText("Mover para cima").assertDoesNotExist()
-        onNodeWithText("Mover para baixo").assertDoesNotExist()
-        onNodeWithTag(RoutineEditorTags.EXERCISE_TOP).assertIsNotEnabled()
-        pick(RoutineEditorTags.EXERCISE_BOTTOM)
-        assertEquals("reorderRoutineExercises:r,e2|e3|e1", fake.calls.last())
-        assertEquals(listOf("e2", "e3", "e1"), headerIds())
-        openExerciseMenu("e1")
-        onNodeWithTag(RoutineEditorTags.EXERCISE_BOTTOM).assertIsNotEnabled()
-        pick(RoutineEditorTags.EXERCISE_TOP)
-        assertEquals("reorderRoutineExercises:r,e1|e2|e3", fake.calls.last())
-        assertEquals(listOf("e1", "e2", "e3"), headerIds())
-        // The write has not come back: the list already shows the new order, and the move is announced.
-        fake.applyReorder = false
         openExerciseMenu("e2")
-        mainClock.autoAdvance = false
-        onNodeWithTag(RoutineEditorTags.EXERCISE_BOTTOM).performClick()
-        mainClock.advanceTimeBy(200)
-        assertEquals("reorderRoutineExercises:r,e1|e3|e2", fake.calls.last())
-        onNodeWithTag(ReorderAnnouncerTag).assertContentDescriptionEquals("Remada curvada agora na posição 3 de 3")
+        for (tag in RoutineEditorTags.EXERCISE_ITEMS) onNodeWithTag(tag).assertHasClickAction()
+        // Moving is the handle's drag (and its screen reader actions) only, not the menu's.
+        for (move in listOf("Mover para cima", "Mover para baixo", "Mover para o topo", "Mover para o fim")) {
+            onNodeWithText(move).assertDoesNotExist()
+        }
     }
 
     @Test

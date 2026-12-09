@@ -170,7 +170,7 @@ internal class PlannedSetDrafts(
     }
 
     /**
-     * [delta] steps (2.5 kg, 5 lb or 1 rep each) from where the field stands, within 0 and the bound: held as the
+     * [delta] steps (1 kg, 5 lb or 1 rep each) from where the field stands, within 0 and the bound: held as the
      * draft and, when it changes the value, the write it stands for. The write is also held for [release].
      */
     fun step(setId: String, field: SetField, delta: Int): PlannedSave? {
@@ -326,8 +326,8 @@ internal fun rememberPlannedEditing(): PlannedEditing = rememberSaveable(
 ) { PlannedEditing() }
 
 /**
- * The editing tools under a planned set in edit: the [Stepper] of the field in edit (2.5 kg, 5 lb or 1 rep, with
- * "step of 2.5 kg" under it) and the keyboard button (48 dp). Each step is held as a draft ([PlannedSetDrafts.step]);
+ * The editing tools under a planned set in edit: the [Stepper] of the field in edit (1 kg, 5 lb or 1 rep, with
+ * "step of 1 kg" under it) and the keyboard button (48 dp). Each step is held as a draft ([PlannedSetDrafts.step]);
  * the end of a run of steps ([PlannedSetDrafts.release]) writes once. It takes the focus when a screen reader asked.
  */
 @Composable

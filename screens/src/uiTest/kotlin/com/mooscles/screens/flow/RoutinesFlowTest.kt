@@ -156,7 +156,7 @@ class RoutinesFlowTest {
             waitForIdle()
             sweep(run, "editor", numbers = 1)
 
-            // 5. The third card to the top by the finger, and the first down one place by its menu.
+            // 5. The third card to the top by the finger.
             val entries = routine(vm, created.id).exercises.map { it.id }
             val third = entries[2]
             lift(third)
@@ -173,12 +173,7 @@ class RoutinesFlowTest {
             }
             await("the drag is saved") { routine(vm, created.id).exercises.map { it.id } == listOf(third, entries[0], entries[1]) }
             waitForIdle()
-            openExerciseMenu(entries[0])
-            onNodeWithTag(RoutineEditorTags.EXERCISE_BOTTOM).performClick()
-            waitForIdle()
-            await("the order is saved") { routine(vm, created.id).exercises.map { it.id } == listOf(third, entries[1], entries[0]) }
-            waitForIdle()
-            assertEquals(listOf(SQUAT, INCLINE, BENCH), routine(vm, created.id).exercises.map { it.exercise.id })
+            assertEquals(listOf(SQUAT, BENCH, INCLINE), routine(vm, created.id).exercises.map { it.exercise.id })
             sweep(run, "reordered", numbers = 1)
 
             // 6. The first set of the first exercise as a warm-up, through its menu.
@@ -205,12 +200,12 @@ class RoutinesFlowTest {
             sweep(run, "workout", numbers = 1)
             val active = active(vm)
             assertEquals(created.id, active.sourceRoutineId)
-            assertEquals(listOf(SQUAT, INCLINE, BENCH), active.exercises.map { it.exercise.id })
+            assertEquals(listOf(SQUAT, BENCH, INCLINE), active.exercises.map { it.exercise.id })
             assertTrue(active.exercises.first().sets.first().warmup, "the first set of the workout is the warm-up")
             assertEquals(1, active.exercises.first().target?.warmups)
             // And on disk: "Treino A" holds the bench only, the new routine the three in their new order.
             assertEquals(listOf(BENCH), harness.repository.snapshot().routineItems(routineA).map { it.exerciseId })
-            assertEquals(listOf(SQUAT, INCLINE, BENCH), harness.repository.snapshot().routineItems(created.id).map { it.exerciseId })
+            assertEquals(listOf(SQUAT, BENCH, INCLINE), harness.repository.snapshot().routineItems(created.id).map { it.exerciseId })
         } finally {
             runOnUiThread { harness.close() }
         }
@@ -246,13 +241,6 @@ class RoutinesFlowTest {
             exists(hasTestTag(tag))
         }
         return onNodeWithTag(tag)
-    }
-
-    private fun ComposeUiTest.openExerciseMenu(entryId: String) {
-        onNodeWithTag(RoutineEditorTag).performScrollToNode(hasTestTag(RoutineEditorTags.menu(entryId)))
-        waitForIdle()
-        onNodeWithTag(RoutineEditorTags.menu(entryId)).performClick()
-        waitForIdle()
     }
 
     /** Puts a finger on [entryId]'s handle and holds it past the long-press timeout: the card lifts. */

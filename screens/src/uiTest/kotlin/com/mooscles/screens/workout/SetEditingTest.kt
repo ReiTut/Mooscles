@@ -272,30 +272,31 @@ class SetEditingTest {
     }
 
     @Test
-    fun stepperStepsTwoPointFiveKgAndWritesEachStep() = runComposeUiTest {
-        val entry = entryOf(SetUi("s1", reps = 8, weightKg = 85.0))
+    fun stepperStepsOneKgAndWritesEachStep() = runComposeUiTest {
+        val entry = entryOf(SetUi("s1", reps = 8, weightKg = 82.5))
         val actions = Actions(entry, echo = true)
         showRows(entry, actions, locale = "pt-BR")
         load("s1").performClick()
         waitForIdle()
-        stepperValue().assertTextEquals("85,0${NBSP}kg")
+        stepperValue().assertTextEquals("82,5${NBSP}kg")
         assertShownWhole(stepperValue().layout(), "stepper value")
-        onNodeWithText("passo de 2,5${NBSP}kg").assertIsDisplayed()
-        assertShownWhole(onNodeWithText("passo de 2,5${NBSP}kg").layout(), "step label")
+        onNodeWithText("passo de 1${NBSP}kg").assertIsDisplayed()
+        assertShownWhole(onNodeWithText("passo de 1${NBSP}kg").layout(), "step label")
         onNodeWithTag(StepperIncreaseTag).performClick()
         waitForIdle()
-        assertEquals(listOf("updateSet:s1,8,87.5,false,false,false"), actions.calls)
-        stepperValue().assertTextEquals("87,5${NBSP}kg")
-        assertEquals("87,5", load("s1").editableText())
+        // A load off the 1 kg grid keeps its half: 82.5 steps to 83.5, not to 83.
+        assertEquals(listOf("updateSet:s1,8,83.5,false,false,false"), actions.calls)
+        stepperValue().assertTextEquals("83,5${NBSP}kg")
+        assertEquals("83,5", load("s1").editableText())
         onNodeWithTag(StepperDecreaseTag).performClick()
         waitForIdle()
         onNodeWithTag(StepperDecreaseTag).performClick()
         waitForIdle()
         assertEquals(
-            listOf("updateSet:s1,8,87.5,false,false,false", "updateSet:s1,8,85.0,false,false,false", "updateSet:s1,8,82.5,false,false,false"),
+            listOf("updateSet:s1,8,83.5,false,false,false", "updateSet:s1,8,82.5,false,false,false", "updateSet:s1,8,81.5,false,false,false"),
             actions.calls,
         )
-        assertEquals("82,5", load("s1").editableText())
+        assertEquals("81,5", load("s1").editableText())
     }
 
     @Test
@@ -340,14 +341,14 @@ class SetEditingTest {
         onNodeWithTag(StepperIncreaseTag).performTouchInput { down(center) }
         // Steps at about 400, 480 and 560 ms; the next would be at 640.
         repeat(600) { mainClock.advanceTimeBy(1, ignoreFrameDuration = true) }
-        stepperValue().assertTextEquals("92.5${NBSP}kg")
+        stepperValue().assertTextEquals("88.0${NBSP}kg")
         assertEquals(emptyList(), actions.calls, "a hold writes only when it ends")
         onNodeWithTag(StepperIncreaseTag).performTouchInput { up() }
         repeat(200) { mainClock.advanceTimeBy(1, ignoreFrameDuration = true) }
         mainClock.autoAdvance = true
         waitForIdle()
-        assertEquals(listOf("updateSet:s1,8,92.5,false,false,false"), actions.calls)
-        assertEquals("92.5", load("s1").editableText())
+        assertEquals(listOf("updateSet:s1,8,88.0,false,false,false"), actions.calls)
+        assertEquals("88", load("s1").editableText())
     }
 
     @Test
@@ -696,9 +697,9 @@ class SetEditingTest {
         assertEquals(SetField.LOAD, shown.screen?.editing?.field)
         onNodeWithTag(StepperIncreaseTag).performClick()
         waitForIdle()
-        assertEquals(listOf("updateSet:s1,8,87.5,true,false,false"), actions.calls)
+        assertEquals(listOf("updateSet:s1,8,86.0,true,false,false"), actions.calls)
         check("s1").assertIsOn()
-        assertEquals("87.5", load("s1").editableText())
+        assertEquals("86", load("s1").editableText())
         assertEquals("", shown.screen?.drafts?.get("s1" to SetField.REPS), "the emptied reps keep waiting")
     }
 
