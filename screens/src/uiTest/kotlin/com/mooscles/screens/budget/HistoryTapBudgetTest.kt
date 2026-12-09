@@ -163,7 +163,7 @@ class HistoryTapBudgetTest {
                 withScreen(locale = "en", reducedMotion = true) { BudgetApp(vm, screen, selected) }
                 await("the synthetic history loads") { !vm.contentUi.value.loading && vm.contentUi.value.history.size == 3 }
                 flow(vm, screen, selected, requireNotNull(seed))
-            } finally { runOnUiThread { harness.close() } }
+            } finally { harness.close() }
         }
 
     private fun ComposeUiTest.historyScroll(tag: String) {

@@ -216,7 +216,7 @@ class HistoryFlowTest {
             assertFalse(vm.timerUi.value.running)
             assertTrue(destinations.isEmpty())
         } finally {
-            runOnUiThread { harness.close() }
+            harness.close()
         }
     }
 

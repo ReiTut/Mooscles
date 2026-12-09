@@ -207,7 +207,7 @@ class RoutinesFlowTest {
             assertEquals(listOf(BENCH), harness.repository.snapshot().routineItems(routineA).map { it.exerciseId })
             assertEquals(listOf(SQUAT, BENCH, INCLINE), harness.repository.snapshot().routineItems(created.id).map { it.exerciseId })
         } finally {
-            runOnUiThread { harness.close() }
+            harness.close()
         }
     }
 
