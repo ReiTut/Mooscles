@@ -1,5 +1,13 @@
 # Verification — 2026-10-25
 
+## Release 1.5.14 / Build 37
+
+On an exercise card that shows a figure or a photo, the equipment line ("Plate-loaded machine · Shoulders") is now one paragraph whose first line is indented by the 16 dp equipment icon, with the icon centred on that line. A long line wraps back under the icon instead of into a narrow column beside it, so those cards are shorter in the active workout, the routine editor and a saved workout. The meta text and its semantics are unchanged; cards without an image still show the equipment icon as the thumbnail. Room schema 7, the backup format and the DataStore keys are unchanged.
+
+The Windows workstation ran 1,370 Android host tests across the four modules (`:app` 578, `:shared` 325, `:designsystem` 126, `:screens` 341). The only failures were the 19 previously recorded Windows-only ones (`ExercisePhotoStoreHostTest` at API 26 and the temp-file rename in `RestTimerExerciseOwnershipPersistenceTest`). Lint, the debug, Preview and androidTest builds and design-token validation passed.
+
+On an Android 15 emulator, the full device suites ran: `:designsystem` 311 tests passed, including the new `ExerciseCardTest.longMetaWrapsUnderTheEquipmentIcon`, and `:screens` 705 tests, 703 passed, 1 intentional skip and 1 failure, `SetTypeAndRemovalTest.undoDoesNotBringBackAStaleDraft`, whose class then passed in full on a rerun (14 tests). The app device tests were not run. The owner checked the wrapped equipment line on a Moto G05 with the Preview build. Release checks use Build 37, the original Android signing certificate and application ID `com.mooscles`.
+
 ## Release 1.5.13 / Build 36
 
 The − and + buttons of a set's load step by 1 kg instead of 2.5 kg (5 lb stays 5 lb) in the active workout, the routine editor and a saved workout's editor, which share one step. A load off the 1 kg grid keeps its fraction (82.5 steps to 83.5). The routine editor's exercise menu no longer has Move to top and Move to bottom; dragging by the handle and the handle's four screen reader moves are unchanged. Room schema 7, the backup format and the DataStore keys are unchanged.
