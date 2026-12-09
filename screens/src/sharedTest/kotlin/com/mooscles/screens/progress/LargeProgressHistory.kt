@@ -9,6 +9,10 @@ import com.mooscles.ui.SetUi
 import com.mooscles.ui.WorkoutExerciseUi
 import com.mooscles.ui.WorkoutUi
 
+/** Milliseconds, for the test data here and in commonTest's progress fixtures. */
+const val DAY = 86_400_000L
+const val HOUR = 3_600_000L
+
 /**
  * A large `UiState` for timing the progress index: the shape of the `LargeHistoryFixture` of `:shared` (208 finished
  * workouts × 61 sets, about four years of weekly-ish training) over catalog exercises of every load convention.

@@ -22,7 +22,8 @@ kotlin {
         // Packs the Compose resources (strings) into the Android assets.
         androidResources { enable = true }
         withHostTest { isIncludeAndroidResources = true }
-        withDeviceTestBuilder { sourceSetTreeName = "test" }.configure {
+        // Device tests are the UI tests only: commonTest runs once, on the JVM host.
+        withDeviceTestBuilder {}.configure {
             instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         }
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
@@ -46,9 +47,13 @@ kotlin {
             api("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
         }
         // Pure tests (mappings, formatting, rules) run on the JVM host.
-        commonTest.dependencies {
-            implementation(kotlin("test"))
-            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
+        commonTest {
+            // Test data the host and the device timing tests share (LargeProgressHistory).
+            kotlin.srcDir("src/sharedTest/kotlin")
+            dependencies {
+                implementation(kotlin("test"))
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
+            }
         }
         getByName("androidHostTest").dependencies {
             implementation(kotlin("test-junit"))
@@ -57,8 +62,10 @@ kotlin {
         // UI tests in src/uiTest run on Android.
         getByName("androidDeviceTest") {
             kotlin.srcDir("src/uiTest/kotlin")
+            kotlin.srcDir("src/sharedTest/kotlin")
             dependencies {
                 implementation(kotlin("test-junit"))
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
                 implementation("org.jetbrains.compose.ui:ui-test:1.12.2")
                 implementation("androidx.test:runner:1.7.0")
                 implementation("androidx.test.ext:junit:1.3.0")
