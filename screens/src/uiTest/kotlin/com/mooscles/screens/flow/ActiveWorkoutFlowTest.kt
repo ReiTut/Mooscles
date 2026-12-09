@@ -65,7 +65,7 @@ import kotlin.time.Duration.Companion.minutes
  * Two runs cover light mode at 1.0 and dark mode at [LINEAR_TWO_X_FONT_SCALE]. Each run seeds
  * a routine of three exercises and a past
  * workout with 85 kg × 6 on the bench, starts the routine, then: a pre-filled set done; the load
- * stepped up to 87.5 and done, which beats the seeded record (the toast and the badge); a set done
+ * stepped up to 86 and done, which beats the seeded record (the toast and the badge); a set done
  * from its suggestion; the rest timer docked (compact at 2.0), +15 s, expanded, skipped; a set
  * removed and put back; an exercise added and swapped; the workout finished and its summary, with
  * the numbers and the record. Each step is checked in the view model's state, which comes from the
@@ -141,14 +141,14 @@ class ActiveWorkoutFlowTest {
             assertNull(set(vm, s1)!!.record)
             await("the rest starts") { vm.timerUi.value.running }
 
-            // 2. The load one step up (2.5 kg) by the stepper, then done: 87.5 × 6 beats 85.
+            // 2. The load one step up (1 kg) by the stepper, then done: 86 × 6 beats 85.
             scrollToRow(s2)
             field(s2, SetRowLoadTag).performClick()
             waitForIdle()
             onNodeWithTag(StepperIncreaseTag).assertIsDisplayed()
             sweep(name, "editing")
             onNodeWithTag(StepperIncreaseTag).performClick()
-            await("set 2's load is saved at 87.5") { set(vm, s2)?.weightKg == 87.5 }
+            await("set 2's load is saved at 86.0") { set(vm, s2)?.weightKg == 86.0 }
             assertEquals(false, set(vm, s2)!!.completed)
             // The toast holds for `timing.prToast` on the effects' clock, which waits advance: freeze the
             // clock from the check until the toast is swept and dismissed, and step it frame by frame.
@@ -177,12 +177,12 @@ class ActiveWorkoutFlowTest {
             }
             await("the record toast leaves") { !exists(hasTestTag(RecordToastTag)) }
 
-            // 3. The empty set, done from its suggestion: the set above, 87.5 × 6.
+            // 3. The empty set, done from its suggestion: the set above, 86 × 6.
             scrollToRow(s3)
             check(s3).performClick()
             await("set 3 is saved done from its suggestion") { set(vm, s3)?.completed == true }
-            assertEquals(6 to 87.5, set(vm, s3)!!.let { it.reps to it.weightKg })
-            // One record per exercise: it stays on one of the two 87.5 × 6 sets, and its row shows the badge.
+            assertEquals(6 to 86.0, set(vm, s3)!!.let { it.reps to it.weightKg })
+            // One record per exercise: it stays on one of the two 86 × 6 sets, and its row shows the badge.
             val holders = listOf(s1, s2, s3).filter { set(vm, it)?.record != null }
             assertEquals(1, holders.size, "sets holding the record: $holders")
             // The bench is all done: after `timing.cardAdvance` its card collapses for the next one.
@@ -220,7 +220,7 @@ class ActiveWorkoutFlowTest {
             await("set 3 is back") { set(vm, s3) != null }
             val back = entry(vm, benchId).sets
             assertEquals(listOf(s1, s2, s3), back.map { it.id })
-            assertEquals(Triple(6, 87.5, true), back[2].let { Triple(it.reps, it.weightKg, it.completed) })
+            assertEquals(Triple(6, 86.0, true), back[2].let { Triple(it.reps, it.weightKg, it.completed) })
 
             // 6. An exercise added from the picker, then swapped from its card's menu.
             onNodeWithTag(ActiveWorkoutTags.LIST).performScrollToNode(hasTestTag(ActiveWorkoutTags.ADD_EXERCISE))
@@ -253,27 +253,27 @@ class ActiveWorkoutFlowTest {
             await("the summary opens") { exists(hasTestTag(SummaryStatsTag)) }
             waitForIdle()
 
-            // 8. The summary: 3 sets (1 exercise) of 85 × 6, 87.5 × 6 and 87.5 × 6, 1,560 kg, and the record.
+            // 8. The summary: 3 sets (1 exercise) of 85 × 6, 86 × 6 and 86 × 6, 1,542 kg, and the record.
             onNodeWithTag(summaryStatTag(SummaryStat.SETS)).assertTextEquals("Sets", "3")
             onNodeWithTag(summaryStatTag(SummaryStat.EXERCISES)).assertTextEquals("Exercises", "1")
-            onNode(hasTestTag(summaryStatTag(SummaryStat.VOLUME)) and hasText("1,560", substring = true)).assertExists()
+            onNode(hasTestTag(summaryStatTag(SummaryStat.VOLUME)) and hasText("1,542", substring = true)).assertExists()
             val records = hasAnyAncestor(hasTestTag(SummaryRecordsTag))
-            onNode(hasText("87.5${NBSP}kg${NBSP}×${NBSP}6", substring = true) and records).assertExists()
+            onNode(hasText("86${NBSP}kg${NBSP}×${NBSP}6", substring = true) and records).assertExists()
             onNode(hasText("before 85${NBSP}kg", substring = true) and records).assertExists()
             assertEquals(1, onAllNodes(hasTestTag(PrBadgeTag) and records, useUnmergedTree = true).fetchSemanticsNodes().size)
             sweep(name, "summary", workout = false)
 
             // And on disk: the history kept both workouts, the new one with its three sets done.
             val saved = harness.repository.workoutSets(workoutId)
-            assertEquals(listOf(85.0, 87.5, 87.5), saved.filter { it.completed }.map { it.weightKg })
+            assertEquals(listOf(85.0, 86.0, 86.0), saved.filter { it.completed }.map { it.weightKg })
             assertEquals(2, harness.repository.snapshot().workouts.size)
             assertNotNull(harness.repository.workout(seeded.pastWorkoutId))
             val targets = vm.contentUi.value.routines.single().exercises.first().setTargets
-            assertEquals(listOf(85.0 to 6, 87.5 to 6, null to 0), targets.map { it.weightKg to it.reps })
+            assertEquals(listOf(85.0 to 6, 86.0 to 6, null to 0), targets.map { it.weightKg to it.reps })
             vm.startWorkout(seeded.routineId)
             await("the next workout starts") { vm.contentUi.value.active != null }
             // Every set opens at its Previous set, the workout just finished (RoutineStartValues).
-            assertEquals(listOf(85.0 to 6, 87.5 to 6, 87.5 to 6),
+            assertEquals(listOf(85.0 to 6, 86.0 to 6, 86.0 to 6),
                 active(vm).exercises.first().sets.map { it.weightKg to it.reps })
         } finally {
             runOnUiThread { harness.close() }

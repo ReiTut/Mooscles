@@ -204,7 +204,6 @@ class TapBudgetTest {
      */
     private object RoutinesToday {
         const val BUILD_WITH_FIVE_EXERCISES = 13
-        const val MOVE_FIFTH_TO_TOP = 4
         const val ADD_PLANNED_SET = 1
         const val START_FROM_ROUTINE = 1
     }
@@ -212,7 +211,6 @@ class TapBudgetTest {
     /** The spec's "Novo" column (docs/superpowers/specs/2026-10-29-phase4-library-routines-design.md, "Orçamento de toques"). */
     private object RoutinesNew {
         const val BUILD_WITH_FIVE_EXERCISES = 9
-        const val MOVE_FIFTH_TO_TOP = 2
         const val ADD_PLANNED_SET = 1
         const val MARK_WARMUP = 2
         const val START_FROM_ROUTINE = 1
@@ -292,10 +290,10 @@ class TapBudgetTest {
         val taps = Taps(this)
         taps.tap(field(ids[0], SetRowLoadTag))
         taps.tap(onNodeWithTag(StepperIncreaseTag))
-        await("the load is saved at 82.5") { set(vm, ids[0])?.weightKg == 82.5 }
+        await("the load is saved at 81") { set(vm, ids[0])?.weightKg == 81.0 }
         taps.tap(check(ids[0]))
         await("set 1 is saved done") { set(vm, ids[0])?.completed == true }
-        assertEquals(8 to 82.5, set(vm, ids[0])!!.let { it.reps to it.weightKg })
+        assertEquals(8 to 81.0, set(vm, ids[0])!!.let { it.reps to it.weightKg })
         assertWithin("oneLoadStepUpAndComplete", taps, New.LOAD_STEP_UP, Today.LOAD_STEP_UP)
     }
 
@@ -498,20 +496,6 @@ class TapBudgetTest {
         taps.tap(onNodeWithTag(ExercisePickerAddTag))
         await("the routine holds the five") { vm.contentUi.value.routines.first { it.id == created }.exercises.map { it.exercise.id } == five }
         assertWithin("buildARoutineWithFiveExercises", taps, RoutinesNew.BUILD_WITH_FIVE_EXERCISES, RoutinesToday.BUILD_WITH_FIVE_EXERCISES)
-    }
-
-    /** In the editor of a routine of five: the fifth's menu, "Move to top": 2 touches, against today's 4 (one place a tap). */
-    @Test
-    fun moveTheFifthExerciseToTheTop() = routinesBudget(editor = true) { vm, routineId, _ ->
-        val before = vm.contentUi.value.routines.first { it.id == routineId }.exercises.map { it.id }
-        assertEquals(5, before.size)
-        onNodeWithTag(RoutineEditorTag).performScrollToNode(hasTestTag(RoutineEditorTags.menu(before[4])))
-        waitForIdle()
-        val taps = Taps(this)
-        taps.tap(onNodeWithTag(RoutineEditorTags.menu(before[4])))
-        taps.tap(onNodeWithTag(RoutineEditorTags.EXERCISE_TOP))
-        await("the fifth is first") { vm.contentUi.value.routines.first { it.id == routineId }.exercises.map { it.id } == listOf(before[4]) + before.take(4) }
-        assertWithin("moveTheFifthExerciseToTheTop", taps, RoutinesNew.MOVE_FIFTH_TO_TOP, RoutinesToday.MOVE_FIFTH_TO_TOP)
     }
 
     /** "Add set" under the first exercise: one touch, and the new set is the one above (same reps and load). */

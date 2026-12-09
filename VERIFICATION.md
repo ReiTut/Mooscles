@@ -1,5 +1,13 @@
 # Verification — 2026-10-25
 
+## Release 1.5.13 / Build 36
+
+The − and + buttons of a set's load step by 1 kg instead of 2.5 kg (5 lb stays 5 lb) in the active workout, the routine editor and a saved workout's editor, which share one step. A load off the 1 kg grid keeps its fraction (82.5 steps to 83.5). The routine editor's exercise menu no longer has Move to top and Move to bottom; dragging by the handle and the handle's four screen reader moves are unchanged. Room schema 7, the backup format and the DataStore keys are unchanged.
+
+The Windows workstation ran 1,370 Android host tests across the four modules (`:app` 578, `:shared` 325, `:designsystem` 126, `:screens` 341). The only failures were the 19 previously recorded Windows-only ones (`ExercisePhotoStoreHostTest` at API 26 and the temp-file rename in `RestTimerExerciseOwnershipPersistenceTest`). Lint, the debug, Preview and androidTest builds, the APK budget and design-token validation passed.
+
+On an Android 15 emulator, the screens device tests of the changed folders and the screens that reuse them passed: the `workout`, `routines` and `workoutdetail` packages and the workout, routines and history sweeps, tap budgets and flows (448 tests). Two device tests that covered the removed menu moves were retired (`TapBudgetTest.moveTheFifthExerciseToTheTop`, and the menu half of `RoutineEditorScreenTest`, now `menuHoldsNoMoves`); the routines flow reorders by dragging only. The rest of the screens device suite and the app device tests were not run, and the new step was not tried by hand. Release checks use Build 36, the original Android signing certificate and application ID `com.mooscles`.
+
 ## Release 1.5.12 / Build 35
 
 Exercises in the active workout can be dragged to a new place by the grip handle on their card, as in the routine editor. Move up and Move down left the workout's and the routine editor's exercise menus; screen readers keep all four moves on the handle, and the routine editor keeps Move to top and Move to bottom. The order is written with the existing repository reorder, so Room schema 7, the backup format and the DataStore keys are unchanged.
