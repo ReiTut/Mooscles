@@ -1,5 +1,15 @@
 # Verification — 2026-10-25
 
+## Release 1.5.16 / Build 39
+
+Two updater fixes, with no other app change. When GitHub's API answers that the anonymous rate limit is reached (403/429), the updater now reads `releases/latest/download/update.json`, a plain download outside that limit. It takes the release tag from GitHub's redirect, so the stored APK and release links are the usual tagged ones. With prereleases included and nothing newer in stable, or when that file can't be trusted, the pause stays as before (#30). Returning from Android's "install unknown apps" screen no longer needs a second tap: the two foreground calls that raced for the install lock now run one at a time (#29). Room schema 7, the backup format, the DataStore keys and the update store are unchanged.
+
+The Windows workstation ran `build.ps1` end to end: 1,374 Android host tests across the four modules (`:app` 582, `:shared` 325, `:designsystem` 126, `:screens` 341), 0 failures, with the 22 known Windows skips; lint; the debug, release and androidTest builds; and `prepare-release`, which accepted `Mooscles-v1.5.16.apk` (versionCode 39, trusted signer). New host tests: `AppViewModelInstallHostTest.grantedPermissionContinuesTheInstallWhenBothReturnPathsRace`, which failed before the fix, and three `ReleaseClientTest` cases for the fallback. The fallback's redirect chain was checked by hand against the real GitHub: `latest/download/update.json` → `releases/download/v1.5.15/update.json` → the asset host → Build 38's metadata.
+
+On an Android 15 emulator, the 1.5.16 code was built once more as a temporary versionCode 37 (not committed) and installed fresh, with no install permission. It found the published Build 38 through the API, downloaded and verified it, and asked for the install permission. After one tap on "Allow from this source", enabling it in Android's settings and going back, the install continued straight to Android's Play Protect and installation step. Build 38 was installed with no crash.
+
+Not verified: the fallback on a device while GitHub's limit is actually reached (this network had API requests left during the test), the 1.5.16 APK updating from Build 38 with the in-app updater (needs the published release), and the instrumented device suites (no screen changed).
+
 ## Release 1.5.15 / Build 38
 
 The distributed APK moves from the `debug` build to `release`: not debuggable, shrunk and optimized by R8 without obfuscation (`app/proguard-rules.pro`), signed by the same local debug key. On the owner's moto g05 with a 208-workout history, the same code showed its data after 1.0 s instead of 6.3 s, and History, Records and Library scrolled with under 2% janky frames instead of 40–62% ([report](docs/superpowers/reports/2026-12-12-phone-performance.md)). The `preview` build is now built like the release.
