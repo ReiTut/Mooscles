@@ -608,6 +608,22 @@ class WorkoutRepository(private val db: WorkoutDatabase) {
         dao.updateWorkout(item.copy(name = EditRules.name(name)))
     }
 
+    suspend fun updateSavedWorkoutStart(id: String, start: Long, now: Long = currentTimeMillis()) =
+        updateSavedWorkoutTime(id, start, true, now)
+
+    suspend fun updateSavedWorkoutEnd(id: String, end: Long, now: Long = currentTimeMillis()) =
+        updateSavedWorkoutTime(id, end, false, now)
+
+    private suspend fun updateSavedWorkoutTime(id: String, value: Long, start: Boolean, now: Long) = db.writeTransaction {
+        val item = dataRequireNotNull(dao.workout(id), DataError.WORKOUT_NOT_FOUND) { "Workout not found." }
+        dataRequire(item.status == WorkoutStatus.FINISHED, DataError.INVALID_VALUE) { "Only saved workouts can be edited." }
+        val updated = if (start) item.copy(startedAt = value) else item.copy(endedAt = value)
+        dataRequire(updated.startedAt > 0 && updated.startedAt <= now &&
+            (updated.endedAt == null || (updated.endedAt >= updated.startedAt && updated.endedAt <= now)),
+            DataError.INVALID_VALUE) { "Enter valid workout times." }
+        dao.updateWorkout(updated)
+    }
+
     suspend fun addWorkoutExercise(workoutId: String, exerciseId: String, defaultRestSeconds: Int = RestDuration.DEFAULT_SECONDS): String = db.writeTransaction {
         val workout = dataRequireNotNull(dao.workout(workoutId), DataError.WORKOUT_NOT_FOUND) { "Workout not found." }
         EditRules.rest(defaultRestSeconds)

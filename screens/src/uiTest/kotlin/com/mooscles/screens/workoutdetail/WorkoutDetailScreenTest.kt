@@ -12,6 +12,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsEnabled
@@ -26,6 +27,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.DpSize
@@ -150,6 +152,26 @@ class WorkoutDetailScreenTest {
         scrollTo(WorkoutDetailTags.RECORDS)
         onNodeWithTag(WorkoutDetailTags.RECORDS).assertIsDisplayed()
         onNodeWithText("First records").assertDoesNotExist()
+    }
+
+    @Test fun timeChooserIsAccessibleInPortugueseAtLargeFont() = runComposeUiTest {
+        show(editing = true, locale = "pt-BR", fontScale = 2f)
+        onNodeWithTag("detail-edit-times").performScrollTo()
+            .assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
+        onNodeWithTag("detail-edit-start-time").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        onNodeWithTag("detail-edit-end-time").performScrollTo().assertIsDisplayed()
+            .assertHeightIsAtLeast(48.dp).performClick()
+        onNodeWithTag("detail-time-input").assertIsDisplayed()
+    }
+
+    @Test fun timeEditIsBesideDurationAboveTheOtherMetrics() = runComposeUiTest {
+        show(editing = true)
+        val duration = onNodeWithTag("detail-duration").fetchSemanticsNode().boundsInRoot
+        val edit = onNodeWithTag("detail-edit-times").fetchSemanticsNode().boundsInRoot
+        val sets = onNodeWithTag(WorkoutDetailTags.SETS).fetchSemanticsNode().boundsInRoot
+        assertTrue(edit.left >= duration.right)
+        assertTrue(edit.top < duration.bottom && duration.top < edit.bottom)
+        assertTrue(sets.top >= edit.bottom)
     }
 
     @Test fun editRequiresConfirmationAndDoneLeavesTheMode() = runComposeUiTest {

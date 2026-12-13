@@ -150,11 +150,15 @@ fun WorkoutDetailRoute(
     }
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
+    var timeEditor by rememberSaveable(workoutId) { mutableStateOf<Boolean?>(null) }
+    var timeChooser by rememberSaveable(workoutId) { mutableStateOf(false) }
     LaunchedEffect(screen.editing) {
         if (!screen.editing) {
             // The Android host's system Back changes the public mode directly, so it must clear the private row
             // target too. Otherwise entering edit again can request the old field and keyboard immediately.
             sets.editing = null
+            timeEditor = null
+            timeChooser = false
             focusManager.clearFocus()
             keyboard?.hide()
         }
@@ -253,7 +257,7 @@ fun WorkoutDetailRoute(
                                 ui.routines.firstOrNull { it.id == workout.sourceRoutineId }?.let { routine ->
                                     MChip(stringResource(Res.string.detail_routine, routine.name), false, { onRoutine(routine.id) }, kind = MChipKind.Menu)
                                 }
-                                DetailStatistics(workout, stats, ui.preferences.pounds)
+                                DetailStatistics(workout, stats, ui.preferences.pounds, screen.editing) { timeChooser = true }
                             }
                         }
                         if (workout.records.isNotEmpty()) item("records", "detail-records") {
@@ -350,9 +354,21 @@ fun WorkoutDetailRoute(
         actions.renameWorkout(workoutId, it); renaming = false
     }
     if (menu && workout != null) MBottomSheet(onDismiss = { menu = false }) {
+        if (!screen.editing) MenuItem(MIcons.Pencil, stringResource(Res.string.detail_edit), "detail-menu-edit") {
+            menu = false; confirmEdit = true
+        }
         MenuItem(MIcons.Pencil, stringResource(Res.string.detail_rename), WorkoutDetailTags.RENAME) { menu = false; renaming = true }
         MenuItem(MIcons.Share2, stringResource(Res.string.detail_share), "detail-menu-share") { menu = false; onShare(workoutId) }
         MenuItem(MIcons.Trash2, stringResource(Res.string.detail_delete), "detail-menu-delete", destructive = true) { menu = false; confirmDelete = true }
+    }
+    if (screen.editing && workout != null && timeChooser) {
+        DetailTimeChooser(workout, onDismiss = { timeChooser = false }) {
+            timeChooser = false
+            timeEditor = it
+        }
+    }
+    if (screen.editing && workout != null && timeEditor != null) {
+        DetailTimeEditor(workout, ui, actions, timeEditor == true) { timeEditor = null }
     }
     val selectedEntry = workout?.exercises?.firstOrNull { it.id == exerciseMenu }
     if (selectedEntry != null) MBottomSheet(onDismiss = { exerciseMenu = null }) {
@@ -439,13 +455,25 @@ private fun detailWeight(kg: Double, pounds: Boolean): String = MoosclesNumbers.
 )
 
 @Composable
-private fun DetailStatistics(workout: WorkoutUi, stats: DetailStats, pounds: Boolean) {
+private fun DetailStatistics(workout: WorkoutUi, stats: DetailStats, pounds: Boolean, editing: Boolean, onEditTimes: () -> Unit) {
     val oneColumn = LocalDensity.current.fontScale >= 1.5f
     val gap = MTheme.space.s4
     val prDescription = pluralCount(Res.plurals.summary_pr_count, stats.prs)
-    Column(Modifier.fillMaxWidth().background(MTheme.colors.bgSurface, RoundedCornerShape(MTheme.radius.lg)).padding(gap),
+    val durationLabel = stringResource(Res.string.summary_duration)
+    val duration = durationText(((workout.endedAt ?: workout.startedAt) - workout.startedAt) / 1000L)
+    Column(Modifier.fillMaxWidth().testTag("detail-statistics").background(MTheme.colors.bgSurface, RoundedCornerShape(MTheme.radius.lg)).padding(gap),
         verticalArrangement = Arrangement.spacedBy(gap)) {
-        DetailMetric(stringResource(Res.string.summary_duration), durationText(((workout.endedAt ?: workout.startedAt) - workout.startedAt) / 1000L))
+        if (editing && !oneColumn) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
+                DetailMetric(durationLabel, duration, Modifier.weight(1f).testTag("detail-duration"))
+                MButton(stringResource(Res.string.detail_edit_times), onEditTimes,
+                    Modifier.weight(1f).testTag("detail-edit-times"), MButtonVariant.Text, MButtonSize.S, MIcons.Pencil)
+            }
+        } else {
+            DetailMetric(durationLabel, duration, Modifier.testTag("detail-duration"))
+            if (editing) MButton(stringResource(Res.string.detail_edit_times), onEditTimes,
+                Modifier.testTag("detail-edit-times"), MButtonVariant.Text, MButtonSize.S, MIcons.Pencil)
+        }
         if (oneColumn) {
             DetailMetric(stringResource(Res.string.summary_sets), stats.sets.toString(), Modifier.testTag(WorkoutDetailTags.SETS))
             DetailMetric(stringResource(Res.string.summary_prs), stats.prs.toString(), Modifier.testTag(WorkoutDetailTags.PRS), prDescription)

@@ -73,6 +73,8 @@ class RecordingActions : MoosclesActions {
         record("saveCustomExercise", id, name, muscle, equipment, convention)
     override fun startWorkout(routineId: String?) = record("startWorkout", routineId)
     override fun renameWorkout(id: String, name: String) = record("renameWorkout", id, name)
+    override fun updateSavedWorkoutStart(id: String, start: Long) = record("updateSavedWorkoutStart", id, start)
+    override fun updateSavedWorkoutEnd(id: String, end: Long) = record("updateSavedWorkoutEnd", id, end)
     override fun addWorkoutExercise(workoutId: String, exerciseId: String) = record("addWorkoutExercise", workoutId, exerciseId)
     override fun replaceWorkoutExercise(entryId: String, exerciseId: String) = record("replaceWorkoutExercise", entryId, exerciseId)
     override fun removeWorkoutExercise(entryId: String) = record("removeWorkoutExercise", entryId)
