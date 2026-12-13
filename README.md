@@ -32,14 +32,15 @@ No account, backend, ads or analytics. The only network use is checking and down
 
 ## Install and update
 
-Download `Mooscles-vX.Y.Z-debug.apk` from the [latest release](https://github.com/ReiTut/Mooscles/releases/latest) and open it on your phone. Installed copies check for new releases in **Settings → App updates**. Before installing, the app checks the package name, version, signing certificate and SHA-256, and waits until no workout or rest timer is active. Android may ask you to approve each update. See [UPDATES.md](UPDATES.md).
+Download `Mooscles-vX.Y.Z.apk` (`Mooscles-vX.Y.Z-debug.apk` up to 1.5.14) from the [latest release](https://github.com/ReiTut/Mooscles/releases/latest) and open it on your phone. Installed copies check for new releases in **Settings → App updates**. Before installing, the app checks the package name, version, signing certificate and SHA-256, and waits until no workout or rest timer is active. Android may ask you to approve each update. See [UPDATES.md](UPDATES.md).
 
 ## Build from source
 
 Requirements: JDK 21, Android SDK platform `android-37.0` and build-tools 36.0.0, with `sdk.dir` set in an untracked `local.properties`.
 
 ```powershell
-.\gradlew.bat :app:assembleDebug   # app/build/outputs/apk/debug/app-debug.apk
+.\gradlew.bat :app:assembleRelease # the distributed APK: app/build/outputs/apk/release/app-release.apk
+.\gradlew.bat :app:assembleDebug   # debuggable, for development and tests
 .\build.ps1                        # host tests, lint, builds and release preparation
 ```
 
