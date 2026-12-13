@@ -57,10 +57,8 @@ import com.mooscles.designsystem.format.currentNumberLocale
 import com.mooscles.designsystem.format.pluralCount
 import com.mooscles.designsystem.icons.MIcons
 import com.mooscles.designsystem.interaction.ReorderAnnouncer
-import com.mooscles.designsystem.interaction.ReorderState
 import com.mooscles.designsystem.interaction.mFocusRing
 import com.mooscles.designsystem.interaction.rememberReorderState
-import com.mooscles.designsystem.interaction.reorderMover
 import com.mooscles.designsystem.theme.MTheme
 import com.mooscles.screens.format.exerciseName
 import com.mooscles.screens.resources.Res
@@ -113,11 +111,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.stringResource
-import com.mooscles.designsystem.resources.Res as DesignRes
-import com.mooscles.designsystem.resources.ds_reorder_bottom
-import com.mooscles.designsystem.resources.ds_reorder_down
-import com.mooscles.designsystem.resources.ds_reorder_top
-import com.mooscles.designsystem.resources.ds_reorder_up
 
 /** The tag of the editor's list (the old screen's, kept for the shell's tests). */
 const val RoutineEditorTag = "routine-editor-list"
@@ -142,12 +135,8 @@ internal object RoutineEditorTags {
     const val EXERCISE_MENU_LIST = "routine-exercise-menu-list"
     const val EXERCISE_REPLACE = "routine-exercise-menu-replace"
     const val EXERCISE_ABOUT = "routine-exercise-menu-about"
-    const val EXERCISE_UP = "routine-exercise-menu-up"
-    const val EXERCISE_DOWN = "routine-exercise-menu-down"
-    const val EXERCISE_TOP = "routine-exercise-menu-top"
-    const val EXERCISE_BOTTOM = "routine-exercise-menu-bottom"
     const val EXERCISE_REMOVE = "routine-exercise-menu-remove"
-    val EXERCISE_ITEMS = listOf(EXERCISE_REPLACE, EXERCISE_ABOUT, EXERCISE_UP, EXERCISE_DOWN, EXERCISE_TOP, EXERCISE_BOTTOM, EXERCISE_REMOVE)
+    val EXERCISE_ITEMS = listOf(EXERCISE_REPLACE, EXERCISE_ABOUT, EXERCISE_REMOVE)
 
     fun header(entryId: String) = "routine-exercise-$entryId-header"
     fun handle(entryId: String) = "routine-exercise-$entryId-handle"
@@ -194,10 +183,9 @@ private class EditorWait(
  * the list. Every change writes at once; nothing here is saved by a button.
  *
  * A long press on a card's handle lifts it and drags it; the cards then show only their headers (plan decision 14)
- * and one `reorderRoutineExercises` writes the order on release. The four moves are also actions of the handle and
- * items of the card's menu, which hold the new order and announce it. The menu has Replace exercise (asking first when
- * the exercise has manual targets, which a replacement sets back to following the record), About the exercise
- * ([onExerciseInfo]), the moves and Remove from routine (asking first, and naming the sets that go).
+ * and one `reorderRoutineExercises` writes the order on release. The four moves are also actions of the handle for a
+ * screen reader. The menu has Replace exercise (asking first when the exercise has manual targets, which a replacement
+ * sets back to following the record), About the exercise ([onExerciseInfo]) and Remove from routine (asking first, and naming the sets that go).
  *
  * "Start workout" follows the card's rules (plan decision 9): with no workout under way it starts the routine and
  * opens the workout ([onOpenWorkout]); the routine the workout under way came from shows "Resume workout" and only
@@ -694,7 +682,6 @@ fun RoutineEditorRoute(
         confirmReplace = confirmReplace,
         replacing = replacing,
         entries = byId,
-        reorder = reorder,
         state = state,
         actions = actions,
         onMenuFor = { menuFor = it },
@@ -730,7 +717,6 @@ private fun ExerciseOverlays(
     confirmReplace: String?,
     replacing: String?,
     entries: Map<String, PlannedExerciseUi>,
-    reorder: ReorderState<String>,
     state: UiState,
     actions: MoosclesActions,
     onMenuFor: (String?) -> Unit,
@@ -745,12 +731,8 @@ private fun ExerciseOverlays(
         if (entry == null) {
             if (!state.loading) LaunchedEffect(id) { onMenuFor(null) }
         } else {
-            val order = reorder.order
-            val moveTo = reorderMover(reorder, id, exerciseName(entry.exercise))
             ExerciseMenuSheet(
                 entry = entry,
-                index = order.indexOf(id),
-                count = order.size,
                 onReplace = {
                     onMenuFor(null)
                     // A replacement sends manual working sets back to following the record and empties every warm-up
@@ -764,10 +746,6 @@ private fun ExerciseOverlays(
                 onAbout = {
                     onMenuFor(null)
                     onExerciseInfo(entry.exercise.id)
-                },
-                onMoveTo = { to ->
-                    onMenuFor(null)
-                    moveTo(to)
                 },
                 onRemove = {
                     onMenuFor(null)
@@ -920,44 +898,22 @@ private fun EditorMenuSheet(
 }
 
 /**
- * The menu of an exercise card, a bottom sheet under the exercise's name: Replace exercise, About the exercise, Move up,
- * Move down, Move to top, Move to bottom and Remove from routine (destructive, last). "Up" and "top" are off for the
- * first exercise ([index] 0), "down" and "bottom" for the last of [count]. The items scroll under the title.
+ * The menu of an exercise card, a bottom sheet under the exercise's name: Replace exercise, About the exercise and
+ * Remove from routine (destructive, last); the card's drag handle moves it anywhere. The items scroll under the title.
  */
 @Composable
 private fun ExerciseMenuSheet(
     entry: PlannedExerciseUi,
-    index: Int,
-    count: Int,
     onReplace: () -> Unit,
     onAbout: () -> Unit,
-    onMoveTo: (position: Int) -> Unit,
     onRemove: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val first = index <= 0
-    val last = index >= count - 1
     MBottomSheet(onDismiss = onDismiss) {
         SheetTitle(exerciseName(entry.exercise))
         Column(Modifier.testTag(RoutineEditorTags.EXERCISE_MENU_LIST).verticalScroll(rememberScrollState())) {
             MenuItem(MIcons.ArrowLeftRight, stringResource(Res.string.editor_replace), RoutineEditorTags.EXERCISE_REPLACE, onClick = onReplace)
             MenuItem(MIcons.Dumbbell, stringResource(Res.string.editor_about), RoutineEditorTags.EXERCISE_ABOUT, onClick = onAbout)
-            MenuItem(
-                MIcons.ArrowUp, stringResource(DesignRes.string.ds_reorder_up), RoutineEditorTags.EXERCISE_UP,
-                enabled = !first, onClick = { onMoveTo(index - 1) },
-            )
-            MenuItem(
-                MIcons.ArrowDown, stringResource(DesignRes.string.ds_reorder_down), RoutineEditorTags.EXERCISE_DOWN,
-                enabled = !last, onClick = { onMoveTo(index + 1) },
-            )
-            MenuItem(
-                MIcons.ArrowUpToLine, stringResource(DesignRes.string.ds_reorder_top), RoutineEditorTags.EXERCISE_TOP,
-                enabled = !first, onClick = { onMoveTo(0) },
-            )
-            MenuItem(
-                MIcons.ArrowDownToLine, stringResource(DesignRes.string.ds_reorder_bottom), RoutineEditorTags.EXERCISE_BOTTOM,
-                enabled = !last, onClick = { onMoveTo(count - 1) },
-            )
             MenuItem(
                 MIcons.Trash2, stringResource(Res.string.editor_remove_exercise), RoutineEditorTags.EXERCISE_REMOVE,
                 destructive = true, onClick = onRemove,

@@ -1,4 +1,4 @@
-# Android host tests, lint and a debug build on every push and pull request.
+# Android host tests, lint, and debug and release builds on every push and pull request.
 # Check the release script on Linux and Windows when tools/,
 # build.ps1, app/build.gradle.kts (version and signing inputs) or a workflow
 # changes, and on every manual run.
@@ -73,7 +73,7 @@ jobs:
               }
           }
           INIT
-          ./gradlew :app:testDebugUnitTest :shared:testAndroidHostTest :designsystem:testAndroidHostTest :screens:testAndroidHostTest :app:lintDebug :app:assembleDebug --console=plain --continue --init-script "$RUNNER_TEMP/test-diagnostics.init.gradle" > build/ci-diagnostics/host.log 2>&1 &
+          ./gradlew :app:testDebugUnitTest :shared:testAndroidHostTest :designsystem:testAndroidHostTest :screens:testAndroidHostTest :app:lintDebug :app:assembleDebug :app:assembleRelease --console=plain --continue --init-script "$RUNNER_TEMP/test-diagnostics.init.gradle" > build/ci-diagnostics/host.log 2>&1 &
           build_pid=$!
           tail --pid="$build_pid" -n +1 -F build/ci-diagnostics/host.log &
           tail_pid=$!
@@ -111,7 +111,7 @@ jobs:
       - name: APK budget
         if: ${{ !cancelled() }}
         shell: pwsh
-        run: ./tools/check-apk-budget.ps1 -Apk app/build/outputs/apk/debug/app-debug.apk
+        run: ./tools/check-apk-budget.ps1 -Apk app/build/outputs/apk/release/app-release.apk
 
       # Shapes the digits of the design system fonts with HarfBuzz, with and without tnum,
       # and checks each file against the SHA-256 lock. TnumRegressionTest also
@@ -372,7 +372,10 @@ jobs:
           # Start values from Previous (routines and empty workouts): RoutineStartValuesTest +13, RoutineTargetPersistenceTest +5. 1355 + 18 = 1373.
           # Only beaten records, reps at the heaviest load: WorkoutCalculationsTest +3; first-record sections and chip retired:
           # WorkoutDetailModelTest -3, RecordTimelinesTest -1, HistoryRecordsHostTest -2. 1373 + 3 - 6 = 1370.
-          MIN_HOST_TESTS: 1370
+          # Permission return continues the install: AppViewModelInstallHostTest +1. 1370 + 1 = 1371.
+          # Rate-limit fallback to the latest stable update.json: ReleaseClientTest +3. 1371 + 3 = 1374.
+          # Install tap during the permission return no longer drops the install: AppViewModelInstallHostTest +1. 1374 + 1 = 1375.
+          MIN_HOST_TESTS: 1375
         run: |
           $files = @(
               'app/build/test-results/testDebugUnitTest',
@@ -417,12 +420,12 @@ jobs:
 
       # For inspection and for the release-script job only. It is signed with the
       # runner's throwaway debug key, so installed Mooscles builds reject it.
-      - name: Upload debug APK
+      - name: Upload release APK
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: app-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: app-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: warn
           retention-days: 7
 
@@ -489,7 +492,7 @@ jobs:
       run:
         shell: pwsh
     env:
-      APK: app/build/outputs/apk/debug/app-debug.apk
+      APK: app/build/outputs/apk/release/app-release.apk
       SDK_VARIANT: ${{ matrix.sdk }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -498,8 +501,8 @@ jobs:
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: app-debug-apk
-          path: app/build/outputs/apk/debug
+          name: app-release-apk
+          path: app/build/outputs/apk/release
 
       # apksigner and sdkmanager need a recent JDK on PATH.
       - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0

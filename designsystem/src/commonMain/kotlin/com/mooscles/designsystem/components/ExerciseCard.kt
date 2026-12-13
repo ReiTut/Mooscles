@@ -12,13 +12,17 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,13 +38,17 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import kotlin.math.roundToInt
 import com.mooscles.designsystem.format.pluralCount
 import com.mooscles.designsystem.icons.MIcon
 import com.mooscles.designsystem.icons.MIcons
@@ -280,10 +288,9 @@ private fun CardHeader(
             ExerciseThumbnail(media, equipmentIcon, MTheme.sizes.media)
             Column(Modifier.weight(1f)) {
                 MText(name, MTheme.type.titleMd, modifier = Modifier.semantics { heading() })
-                Row(horizontalArrangement = Arrangement.spacedBy(space.s1), verticalAlignment = Alignment.CenterVertically) {
-                    if (media != ExerciseMedia.None) {
-                        MIcon(equipmentIcon, null, Modifier.testTag(ExerciseEquipmentIconTag), size = MTheme.sizes.icon16, tint = colors.textTertiary)
-                    }
+                if (media != ExerciseMedia.None) {
+                    MetaWithIcon(meta, equipmentIcon)
+                } else {
                     MText(meta, MTheme.type.bodyMd, color = colors.textSecondary)
                 }
                 if (subline != null) {
@@ -389,6 +396,35 @@ fun ExerciseThumbnail(media: ExerciseMedia, equipmentIcon: ImageVector, size: Dp
                 size = MTheme.sizes.icon28, tint = colors.textTertiary,
             )
         }
+    }
+}
+
+/**
+ * [meta] with the 16 dp equipment [icon] before its first line. The first line is indented by the icon and its gap,
+ * and the icon is centred on that line, so a long meta ("Plate-loaded machine · Shoulders") wraps back under the
+ * icon instead of into a narrow column beside it. The text and its semantics are [meta] as given.
+ */
+@Composable
+private fun MetaWithIcon(meta: String, icon: ImageVector) {
+    val colors = MTheme.colors
+    val iconSize = MTheme.sizes.icon16
+    // A dp width as sp, so the indent stays the icon's width at any font scale.
+    val indent = with(LocalDensity.current) { (iconSize + MTheme.space.s1).toSp() }
+    var firstLineCenter by remember { mutableFloatStateOf(0f) }
+    Box {
+        BasicText(
+            meta,
+            style = MTheme.type.bodyMd.copy(color = colors.textSecondary, textIndent = TextIndent(firstLine = indent)),
+            onTextLayout = { firstLineCenter = (it.getLineTop(0) + it.getLineBottom(0)) / 2f },
+        )
+        MIcon(
+            icon, null,
+            Modifier
+                .testTag(ExerciseEquipmentIconTag)
+                // Read at placement only: a new layout of the text moves the icon without recomposing it.
+                .offset { IntOffset(0, (firstLineCenter - iconSize.toPx() / 2f).roundToInt()) },
+            size = iconSize, tint = colors.textTertiary,
+        )
     }
 }
 

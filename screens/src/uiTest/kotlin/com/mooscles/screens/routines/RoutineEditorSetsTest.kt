@@ -334,7 +334,7 @@ class RoutineEditorSetsTest {
         waitForIdle()
         onNodeWithContentDescription("Editando carga da série 1").assertIsDisplayed()
         onNodeWithTag(StepperValueTag, useUnmergedTree = true).assertTextEquals("80,0${NBSP}kg")
-        onNodeWithText("passo de 2,5${NBSP}kg").assertIsDisplayed()
+        onNodeWithText("passo de 1${NBSP}kg").assertIsDisplayed()
         load("e1a").assertIsNotFocused()
         assertEquals(emptyList(), fake.calls)
         load("e1a").performClick()
@@ -357,19 +357,19 @@ class RoutineEditorSetsTest {
         // A tap is one step and one write.
         onNodeWithTag(StepperIncreaseTag).performClick()
         waitForIdle()
-        assertEquals(listOf("updateRoutineSet:e1a,8,82.5"), fake.calls)
-        assertEquals("82,5", load("e1a").editableText())
+        assertEquals(listOf("updateRoutineSet:e1a,8,81.0"), fake.calls)
+        assertEquals("81", load("e1a").editableText())
         // A hold steps on and writes once, when it ends.
         mainClock.autoAdvance = false
         onNodeWithTag(StepperIncreaseTag).performTouchInput { down(center) }
         repeat(600) { mainClock.advanceTimeBy(1, ignoreFrameDuration = true) }
-        onNodeWithTag(StepperValueTag, useUnmergedTree = true).assertTextEquals("90,0${NBSP}kg")
+        onNodeWithTag(StepperValueTag, useUnmergedTree = true).assertTextEquals("84,0${NBSP}kg")
         assertEquals(1, fake.writes().size, "a hold writes only when it ends")
         onNodeWithTag(StepperIncreaseTag).performTouchInput { up() }
         repeat(200) { mainClock.advanceTimeBy(1, ignoreFrameDuration = true) }
         mainClock.autoAdvance = true
         waitForIdle()
-        assertEquals(listOf("updateRoutineSet:e1a,8,82.5", "updateRoutineSet:e1a,8,90.0"), fake.writes())
+        assertEquals(listOf("updateRoutineSet:e1a,8,81.0", "updateRoutineSet:e1a,8,84.0"), fake.writes())
     }
 
     @Test

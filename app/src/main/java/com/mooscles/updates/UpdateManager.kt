@@ -38,6 +38,9 @@ class UpdateManager(
     private val checkGate = Mutex()
     private val installGate = Mutex()
     private val downloadGate = Mutex()
+    // Returning from a system screen runs onForeground twice at once (activity result and onResume);
+    // one reconcile holding installGate would make the other's attemptInstall give up silently.
+    private val foregroundGate = Mutex()
     private val installer = UpdateInstaller(context)
     private val notifications = UpdateNotifications(context)
     private val work get() = WorkManager.getInstance(context)
@@ -53,7 +56,7 @@ class UpdateManager(
             verifiedApkReady = s.available?.metadata?.let { apkFile(it.versionCode).let { file -> file.isFile && file.length() == it.apkSize } } ?: false)
     }.flowOn(Dispatchers.IO)
 
-    suspend fun onForeground() = withContext(Dispatchers.IO) {
+    suspend fun onForeground() = withContext(Dispatchers.IO) { foregroundGate.withLock {
         if (!enabled) return@withContext
         try {
             reconcile()
@@ -71,7 +74,7 @@ class UpdateManager(
             if (current.phase in setOf(UpdatePhase.DOWNLOADING, UpdatePhase.WAITING_FOR_WIFI, UpdatePhase.VERIFYING)) enqueueDownload()
             requestCheck(manual = false)
         } catch (e: Exception) { if (e is CancellationException) throw e; report(e) }
-    }
+    } }
 
     override suspend fun onTrainingChanged() {
         if (!enabled) return
@@ -313,7 +316,8 @@ class UpdateManager(
 
     private suspend fun attemptInstall(userInitiated: Boolean) = withContext(Dispatchers.IO) {
         if (!enabled) return@withContext
-        if (!installGate.tryLock()) return@withContext
+        // A user's install waits: the holder may be an Install tap that backed off on the pending permission.
+        if (userInitiated) installGate.lock() else if (!installGate.tryLock()) return@withContext
         var preparedSession = -1
         try {
             trainingGate.withLock {

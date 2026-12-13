@@ -65,8 +65,8 @@ private const val WIDEST_REPS = "999"
 /** The most sets an exercise can have in a workout (`EditRules.MAX_WORKOUT_SETS`). */
 internal const val MAX_SETS = 100
 
-/** One stepper step of the load: 2.5 kg, or 5 lb in pounds. */
-internal fun loadStep(pounds: Boolean): Double = if (pounds) 5.0 else 2.5
+/** One stepper step of the load: 1 kg, or 5 lb in pounds. */
+internal fun loadStep(pounds: Boolean): Double = if (pounds) 5.0 else 1.0
 
 /** A load in a field's unit with at least one decimal, as the stepper shows it: `85.0`, `87.5`, `82.25`. */
 internal fun stepperPlain(value: Double): String = MoosclesNumbers.plain(value).let { if ('.' in it) it else "$it.0" }
@@ -226,8 +226,8 @@ internal class SetRowEditor(
 }
 
 /**
- * The editing tools under a row in edit: the [Stepper] of [target]'s field (2.5 kg, 5 lb or 1 rep,
- * with "step of 2.5 kg" under it) and the keyboard button (48 dp). Each step changes the draft;
+ * The editing tools under a row in edit: the [Stepper] of [target]'s field (1 kg, 5 lb or 1 rep,
+ * with "step of 1 kg" under it) and the keyboard button (48 dp). Each step changes the draft;
  * the end of a run of steps (a tap, or lifting after a hold) writes once. The stepper is named
  * "Editing load of set 4" and takes the focus when [SetEditTarget.stepperFocus] asks (D21).
  *

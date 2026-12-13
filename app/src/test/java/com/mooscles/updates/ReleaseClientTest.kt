@@ -184,6 +184,60 @@ class ReleaseClientTest {
         assertEquals(now + 60_000, failure { ReleaseClient(transport) { now }.check("com.mooscles", 5, 35) }.retryAtMillis)
     }
 
+    private fun rateLimited(transport: FakeTransport) {
+        transport.responses[ReleaseUrls.API_URL] = HttpResponse(403, mapOf(
+            "X-RateLimit-Remaining" to "0", "X-RateLimit-Reset" to ((now + 300_000) / 1000).toString()))
+    }
+
+    /** GitHub redirects the latest-release link to the tagged asset, then to its file host. */
+    private fun latestStable(transport: FakeTransport, details: UpdateMetadata, tag: String?) {
+        transport.responses[ReleaseUrls.LATEST_METADATA_URL] = HttpResponse(200, body = UpdateJson.encodeMetadata(details),
+            visitedUrls = listOfNotNull(ReleaseUrls.LATEST_METADATA_URL,
+                tag?.let { "https://github.com/ReiTut/Mooscles/releases/download/$it/update.json" },
+                "https://release-assets.githubusercontent.com/github-production-release-asset/1/update.json"))
+    }
+
+    @Test fun rateLimitedApiFallsBackToTheLatestStableReleaseWithTaggedLinks() {
+        val details = metadata(7)
+        val transport = FakeTransport().also { rateLimited(it); latestStable(it, details, "v1.7") }
+
+        val result = ReleaseClient(transport) { now }.check("com.mooscles", 5, 35)
+
+        val update = result.available!!
+        assertEquals(7L, update.metadata.versionCode)
+        assertEquals("https://github.com/ReiTut/Mooscles/releases/download/v1.7/Mooscles-7.apk", update.apkUrl)
+        assertEquals("https://github.com/ReiTut/Mooscles/releases/tag/v1.7", update.releaseUrl)
+        assertFalse(update.prerelease)
+        assertTrue(update.releaseNotes.isNotBlank())
+        // Stored exactly like an API result, so the store and older builds accept it.
+        assertEquals(update, UpdateJson.decodeAvailable(UpdateJson.encodeAvailable(update)))
+        assertTrue(ReleaseUrls.isAllowedConnection(ReleaseUrls.LATEST_METADATA_URL))
+        assertFalse(ReleaseUrls.isReleaseAsset(ReleaseUrls.LATEST_METADATA_URL))
+    }
+
+    @Test fun fallbackWithNothingNewerIsUpToDateOnStableButKeepsThePauseWithPrereleases() {
+        val details = metadata(7)
+        val transport = FakeTransport().also { rateLimited(it); latestStable(it, details, "v1.7") }
+
+        val upToDate = ReleaseClient(transport) { now }.check("com.mooscles", 7, 35)
+        assertNull(upToDate.available)
+        // No diagnostics, so the app says "latest version" rather than "releases lack metadata".
+        assertTrue(upToDate.diagnostics.isEmpty())
+        // The latest stable says nothing about prereleases, so that channel waits for the API.
+        assertEquals(now + 300_000, failure {
+            ReleaseClient(transport) { now }.check("com.mooscles", 7, 35, includePrereleases = true) }.retryAtMillis)
+    }
+
+    @Test fun fallbackThatCannotBeTrustedKeepsTheRateLimitPause() {
+        val transport = FakeTransport().also { rateLimited(it) }
+        // Missing (404), no tagged redirect, or another app's metadata: the original pause stands.
+        assertEquals(now + 300_000, failure { ReleaseClient(transport) { now }.check("com.mooscles", 5, 35) }.retryAtMillis)
+        latestStable(transport, metadata(7), tag = null)
+        assertEquals(now + 300_000, failure { ReleaseClient(transport) { now }.check("com.mooscles", 5, 35) }.retryAtMillis)
+        latestStable(transport, metadata(7, applicationId = "com.other"), "v1.7")
+        assertEquals(now + 300_000, failure { ReleaseClient(transport) { now }.check("com.mooscles", 5, 35) }.retryAtMillis)
+    }
+
     @Test fun metadataNetworkFailureCannotBeReportedAsSuccessfulNoUpdateCheck() {
         val details = metadata()
         val transport = fixture(release(details) to details)

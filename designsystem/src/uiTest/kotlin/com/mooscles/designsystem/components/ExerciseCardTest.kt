@@ -73,6 +73,35 @@ class ExerciseCardTest {
         onNodeWithTag(ExerciseOfflineTextTag, useUnmergedTree = true).assertDoesNotExist()
     }
 
+    /**
+     * A long meta beside the equipment icon wraps as one paragraph: the text starts at the icon (its first line is
+     * indented by it), so later lines run back under the icon instead of into a narrow column, and the icon sits on
+     * the first line.
+     */
+    @OptIn(ExperimentalTestApi::class)
+    @Test
+    fun longMetaWrapsUnderTheEquipmentIcon() = runComposeUiTest {
+        val meta = "Plate-loaded machine · Shoulders"
+        withTheme {
+            ProvideAppLocale("en") {
+                Box(Modifier.width(240.dp)) {
+                    ExerciseCardHeader(
+                        "Plate-loaded shoulder press", meta, ExerciseMedia.Image(ColorPainter(Color.Gray)), MIcons.Barbell,
+                        onMenu = {}, collapsed = true,
+                    )
+                }
+            }
+        }
+        waitForIdle()
+        val icon = onNodeWithTag(ExerciseEquipmentIconTag, useUnmergedTree = true).getBoundsInRoot()
+        val text = onNodeWithText(meta, useUnmergedTree = true).getBoundsInRoot()
+        assertEquals(16.dp, icon.right - icon.left)
+        assertTrue(text.left <= icon.left, "the text starts at the icon: ${text.left} / ${icon.left}")
+        // body.md lines are 20 sp: more than one line means the meta wrapped.
+        assertTrue(text.bottom - text.top > 20.dp, "the meta wraps at this width: ${text.bottom - text.top}")
+        assertTrue(icon.top >= text.top && icon.bottom <= text.top + 20.dp, "the icon sits on the first line: $icon / $text")
+    }
+
     @OptIn(ExperimentalTestApi::class)
     @Test
     fun headerWithoutToggleIsNotAButtonAndNamesItsMenu() = runComposeUiTest {

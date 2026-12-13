@@ -1,4 +1,4 @@
-param([string[]]$Tasks = @(':app:testDebugUnitTest', ':shared:testAndroidHostTest', ':designsystem:testAndroidHostTest', ':screens:testAndroidHostTest', ':app:lintDebug', ':app:assembleDebug', ':app:assembleDebugAndroidTest'))
+param([string[]]$Tasks = @(':app:testDebugUnitTest', ':shared:testAndroidHostTest', ':designsystem:testAndroidHostTest', ':screens:testAndroidHostTest', ':app:lintDebug', ':app:assembleDebug', ':app:assembleRelease', ':app:assembleDebugAndroidTest'))
 $ErrorActionPreference = 'Stop'
 $projectRoot = $PSScriptRoot
 # Windows PowerShell 5.x defines neither $IsLinux nor $IsMacOS and only runs on Windows.
@@ -13,10 +13,11 @@ try {
     & $gradleWrapper @Tasks --console=plain
     if ($LASTEXITCODE -ne 0) { throw "Gradle failed with exit code $LASTEXITCODE" }
     $buildOutputs = Join-Path (Join-Path $projectRoot 'app') (Join-Path 'build' 'outputs')
-    $debugApk = Join-Path (Join-Path (Join-Path $buildOutputs 'apk') 'debug') 'app-debug.apk'
-    if (($Tasks | Where-Object { $_ -match '(^|:)assembleDebug$' }) -and (Test-Path -LiteralPath $debugApk -PathType Leaf)) {
-        $releaseAssets = & (Join-Path (Join-Path $projectRoot 'tools') 'prepare-release.ps1') -ApkPath $debugApk `
-            -OutputDirectory (Join-Path $buildOutputs 'release') -PreviousVersionCode 33
+    # The distributed APK is the optimized release build (not debuggable, R8), signed by the debug key.
+    $releaseApk = Join-Path (Join-Path (Join-Path $buildOutputs 'apk') 'release') 'app-release.apk'
+    if (($Tasks | Where-Object { $_ -match '(^|:)assembleRelease$' }) -and (Test-Path -LiteralPath $releaseApk -PathType Leaf)) {
+        $releaseAssets = & (Join-Path (Join-Path $projectRoot 'tools') 'prepare-release.ps1') -ApkPath $releaseApk `
+            -OutputDirectory (Join-Path $buildOutputs 'release') -PreviousVersionCode 38
         Write-Output "Verified release APK: $($releaseAssets.ApkPath)"
         Write-Output "Update metadata: $($releaseAssets.MetadataPath)"
     }

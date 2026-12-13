@@ -185,12 +185,12 @@ class PlannedSetDraftsTest {
     }
 
     @Test
-    fun stepsUseTwoAndAHalfKgOrFiveLbAndOneRep() {
+    fun stepsUseOneKgOrFiveLbAndOneRep() {
         val kg = drafts()
-        assertEquals(PlannedSave("bench-2", 8, 19.5), kg.step("bench-2", SetField.LOAD, 1))
-        assertEquals("19.5", kg.shown("bench-2", SetField.LOAD))
-        assertEquals(PlannedSave("bench-2", 9, 19.5), kg.step("bench-2", SetField.REPS, 1))
-        assertEquals(PlannedSave("bench-2", 8, 19.5), kg.step("bench-2", SetField.REPS, -1))
+        assertEquals(PlannedSave("bench-2", 8, 18.0), kg.step("bench-2", SetField.LOAD, 1))
+        assertEquals("18", kg.shown("bench-2", SetField.LOAD))
+        assertEquals(PlannedSave("bench-2", 9, 18.0), kg.step("bench-2", SetField.REPS, 1))
+        assertEquals(PlannedSave("bench-2", 8, 18.0), kg.step("bench-2", SetField.REPS, -1))
 
         reset()
         val lb = drafts(pounds = true)
@@ -334,7 +334,7 @@ class PlannedSetDraftsTest {
 
         d.useLocale(NumberLocale.PT_BR)
 
-        assertEquals("19.5", d.shown("bench-2", SetField.LOAD))
+        assertEquals("18", d.shown("bench-2", SetField.LOAD))
         assertEquals(held, d.release("bench-2"))
         assertNull(d.release("bench-2"))
         assertEquals("19,5", d.loadText(19.5))

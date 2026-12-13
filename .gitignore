@@ -44,8 +44,12 @@ service_account*.json
 # Keep source, Room schemas, and the Gradle wrapper (including its JAR).
 .vscode/
 
-# Phase evidence that stays local (captures not cited in a report, generated fixtures)
-docs/superpowers/reports/*/local/
+# Agent instructions and AI workflow documents stay local
+AGENTS.md
+CLAUDE.md
+SHARING.md
+.claude/
+docs/superpowers/
 
 # 1Password vault or private items
 docs/private

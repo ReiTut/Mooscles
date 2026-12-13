@@ -64,6 +64,13 @@ class SystemBarsThemeHostTest {
             compose.waitUntil(30_000) {
                 compose.onAllNodes(androidx.compose.ui.test.hasTestTag("routines-list")).fetchSemanticsNodes().isNotEmpty()
             }
+            // The theme preference is read off the main thread, and until it arrives the bars follow the light system
+            // (MainActivity.barsDark): the list can be drawn first under load, so wait for the app's dark theme.
+            compose.waitUntil(30_000) {
+                var light = true
+                scenario.onActivity { light = WindowCompat.getInsetsController(it.window, it.window.decorView).isAppearanceLightStatusBars }
+                !light
+            }
             compose.waitForIdle()
             scenario.onActivity { activity ->
                 val night = activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK

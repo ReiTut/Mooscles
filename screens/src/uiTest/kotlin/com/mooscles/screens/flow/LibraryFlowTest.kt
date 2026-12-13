@@ -263,7 +263,7 @@ class LibraryFlowTest {
             assertEquals(1, harness.repository.snapshot().workouts.size)
             checkNotNull(harness.repository.workout(seeded.pastWorkoutId))
         } finally {
-            runOnUiThread { harness.close() }
+            harness.close()
         }
     }
 

@@ -32,8 +32,6 @@
     <string name="workout_menu_about">Sobre o exercício</string>
     <string name="workout_menu_history">Progresso do exercício</string>
     <string name="workout_menu_swap">Trocar exercício</string>
-    <string name="workout_menu_move_up">Mover para cima</string>
-    <string name="workout_menu_move_down">Mover para baixo</string>
     <string name="workout_menu_how_to_log">Como registrar</string>
     <string name="workout_menu_remove">Remover exercício</string>
     <plurals name="workout_remove_exercise_text">

@@ -27,9 +27,16 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.geometry.Offset
+import com.mooscles.designsystem.interaction.ReorderAnnouncer
+import com.mooscles.designsystem.interaction.ReorderState
+import com.mooscles.screens.INJECTS_DRAG
 import androidx.compose.ui.test.assertWidthIsEqualTo
-import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
@@ -125,6 +132,7 @@ class ExerciseListTest {
     private class Shown {
         lateinit var screen: ActiveWorkoutScreenState
         lateinit var list: LazyListState
+        lateinit var reorder: ReorderState<String>
 
         /** What the cards asked of the screen through their callbacks. */
         val callbacks = mutableListOf<String>()
@@ -163,14 +171,17 @@ class ExerciseListTest {
                 )
             }
             val current = exercises.value
+            val reorder = rememberExerciseReorder(list, "w", current, actions)
+            shown.reorder = reorder
             Box(Modifier.fillMaxSize().endsSetEditingOnOutsideTap(screen)) {
                 LazyColumn(
                     Modifier.fillMaxSize().testTag(LIST),
                     state = list,
                     contentPadding = PaddingValues(horizontal = 16.dp),
                 ) {
-                    exerciseCards(current, pounds, screen, actions, callbacks)
+                    exerciseCards(current, pounds, screen, actions, callbacks, reorder)
                 }
+                ReorderAnnouncer(reorder)
             }
             CardAdvance(current, screen, list)
             howToLog?.let { HowToLogSheet(it) { howToLog = null } }
@@ -558,14 +569,14 @@ class ExerciseListTest {
     }
 
     @Test
-    fun menuHasTheSevenItems() = runComposeUiTest {
+    fun menuHasTheFiveItems() = runComposeUiTest {
         val exercises = mutableStateOf(
             listOf(WorkoutExerciseUi("e1", bench, sets = sets("s", 1)), WorkoutExerciseUi("e2", curl, sets = sets("c", 1))),
         )
         showList(exercises, Actions(exercises))
         openMenu("e1")
         val labels = listOf(
-            "Sobre o exercício", "Progresso do exercício", "Trocar exercício", "Mover para cima", "Mover para baixo", "Como registrar", "Remover exercício",
+            "Sobre o exercício", "Progresso do exercício", "Trocar exercício", "Como registrar", "Remover exercício",
         )
         val tops = ExerciseMenuTags.all.mapIndexed { i, tag ->
             val item = onNodeWithTag(tag)
@@ -574,10 +585,6 @@ class ExerciseListTest {
             item.fetchSemanticsNode().boundsInRoot.top
         }
         assertEquals(tops.sorted(), tops, "in this order")
-        // The first exercise cannot move up; the others can move.
-        onNodeWithTag(ExerciseMenuTags.MOVE_UP).assertIsNotEnabled()
-        onNodeWithTag(ExerciseMenuTags.MOVE_DOWN).assertIsEnabled()
-
         // "How to log" opens the full explanation of the convention.
         onNodeWithTag(ExerciseMenuTags.HOW_TO_LOG).performClick()
         waitForIdle()
@@ -668,24 +675,84 @@ class ExerciseListTest {
         onNodeWithTag(ExerciseMenuTags.SWAP).assertDoesNotExist()
     }
 
+    // --- Dragging ------------------------------------------------------------------------------
+
+    private fun ComposeUiTest.lift(entryId: String) {
+        val handle = onNodeWithTag(exerciseHandleTag(entryId), useUnmergedTree = true)
+        var longPress = 0L
+        handle.performTouchInput {
+            longPress = viewConfiguration.longPressTimeoutMillis
+            down(center)
+        }
+        mainClock.advanceTimeBy(longPress + 100)
+        waitForIdle()
+    }
+
+    private fun ComposeUiTest.dragBy(dy: Float) {
+        val step = dy / 20
+        repeat(20) {
+            onNodeWithTag(LIST).performTouchInput { moveBy(Offset(0f, step)) }
+            waitForIdle()
+        }
+    }
+
+    private fun ComposeUiTest.release() {
+        onNodeWithTag(LIST).performTouchInput { up() }
+        waitForIdle()
+    }
+
+    /** The ids of the cards whose headers are laid out, top to bottom. */
+    private fun ComposeUiTest.headerIds(ids: List<String>): List<String> =
+        ids.filter { onAllNodesWithTag(exerciseHeaderTag(it)).fetchSemanticsNodes().isNotEmpty() }
+            .sortedBy { header(it).fetchSemanticsNode().boundsInRoot.top }
+
+    private fun threeExercises() = mutableStateOf(
+        listOf(
+            WorkoutExerciseUi("e1", bench, sets = sets("s", 2)),
+            WorkoutExerciseUi("e2", curl, sets = sets("c", 2)),
+            WorkoutExerciseUi("e3", pullUp, sets = sets("p", 2)),
+        ),
+    )
+
     @Test
-    fun moveUpAndDownCallMove() = runComposeUiTest {
-        val exercises = mutableStateOf(
-            listOf(WorkoutExerciseUi("e1", bench, sets = sets("s", 1)), WorkoutExerciseUi("e2", curl, sets = sets("c", 1))),
-        )
+    fun dragCollapsesCardsAndReordersOnDrop() = runComposeUiTest {
+        if (!INJECTS_DRAG) return@runComposeUiTest
+        val exercises = threeExercises()
         val actions = Actions(exercises)
         showList(exercises, actions)
-        openMenu("e2")
-        onNodeWithTag(ExerciseMenuTags.MOVE_DOWN).assertIsNotEnabled()
-        onNodeWithTag(ExerciseMenuTags.MOVE_UP).performClick()
-        waitForIdle()
-        assertEquals(listOf("moveWorkoutExercise:e2,-1"), actions.calls)
-        onNodeWithTag(ExerciseMenuTags.MOVE_UP).assertDoesNotExist()
+        onNode(row("s1")).assertExists()
+        lift("e1")
+        // While one is dragged, every card shows only its header.
+        onAllNodes(row("s1")).assertCountEquals(0)
+        onAllNodesWithTag(exerciseFooterTag("e1")).assertCountEquals(0)
+        val ids = listOf("e1", "e2", "e3")
+        assertEquals(ids, headerIds(ids))
+        val pitch = header("e2").fetchSemanticsNode().boundsInRoot.top - header("e1").fetchSemanticsNode().boundsInRoot.top
+        dragBy(pitch * 1.1f)
+        // Nothing is written until the finger lifts.
+        assertEquals(emptyList(), actions.calls)
+        release()
+        assertEquals(listOf("reorderWorkoutExercises:w,e2|e1|e3"), actions.calls)
+        assertEquals(listOf("e2", "e1", "e3"), headerIds(ids))
+        // The cards open again.
+        onNode(row("s1")).assertExists()
+    }
 
-        openMenu("e1")
-        onNodeWithTag(ExerciseMenuTags.MOVE_DOWN).performClick()
+    @Test
+    fun handleIsLabeledAndMovesForAScreenReader() = runComposeUiTest {
+        val exercises = threeExercises()
+        val actions = Actions(exercises)
+        showList(exercises, actions)
+        val handle = onNodeWithTag(exerciseHandleTag("e1"), useUnmergedTree = true)
+        handle.assertContentDescriptionEquals("Reordenar Supino reto")
+        handle.assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+        val moves = handle.fetchSemanticsNode().config[SemanticsActions.CustomActions]
+        // The first card: only down and to the bottom.
+        assertEquals(listOf("Mover para baixo", "Mover para o fim"), moves.map { it.label })
+        runOnUiThread { moves.first().action() }
         waitForIdle()
-        assertEquals(listOf("moveWorkoutExercise:e2,-1", "moveWorkoutExercise:e1,1"), actions.calls)
+        assertEquals(listOf("reorderWorkoutExercises:w,e2|e1|e3"), actions.calls)
+        assertEquals(listOf("e2", "e1", "e3"), headerIds(listOf("e1", "e2", "e3")))
     }
 
     @Test

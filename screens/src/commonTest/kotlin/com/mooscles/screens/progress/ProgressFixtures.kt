@@ -13,8 +13,6 @@ private var nextId = 0
 
 private fun id(prefix: String): String = "$prefix-${++nextId}"
 
-const val DAY = 86_400_000L
-const val HOUR = 3_600_000L
 
 val bench = ExerciseUi("catalog_barbell_bench_flat", "Barbell bench press", "Chest", "Barbell", "Total load")
 val dumbbellPress = ExerciseUi("catalog_dumbbell_bench_flat", "Flat dumbbell bench press", "Chest", "Dumbbell", "Per hand")

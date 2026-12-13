@@ -29,6 +29,11 @@ internal fun deleteFlowDirectory(directory: String) {
     File(directory).deleteRecursively()
 }
 
+/** Runs [block] on the main thread and waits for it; call it from the test thread. */
+internal fun runOnMainSync(block: () -> Unit) {
+    InstrumentationRegistry.getInstrumentation().runOnMainSync(block)
+}
+
 /**
  * `<directory>/mooscles.db` through the app's own path on Android: Room with the system SQLite
  * ([AndroidSQLiteDriver]) and [buildMooscles] (the migrations and the creation callback). Room

@@ -169,7 +169,7 @@ class ProgressFlowTest {
             assertEquals(benchName(run), textOf(onNodeWithTag(ExerciseInfoTags.TITLE).fetchSemanticsNode().config))
             sweep(run, "detail", numbers = 1)
         } finally {
-            runOnUiThread { harness.close() }
+            harness.close()
         }
     }
 

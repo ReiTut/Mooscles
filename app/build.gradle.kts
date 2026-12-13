@@ -10,8 +10,8 @@ android {
         applicationId = "com.mooscles"
         minSdk = 26
         targetSdk = 35
-        versionCode = 34
-        versionName = "1.5.11"
+        versionCode = 39
+        versionName = "1.5.16"
         // The updater runs everywhere except the side-by-side `preview` build (below).
         buildConfigField("boolean", "UPDATER_ENABLED", "true")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -20,25 +20,30 @@ android {
     // Both supported languages must remain available for offline in-app switching in bundles too.
     bundle { language { enableSplit = false } }
     buildTypes {
-        // Installs beside the distributed app (own applicationId, own data, own launcher entry) and
-        // can never update or replace it: the updater is off. Signed with the debug key like debug.
-        create("preview") {
-            initWith(getByName("debug"))
-            applicationIdSuffix = ".preview"
-            versionNameSuffix = "-preview"
-            buildConfigField("boolean", "UPDATER_ENABLED", "false")
-            matchingFallbacks += listOf("debug")
-        }
-        // A release-like local measurement build. Use the existing distributed
-        // certificate, package and data instead of creating another application.
-        create("performance") {
-            initWith(getByName("release"))
+        // The distributed APK. Android never compiles a debuggable app ahead of time, so shipping
+        // debug kept the app interpreted (spec 2026-12-12-optimized-release-build).
+        getByName("release") {
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
+            // Same identity as every distributed build: changing the key would block updates.
             signingConfig = signingConfigs.getByName("debug")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+        // Installs beside the distributed app (own applicationId, own data, own launcher entry) and
+        // can never update or replace it: the updater is off. Built like the release, so a phone
+        // test matches what ships.
+        create("preview") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".preview"
+            versionNameSuffix = "-preview"
+            buildConfigField("boolean", "UPDATER_ENABLED", "false")
             matchingFallbacks += listOf("release")
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+        // The release build, shell-profileable (its manifest in src/performance) for local measurements.
+        create("performance") {
+            initWith(getByName("release"))
+            matchingFallbacks += listOf("release")
         }
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

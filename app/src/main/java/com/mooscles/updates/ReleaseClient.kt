@@ -47,9 +47,13 @@ class ReleaseCheckException(
     message: String,
     val retryAtMillis: Long? = null,
     cause: Throwable? = null,
+    /** GitHub's API refused the request (403/429): other github.com downloads still work. */
+    val rateLimited: Boolean = false,
 ) : IOException(message, cause)
 
-data class HttpResponse(val status: Int, val headers: Map<String, String> = emptyMap(), val body: String = "") {
+/** [visitedUrls] lists the request URL and every redirect followed to reach this response. */
+data class HttpResponse(val status: Int, val headers: Map<String, String> = emptyMap(), val body: String = "",
+    val visitedUrls: List<String> = emptyList()) {
     fun header(name: String): String? = headers.entries.firstOrNull { it.key.equals(name, ignoreCase = true) }?.value
 }
 
@@ -62,7 +66,9 @@ fun interface HttpTransport {
 class GitHubHttpTransport : HttpTransport {
     override fun execute(url: String, headers: Map<String, String>): HttpResponse {
         var destination = url
+        val visited = mutableListOf<String>()
         repeat(6) { redirect ->
+            visited += destination
             if (!ReleaseUrls.isAllowedConnection(destination)) throw IOException("Update URL is not a trusted GitHub address")
             val connection = URL(destination).openConnection() as HttpURLConnection
             connection.instanceFollowRedirects = false
@@ -93,7 +99,7 @@ class GitHubHttpTransport : HttpTransport {
                         }
                         output.toString(Charsets.UTF_8.name())
                     } else ""
-                    return HttpResponse(status, responseHeaders, body)
+                    return HttpResponse(status, responseHeaders, body, visited.toList())
                 }
             } finally {
                 connection.disconnect()
@@ -118,7 +124,15 @@ class ReleaseClient(
         val responses = cache.responses.toMutableMap()
         val usedUrls = mutableSetOf<String>()
         val diagnostics = mutableListOf<String>()
-        val listBody = fetch(ReleaseUrls.API_URL, responses, usedUrls)
+        val listBody = try { fetch(ReleaseUrls.API_URL, responses, usedUrls) } catch (limited: ReleaseCheckException) {
+            if (!limited.rateLimited) throw limited
+            val latest = latestStable(applicationId, installedVersionCode, sdkInt) ?: throw limited
+            // Nothing newer in stable says nothing about prereleases: that channel waits for the API.
+            if (latest.update == null && includePrereleases) throw limited
+            // shortcut: "latest" is the newest published release, not the highest versionCode; a recovery
+            // release published after a higher one reads as "up to date" until the API answers again.
+            return ReleaseCheckResult(latest.update, ReleaseCache(responses.filterKeys { it in usedUrls }))
+        }
         val releases = try { JSONArray(listBody) } catch (error: Exception) {
             throw ReleaseCheckException("GitHub returned an invalid release list", nowMillis() + 15 * 60_000, error)
         }
@@ -176,6 +190,35 @@ class ReleaseClient(
         return ReleaseCheckResult(selected, ReleaseCache(responses.filterKeys { it in usedUrls }), diagnostics.distinct())
     }
 
+    private class LatestStable(val update: AvailableUpdate?)
+
+    /**
+     * The API's 60 requests an hour are per public IP, often shared. The latest release's update.json is
+     * a plain github.com download outside that limit. Its redirect names the real tag, so the update is
+     * stored with the same tagged links an API result has. Null when it cannot be trusted.
+     */
+    private fun latestStable(applicationId: String, installedVersionCode: Long, sdkInt: Int): LatestStable? {
+        val response = try {
+            transport.execute(ReleaseUrls.LATEST_METADATA_URL,
+                mapOf("Accept" to "application/json", "User-Agent" to "Mooscles-Android-Updater"))
+        } catch (_: IOException) { return null }
+        if (response.status != 200 || response.body.toByteArray(Charsets.UTF_8).size > 65536) return null
+        val metadata = UpdateJson.decodeMetadata(response.body) ?: return null
+        if (metadata.applicationId != applicationId) return null
+        val taggedMetadata = response.visitedUrls.firstOrNull {
+            ReleaseUrls.isReleaseAsset(it) && it.endsWith("/update.json") && !it.contains("/releases/latest/")
+        } ?: return null
+        val tagPrefix = taggedMetadata.removeSuffix("update.json")
+        val tag = tagPrefix.removePrefix("${ReleaseUrls.REPOSITORY_URL}/releases/download/").removeSuffix("/")
+        if (tag.isEmpty() || '/' in tag) return null
+        val apkUrl = tagPrefix + metadata.apkFileName
+        val releaseUrl = "${ReleaseUrls.REPOSITORY_URL}/releases/tag/$tag"
+        if (!ReleaseUrls.isApkAsset(apkUrl) || !ReleaseUrls.isRelease(releaseUrl)) return null
+        if (metadata.minSdk > sdkInt || metadata.versionCode <= installedVersionCode) return LatestStable(null)
+        return LatestStable(AvailableUpdate(metadata, apkUrl, releaseUrl,
+            "GitHub limited update checks, so the release notes could not be loaded. They are on the release page.", false))
+    }
+
     private fun fetch(url: String, cache: MutableMap<String, CachedResponse>, usedUrls: MutableSet<String>): String {
         usedUrls += url
         val previous = cache[url]
@@ -206,7 +249,8 @@ class ReleaseClient(
             }
             val reset = if (response.header("X-RateLimit-Remaining") == "0")
                 response.header("X-RateLimit-Reset")?.toLongOrNull()?.takeIf { it in 0..Long.MAX_VALUE / 1000 }?.times(1000) else null
-            throw ReleaseCheckException("GitHub has limited update requests. The app will retry later.", maxOf(now + 60_000, retryAfter ?: 0, reset ?: 0))
+            throw ReleaseCheckException("GitHub has limited update requests. The app will retry later.",
+                maxOf(now + 60_000, retryAfter ?: 0, reset ?: 0), rateLimited = url == ReleaseUrls.API_URL)
         }
         if (response.status in 500..599 || response.status == 408) {
             throw ReleaseCheckException("GitHub is temporarily unavailable. The app will retry later.", now + 60_000)

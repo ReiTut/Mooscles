@@ -33,9 +33,11 @@ import com.mooscles.updates.UpdateCoordinator
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancelAndJoin
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.sync.Mutex
@@ -105,15 +107,26 @@ internal class FlowHarness {
      * Clears the view model (cancelling its scope), stops the timer and the store and waits for
      * their work to end (a tick or a write must not hit a closed database or a deleted file), then
      * closes the database and deletes the files.
+     *
+     * Call it from the test thread, never inside `runOnUiThread`: DataStore runs an edit's
+     * transform in the caller's context, so a rest the view model just started has its transform
+     * queued on the main thread, and joining the store while blocking that thread never returns.
      */
     fun close() {
-        viewModels.clear()
+        runOnMainSync { viewModels.clear() }
         runBlocking {
-            timerScope.coroutineContext.job.cancelAndJoin()
-            storeScope.coroutineContext.job.cancelAndJoin()
+            withTimeout(CLOSE_TIMEOUT) {
+                val jobs = listOf(timerScope.coroutineContext.job, storeScope.coroutineContext.job)
+                jobs.forEach { it.cancel() }
+                jobs.joinAll()
+            }
         }
         database.close()
         deleteFlowDirectory(directory)
+    }
+
+    private companion object {
+        val CLOSE_TIMEOUT = 30.seconds
     }
 }
 
