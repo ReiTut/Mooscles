@@ -229,8 +229,9 @@ class UpdateStorePolicyTest {
         store.change { it.copy(automatic = false) }
         val calls = AtomicInteger()
         var limited = true
-        val transport = HttpTransport { _, _ ->
-            calls.incrementAndGet()
+        // Counts GitHub API requests; a limited check also tries the latest-release fallback, limited too here.
+        val transport = HttpTransport { url, _ ->
+            if (url == ReleaseUrls.API_URL) calls.incrementAndGet()
             if (limited) HttpResponse(429, mapOf("Retry-After" to "300")) else HttpResponse(200, body = "[]")
         }
         assertTrue(manager(transport).check(false))

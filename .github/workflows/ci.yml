@@ -373,7 +373,8 @@ jobs:
           # Only beaten records, reps at the heaviest load: WorkoutCalculationsTest +3; first-record sections and chip retired:
           # WorkoutDetailModelTest -3, RecordTimelinesTest -1, HistoryRecordsHostTest -2. 1373 + 3 - 6 = 1370.
           # Permission return continues the install: AppViewModelInstallHostTest +1. 1370 + 1 = 1371.
-          MIN_HOST_TESTS: 1371
+          # Rate-limit fallback to the latest stable update.json: ReleaseClientTest +3. 1371 + 3 = 1374.
+          MIN_HOST_TESTS: 1374
         run: |
           $files = @(
               'app/build/test-results/testDebugUnitTest',
