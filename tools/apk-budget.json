@@ -1,7 +1,7 @@
 {
-  "baseCommit": "4be331032f8a699c128ea2999ac5d07f07f84af2",
-  "baseApkSource": "PLACEHOLDER: local :app:assembleRelease of main 4be3310 on 2026-12-12 (3,612,442 bytes); replace with the app-release-apk artifact of the first CI run of chore/optimized-release-build",
-  "baseApkBytes": 3612442,
+  "baseCommit": "9d4e62f74f2474dd37212dbb4183e64956143e9e",
+  "baseApkSource": "app-release-apk artifact of CI run 49056277298 (push) on chore/optimized-release-build at 9d4e62f: the first optimized release APK, before 1.5.15",
+  "baseApkBytes": 3612318,
   "maxGrowthBytes": 524288,
   "maxFontBytes": 921600,
   "maxFontsAndIconsBytes": 1048576
