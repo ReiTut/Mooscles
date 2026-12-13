@@ -61,7 +61,8 @@ class UiFlowHostTest {
                 shadowOf(Looper.getMainLooper()).idle()
                 Thread.sleep(5)
             }
-            assertTrue("Test preferences were not saved before the Activity launched", preferences.isCompleted)
+            // The stall has no known cause yet; every thread's stack shows what the writes wait on.
+            if (!preferences.isCompleted) fail("Test preferences were not saved before the Activity launched\n" + threadDump())
             runBlocking { preferences.await() } // Already completed; propagates setup errors.
             preparedApplication = app
         }
@@ -73,6 +74,11 @@ class UiFlowHostTest {
         }
     }
     @get:Rule(order = 1) val compose = createAndroidComposeRule<MainActivity>()
+
+    private fun threadDump(): String = Thread.getAllStackTraces().entries.sortedBy { it.key.name }
+        .joinToString("\n") { (thread, frames) ->
+            "\"${thread.name}\" ${thread.state}" + frames.take(40).joinToString("") { "\n    at $it" }
+        }
 
     private fun resetApplicationFactory() {
         ViewModelProvider.AndroidViewModelFactory::class.java.getDeclaredField("_instance")
