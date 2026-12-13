@@ -112,14 +112,14 @@ try {
         throw 'Lint results are missing or contain errors.'
     }
     $assets = & (Join-Path (Join-Path $projectRoot 'tools') 'prepare-release.ps1') `
-        -ApkPath (Join-Path (Join-Path (Join-Path $appBuild 'outputs') 'apk') (Join-Path 'debug' 'app-debug.apk')) `
+        -ApkPath (Join-Path (Join-Path (Join-Path $appBuild 'outputs') 'apk') (Join-Path 'release' 'app-release.apk')) `
         -OutputDirectory (Join-Path (Join-Path $appBuild 'outputs') 'release') `
         -PreviousVersionCode $PreviousVersionCode -IncludeVersionCode:$UseBuildTag
     $metadata = Get-Content -LiteralPath $assets.MetadataPath -Raw | ConvertFrom-Json
     $expectedTag = 'v' + $metadata.versionName
     if ($UseBuildTag) { $expectedTag += '-build' + $metadata.versionCode }
     if ($Tag -cne $expectedTag) { throw 'The tag must match the actual APK versionName and, with UseBuildTag, its build number.' }
-    if (-not $assets.IsDebugBuild) { throw 'This workflow distributes the existing debug variant. Review production signing and release verification before changing variants.' }
+    if ($assets.IsDebugBuild) { throw 'This workflow distributes only the optimized, non-debuggable release APK. Build :app:assembleRelease.' }
 
     $expectedAssets = @($assets.ApkPath, $assets.MetadataPath, $assets.ChecksumPath) | ForEach-Object {
         [pscustomobject]@{ Name = [IO.Path]::GetFileName($_); Size = (Get-Item -LiteralPath $_).Length; Hash = (Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash.ToLowerInvariant() }
