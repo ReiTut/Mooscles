@@ -372,7 +372,8 @@ jobs:
           # Start values from Previous (routines and empty workouts): RoutineStartValuesTest +13, RoutineTargetPersistenceTest +5. 1355 + 18 = 1373.
           # Only beaten records, reps at the heaviest load: WorkoutCalculationsTest +3; first-record sections and chip retired:
           # WorkoutDetailModelTest -3, RecordTimelinesTest -1, HistoryRecordsHostTest -2. 1373 + 3 - 6 = 1370.
-          MIN_HOST_TESTS: 1370
+          # Rate-limit fallback to the latest stable update.json: ReleaseClientTest +3. 1370 + 3 = 1373.
+          MIN_HOST_TESTS: 1373
         run: |
           $files = @(
               'app/build/test-results/testDebugUnitTest',

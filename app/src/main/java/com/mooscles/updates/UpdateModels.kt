@@ -92,6 +92,8 @@ object ReleaseUrls {
     const val REPOSITORY = "ReiTut/Mooscles"
     const val API_URL = "https://api.github.com/repos/$REPOSITORY/releases?per_page=100"
     const val REPOSITORY_URL = "https://github.com/$REPOSITORY"
+    /** Redirects to the newest published, non-prerelease release's update.json; not an API call. */
+    const val LATEST_METADATA_URL = "$REPOSITORY_URL/releases/latest/download/update.json"
 
     fun isRelease(value: String): Boolean = validUri(value)?.let {
         it.host.equals("github.com", ignoreCase = true) &&
@@ -111,7 +113,7 @@ object ReleaseUrls {
     fun isAllowedConnection(value: String): Boolean = validUri(value)?.let {
         when (it.host.lowercase(Locale.ROOT)) {
             "api.github.com" -> it.path == "/repos/$REPOSITORY/releases"
-            "github.com" -> isReleaseAsset(value)
+            "github.com" -> isReleaseAsset(value) || value == LATEST_METADATA_URL
             "release-assets.githubusercontent.com", "objects.githubusercontent.com", "github-releases.githubusercontent.com" -> true
             else -> false
         }
