@@ -131,6 +131,33 @@ class AppViewModelInstallHostTest {
         }
     }
 
+    /**
+     * An Install tap at the moment of returning from the permission screen holds the install lock while it
+     * still sees the permission as pending, so it backs off. The return path's install, already past
+     * the pending check, must wait for that lock instead of giving up too, or nothing installs.
+     */
+    @Test fun permissionReturnInstallWaitsForTheLockAnInstallTapHolds() {
+        offerUpdate()
+        runBlocking(Dispatchers.IO) { app.updates.store.change { it.copy(phase = UpdatePhase.PERMISSION_REQUIRED) } }
+        val installGate = UpdateManager::class.java.getDeclaredField("installGate")
+            .apply { isAccessible = true }.get(app.updates) as kotlinx.coroutines.sync.Mutex
+        val attemptInstall = UpdateManager::class.java.getDeclaredMethod("attemptInstall",
+            Boolean::class.javaPrimitiveType, kotlin.coroutines.Continuation::class.java).apply { isAccessible = true }
+
+        runBlocking(Dispatchers.IO) {
+            installGate.lock() // the tap's requestInstall
+            val returned = launch {
+                kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn<Any?> { attemptInstall.invoke(app.updates, true, it) }
+            }
+            kotlinx.coroutines.delay(200)
+            installGate.unlock()
+            kotlinx.coroutines.withTimeout(15_000) { returned.join() }
+        }
+
+        // No APK was downloaded, so an install that continued ends in FAILED.
+        assertEquals(UpdatePhase.FAILED, updateState().phase)
+    }
+
     /** Automatic installation off, so only the explicit Install command can move the update. */
     private fun offerUpdate() = runBlocking(Dispatchers.IO) {
         val code = UpdateManager.installedVersion(app).first + 1
