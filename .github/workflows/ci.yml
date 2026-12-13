@@ -377,7 +377,8 @@ jobs:
           # Install tap during the permission return no longer drops the install: AppViewModelInstallHostTest +1. 1374 + 1 = 1375.
           # Edit start or end time of a saved workout: AppViewModelSavedWorkoutTimerHostTest +1,
           # SavedWorkoutTimeUiHostTest +9, SavedWorkoutTimeHostTest +6, SavedWorkoutTimeTest +5. 1375 + 21 = 1396.
-          MIN_HOST_TESTS: 1396
+          # A fresh preferences store per test, so a dropped main-thread write cannot hang later ones: PreferencesStoreIsolationHostTest +2. 1396 + 2 = 1398.
+          MIN_HOST_TESTS: 1398
         run: |
           $files = @(
               'app/build/test-results/testDebugUnitTest',
