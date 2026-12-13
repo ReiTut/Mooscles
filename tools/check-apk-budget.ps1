@@ -5,7 +5,7 @@ Checks the release APK (the distributed one) against the size budget of the curr
 .DESCRIPTION
 Prints the numbers and fails (exit 1) when any limit is exceeded:
   * the whole APK may grow at most maxGrowthBytes over baseApkBytes (the release APK of
-    baseCommit, the main commit the phase started from, as built by CI);
+    baseCommit, the commit it was built from, as built by CI);
   * the fonts, summed as the compressed size of the assets/composeResources/<package>/font*/
     entries, may take at most maxFontBytes;
   * fonts and icons together may take at most maxFontsAndIconsBytes (the spec's 1 MB).

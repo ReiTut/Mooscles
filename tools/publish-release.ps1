@@ -138,7 +138,7 @@ try {
             throw 'The existing draft notes differ from NotesFile. Review them first; this helper never silently overwrites an existing draft.'
         }
     } else {
-        $releaseTitle = if ($Prerelease) { "Mooscles $Tag (debug prerelease)" } else { "Mooscles $Tag" }
+        $releaseTitle = if ($Prerelease) { "Mooscles $Tag (prerelease)" } else { "Mooscles $Tag" }
         $createArguments = @('release', 'create', $Tag, $assets.ApkPath, $assets.MetadataPath, $assets.ChecksumPath,
             '--repo', $Repository, '--verify-tag', '--target', $testedCommit, '--draft',
             '--title', $releaseTitle, '--notes-file', $notesPath)

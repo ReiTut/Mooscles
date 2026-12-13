@@ -1,6 +1,6 @@
 # Verification — 2026-10-25
 
-## Unreleased (planned 1.5.15 / Build 38): the distributed APK is the optimized release build
+## Release 1.5.15 / Build 38
 
 The distributed APK moves from the `debug` build to `release`: not debuggable, shrunk and optimized by R8 without obfuscation (`app/proguard-rules.pro`), signed by the same local debug key. On the owner's moto g05 with a 208-workout history, the same code showed its data after 1.0 s instead of 6.3 s, and History, Records and Library scrolled with under 2% janky frames instead of 40–62% ([report](docs/superpowers/reports/2026-12-12-phone-performance.md)). The `preview` build is now built like the release.
 
@@ -17,7 +17,9 @@ On an Android 15 emulator, the published Build 37 APK (SHA-256 matching the 1.5.
 
 No crash or ANR of `com.mooscles` was logged. The optimized preview installed, was not debuggable and scheduled no update work.
 
-Not verified yet: the in-app updater downloading and installing a newer optimized build (needs the published Build 38), an import that writes new rows, the instrumented device suites on this branch (they run on `debug`, never on the distributed APK), CI on this branch, and the owner's phone.
+CI passed on the change (runs 49056277298 and 49058012923): the host job with the release build, and the APK budget at 0 bytes of growth over the new base (3,612,318 bytes, CI's first release APK), plus the release-script jobs on Linux and Windows.
+
+Not verified yet: the in-app updater downloading and installing a newer optimized build (needs the published Build 38), an import that writes new rows, the instrumented device suites on this branch (they run on `debug`, never on the distributed APK), and the owner's phone.
 
 ## Release 1.5.14 / Build 37
 
