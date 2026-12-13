@@ -17,6 +17,7 @@
     <string name="detail_edit_times">Editar início / fim</string>
     <string name="detail_end_time">Horário de fim</string>
     <string name="detail_time_value">%1$s · %2$s</string>
+    <string name="detail_time_row">%1$s: %2$s</string>
     <string name="detail_time_missing">Não registrado</string>
     <string name="detail_time_help">Use o formato de 24 horas, HH:MM. A mudança é salva ao concluir a edição.</string>
     <string name="detail_time_invalid">Informe um horário válido em HH:MM.</string>

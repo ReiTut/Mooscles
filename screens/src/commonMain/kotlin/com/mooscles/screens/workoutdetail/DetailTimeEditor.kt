@@ -52,10 +52,10 @@ internal fun DetailTimeChooser(workout: WorkoutUi, onDismiss: () -> Unit, onEdit
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = MTheme.space.s2)) {
             MText(stringResource(Res.string.detail_edit_times), MTheme.type.titleMd,
                 Modifier.fillMaxWidth().padding(horizontal = MTheme.space.s4))
-            MenuItem(MIcons.Pencil, stringResource(Res.string.detail_start_time) + ": " +
+            MenuItem(MIcons.Pencil, stringResource(Res.string.detail_time_row, stringResource(Res.string.detail_start_time),
                 stringResource(Res.string.detail_time_value, shortDateAged(workout.startedAt, zone, today),
-                    SavedWorkoutTime.format(workout.startedAt, zone)), "detail-edit-start-time") { onEdit(true) }
-            MenuItem(MIcons.Pencil, stringResource(Res.string.detail_end_time) + ": " + endLabel,
+                    SavedWorkoutTime.format(workout.startedAt, zone))), "detail-edit-start-time") { onEdit(true) }
+            MenuItem(MIcons.Pencil, stringResource(Res.string.detail_time_row, stringResource(Res.string.detail_end_time), endLabel),
                 "detail-edit-end-time") { onEdit(false) }
         }
     }
@@ -97,16 +97,19 @@ internal fun DetailTimeEditor(
             error = TimeError.FAILED
         }
     }
+    val parse = { text: String ->
+        if (start) SavedWorkoutTime.parse(text, workout.startedAt, zone) else SavedWorkoutTime.parseEnd(text, workout.startedAt, zone)
+    }
     val finish: () -> Unit = finish@{
         if (pending != null) return@finish
         val current = if (start) workout.startedAt else workout.endedAt
-        if (current != null && value.text == SavedWorkoutTime.format(current, zone)) {
-            onDismiss()
-            return@finish
-        }
-        val parsed = SavedWorkoutTime.parse(value.text, current ?: workout.startedAt, zone)
+        val parsed = parse(value.text)
         if (parsed == null) {
             error = TimeError.INVALID
+            return@finish
+        }
+        if (current != null && SavedWorkoutTime.sameMinute(parsed, current)) {
+            onDismiss()
             return@finish
         }
         val newStart = if (start) parsed else workout.startedAt
@@ -121,7 +124,8 @@ internal fun DetailTimeEditor(
         if (start) actions.updateSavedWorkoutStart(workout.id, parsed) else actions.updateSavedWorkoutEnd(workout.id, parsed)
     }
     val label = stringResource(if (start) Res.string.detail_start_time else Res.string.detail_end_time)
-    val date = initial ?: workout.startedAt
+    // The date follows the draft, so an end that moves back to the start's day says so before it is saved.
+    val date = parse(value.text) ?: initial ?: workout.startedAt
     val today = ScreenDates.localDate(currentTimeMillis(), zone)
     val errorText = when (error) {
         TimeError.INVALID -> stringResource(Res.string.detail_time_invalid)

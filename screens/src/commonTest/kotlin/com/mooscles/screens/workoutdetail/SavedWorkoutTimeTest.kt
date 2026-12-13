@@ -27,6 +27,14 @@ class SavedWorkoutTimeTest {
         assertEquals(1_704_153_600_000L, SavedWorkoutTime.parse("00:00", end, zone))
     }
 
+    @Test fun endFollowsTheStartDayOrTheNextDay() {
+        val start = 1_704_128_400_000L // 2024-01-01 17:00 UTC
+        assertEquals(1_704_135_600_000L, SavedWorkoutTime.parseEnd("19:00", start, zone)) // same day
+        assertEquals(1_704_157_200_000L, SavedWorkoutTime.parseEnd("01:00", start, zone)) // overnight
+        assertEquals(start, SavedWorkoutTime.parseEnd("17:00", start + 35_000, zone)) // start's own minute stays on its day
+        assertNull(SavedWorkoutTime.parseEnd("7:00", start, zone))
+    }
+
     @Test fun neverSilentlyChangesTheEnteredLocalTime() {
         val zone = TimeZone.of("America/Sao_Paulo")
         val date = 1_541_332_800_000L

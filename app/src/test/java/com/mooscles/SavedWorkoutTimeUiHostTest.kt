@@ -92,9 +92,9 @@ class SavedWorkoutTimeUiHostTest {
 
     @Test fun invalidInputAndFailurePreserveDraftForRetry() {
         openEditor()
-        compose.onNodeWithTag("detail-time-input").performTextReplacement("16:00")
+        compose.onNodeWithTag("detail-time-input").performTextReplacement("25:00")
         compose.onNodeWithTag("detail-time-done").performClick()
-        compose.onNodeWithText("The end must not be before the start, and times cannot be in the future.").assertExists()
+        compose.onNodeWithText("Enter a valid time in HH:MM.").assertExists()
         assertEquals(0, writes)
         compose.onNodeWithTag("detail-time-input").performTextReplacement("18:00")
         failNext = true
@@ -119,6 +119,17 @@ class SavedWorkoutTimeUiHostTest {
         compose.onNodeWithTag("detail-time-done").performClick()
         compose.waitForIdle()
         assertEquals(time(18), state.history.single().endedAt)
+    }
+
+    @Test fun endSavedOnALaterDayMovesBackToTheStartDay() {
+        val nextMorning = LocalDateTime.of(2024, 1, 2, 8, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        state = state.copy(history = listOf(state.history.single().copy(endedAt = nextMorning)))
+        openEditor()
+        compose.onNodeWithTag("detail-time-input").performTextReplacement("19:00")
+        compose.onNodeWithTag("detail-time-done").performClick()
+        compose.waitForIdle()
+        assertEquals(time(19), state.history.single().endedAt)
+        assertEquals(1, writes)
     }
 
     @Test fun confirmingAnUnchangedMinuteDoesNotRewriteSeconds() {
