@@ -1,7 +1,7 @@
 {
-  "baseCommit": "e6ada6a61d2174d51815bc412d124dcd0a22caf7",
-  "baseApkSource": "app-debug-apk artifact of CI run 41209938514 on main e6ada6a (phase 5 base, where feat/phase5a-progress starts; the run's host job failed only on the timing test fixed in 03b43ad, after assembleDebug)",
-  "baseApkBytes": 24469208,
+  "baseCommit": "9d4e62f74f2474dd37212dbb4183e64956143e9e",
+  "baseApkSource": "app-release-apk artifact of CI run 49056277298 (push) on chore/optimized-release-build at 9d4e62f: the first optimized release APK, before 1.5.15",
+  "baseApkBytes": 3612318,
   "maxGrowthBytes": 524288,
   "maxFontBytes": 921600,
   "maxFontsAndIconsBytes": 1048576

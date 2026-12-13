@@ -1,5 +1,10 @@
 # Workout responsiveness verification
 
+> **Note (2026-12-12):** from 1.5.15 / Build 38 the distributed APK is the `release` build (not debuggable, R8
+> without obfuscation), and `performance` is now simply that build plus `profileable`. The `preview` is built like
+> the release too. Earlier sections compare against a distributed *debug* APK. Phone measurements of the switch:
+> [2026-12-12 phone performance report](docs/superpowers/reports/2026-12-12-phone-performance.md).
+
 > **Note (2026-10-27):** the 23 October thread placement below is superseded by
 > `fix/pr-off-main-thread`.
 

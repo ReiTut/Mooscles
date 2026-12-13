@@ -16,6 +16,7 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.*
+import org.junit.Assume.assumeFalse
 import org.junit.Before
 import org.junit.Test
 
@@ -28,6 +29,9 @@ class RestTimerExerciseOwnershipPersistenceTest {
     private var now = 1_000_000L
 
     @Before fun setup() {
+        // Windows cannot rename DataStore's temp file over the real one while it is open ("Unable to
+        // rename"), so every case fails there. Linux CI runs them.
+        assumeFalse("DataStore file rename fails on Windows hosts", System.getProperty("os.name").startsWith("Windows"))
         file = Files.createTempDirectory("mooscles-timer-owner-").resolve("timer.preferences_pb").toFile()
         open()
     }
@@ -45,8 +49,10 @@ class RestTimerExerciseOwnershipPersistenceTest {
 
     @After fun close() = runBlocking {
         job?.cancelAndJoin()
-        file.delete()
-        file.parentFile?.delete()
+        if (::file.isInitialized) {
+            file.delete()
+            file.parentFile?.delete()
+        }
         Unit
     }
 

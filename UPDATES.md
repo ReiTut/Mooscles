@@ -14,7 +14,11 @@ A phone running a version without this updater must install the first updater-en
 
 ## The `preview` build does not update
 
-`./gradlew :app:assemblePreview` builds **Mooscles Preview** (`com.mooscles.preview`, version name with a `-preview` suffix), a side-by-side build for checking TalkBack, haptics, notifications and performance on a real phone without touching the installed app or its data. Its updater is switched off at build time (`BuildConfig.UPDATER_ENABLED = false`): it schedules no background work, never checks GitHub and never downloads or installs anything, and it can never update or replace `com.mooscles`. The Settings update section is still shown in it but does nothing. To move a preview to a newer build, install the new preview APK by hand over it (`adb install -r`). It is signed with the local debug key of the machine that built it, so it is never a release asset and never goes into `update.json`. The `debug` (distributed) and `performance` builds keep the updater on.
+`./gradlew :app:assemblePreview` builds **Mooscles Preview** (`com.mooscles.preview`, version name with a `-preview` suffix), a side-by-side build for checking TalkBack, haptics, notifications and performance on a real phone without touching the installed app or its data. Its updater is switched off at build time (`BuildConfig.UPDATER_ENABLED = false`): it schedules no background work, never checks GitHub and never downloads or installs anything, and it can never update or replace `com.mooscles`. The Settings update section is still shown in it but does nothing. To move a preview to a newer build, install the new preview APK by hand over it (`adb install -r`). It is signed with the local debug key of the machine that built it, so it is never a release asset and never goes into `update.json`. Since 2026-12-12 it is built like the distributed `release` APK (not debuggable, R8), so a phone test matches what ships; `adb run-as com.mooscles.preview` no longer works on it. The `release` (distributed), `debug` and `performance` builds keep the updater on.
+
+## The distributed APK is the optimized release build
+
+Until Build 37 the distributed APK was the `debug` build. Android never compiles a debuggable app ahead of time, so the app ran interpreted on users' phones. From 1.5.15 / Build 38 the distributed APK is `:app:assembleRelease` (`app/build/outputs/apk/release/app-release.apk`): not debuggable, shrunk and optimized by R8 without obfuscation (`app/proguard-rules.pro`), and signed by the **same local debug key**, so every installed build updates over it. Its versioned name has no `-debug` suffix (`Mooscles-v1.5.15.apk`); installed updaters read the name from `update.json`. The `debug` build stays for tests and development. See the [spec](docs/superpowers/specs/2026-12-12-optimized-release-build-design.md) and the [phone measurements](docs/superpowers/reports/2026-12-12-phone-performance.md).
 
 ## Build and prepare the required assets
 
@@ -34,11 +38,11 @@ Run the project's build and checks:
 .\build.ps1
 ```
 
-The build prepares release assets after a successful debug APK build. To prepare another already-built APK explicitly:
+The build prepares release assets after a successful release APK build. To prepare another already-built APK explicitly:
 
 ```powershell
 .\tools\prepare-release.ps1 `
-    -ApkPath .\app\build\outputs\apk\debug\app-debug.apk `
+    -ApkPath .\app\build\outputs\apk\release\app-release.apk `
     -OutputDirectory .\app\build\outputs\release `
     -PreviousVersionCode 16
 ```
@@ -77,7 +81,7 @@ git push origin v1.3.0
     -PreviousVersionCode 7 -NotesFile .\.tooling\release-notes-v1.3.0.md
 ```
 
-By default this creates a **draft official release** with the versioned debug APK, `update.json`, and `.sha256` attached. It checks asset names, sizes, the selected channel and available GitHub digests, then downloads all three assets to an ignored verification directory and compares their SHA-256 hashes. A failure leaves the draft unpublished. Normally the tag must be `v` plus the APK's version name; the build-number option below supports recovery releases. The APK's version code must exceed `PreviousVersionCode`.
+By default this creates a **draft official release** with the versioned release APK, `update.json`, and `.sha256` attached. It checks asset names, sizes, the selected channel and available GitHub digests, then downloads all three assets to an ignored verification directory and compares their SHA-256 hashes. A failure leaves the draft unpublished. Normally the tag must be `v` plus the APK's version name; the build-number option below supports recovery releases. The APK's version code must exceed `PreviousVersionCode`.
 
 After reviewing the draft, explicitly publish it by running the same helper with `-Publish`:
 
@@ -86,7 +90,7 @@ After reviewing the draft, explicitly publish it by running the same helper with
     -PreviousVersionCode 7 -NotesFile .\.tooling\release-notes-v1.3.0.md -Publish
 ```
 
-It can resume an existing draft only when its notes, channel and verified assets match the tested local build. It does not replace an existing draft's assets or notes, and refuses to overwrite a published release. The explicit `-Publish` option verifies assets first, publishes the official release, marks it Latest, checks the published asset list, and returns repository/release/download links. The optional `-Prerelease` switch is reserved for an explicitly requested channel override and must be supplied consistently when resuming that draft. Build type remains checked independently: this workflow distributes the existing debug APK with the trusted signing identity. Android may still require source permission or installation approval.
+It can resume an existing draft only when its notes, channel and verified assets match the tested local build. It does not replace an existing draft's assets or notes, and refuses to overwrite a published release. The explicit `-Publish` option verifies assets first, publishes the official release, marks it Latest, checks the published asset list, and returns repository/release/download links. The optional `-Prerelease` switch is reserved for an explicitly requested channel override and must be supplied consistently when resuming that draft. Build type remains checked independently: this workflow distributes only the optimized, non-debuggable release APK with the trusted signing identity, and refuses a debuggable APK. Android may still require source permission or installation approval.
 
 Replace the tag, last distributed version code, and notes filename for each later version. The local preparation script never tags, pushes, publishes, changes signing configuration, or creates keys. Adding the updater and these helper scripts does not modify existing GitHub releases or publish a new release by itself.
 

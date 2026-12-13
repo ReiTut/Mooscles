@@ -1,5 +1,26 @@
 # Verification — 2026-10-25
 
+## Release 1.5.15 / Build 38
+
+The distributed APK moves from the `debug` build to `release`: not debuggable, shrunk and optimized by R8 without obfuscation (`app/proguard-rules.pro`), signed by the same local debug key. On the owner's moto g05 with a 208-workout history, the same code showed its data after 1.0 s instead of 6.3 s, and History, Records and Library scrolled with under 2% janky frames instead of 40–62% ([report](docs/superpowers/reports/2026-12-12-phone-performance.md)). The `preview` build is now built like the release.
+
+On the Windows workstation, `build.ps1` passed end to end: the host tests of the four modules, lint, the debug, release and androidTest builds, and `prepare-release`. `prepare-release` accepted the release APK (3,612,442 bytes, not debuggable, trusted signer `0cd093b2…bb35`) and named it `Mooscles-v1.5.14.apk`. The 19 host tests that always fail on Windows (`ExercisePhotoStoreHostTest` at API 26, `RestTimerExerciseOwnershipPersistenceTest`) are now skipped on Windows hosts only (22 skips: the sdk 26 skip also covers its 3 passing cases); Linux CI still runs them. The APK budget passed against the new release baseline.
+
+On an Android 15 emulator, the published Build 37 APK (SHA-256 matching the 1.5.14 release) was installed with a 208-workout history, an active workout with a completed set, a running rest timer and its scheduled update jobs. The release APK was then installed over it with `adb install -r`. The workout, the completed set and the running timer survived. WorkManager loaded Build 37's scheduled `UpdateCheckWorker` by class name. A manual update check ran the updater code path, which stopped at GitHub's rate limit for this network, as on the owner's phone. The release build then passed:
+- backup export (209 workouts, 4 routines) and import planning of that 3.6 MB file ("already on this phone");
+- finishing a workout, the summary, and the share card through the system share sheet;
+- the rest notification while backgrounded, with −15 s, +15 s and Skip;
+- an exercise's progress chart from Records;
+- switching to Português (Brasil) and back;
+- the component gallery (7 taps) and the open-source licences;
+- a custom exercise with a camera photo, then a gallery photo, saved.
+
+No crash or ANR of `com.mooscles` was logged. The optimized preview installed, was not debuggable and scheduled no update work.
+
+CI passed on the change (runs 49056277298 and 49058012923): the host job with the release build, and the APK budget at 0 bytes of growth over the new base (3,612,318 bytes, CI's first release APK), plus the release-script jobs on Linux and Windows.
+
+Not verified yet: the in-app updater downloading and installing a newer optimized build (needs the published Build 38), an import that writes new rows, the instrumented device suites on this branch (they run on `debug`, never on the distributed APK), and the owner's phone.
+
 ## Release 1.5.14 / Build 37
 
 On an exercise card that shows a figure or a photo, the equipment line ("Plate-loaded machine · Shoulders") is now one paragraph whose first line is indented by the 16 dp equipment icon, with the icon centred on that line. A long line wraps back under the icon instead of into a narrow column beside it, so those cards are shorter in the active workout, the routine editor and a saved workout. The meta text and its semantics are unchanged; cards without an image still show the equipment icon as the thumbnail. Room schema 7, the backup format and the DataStore keys are unchanged.
