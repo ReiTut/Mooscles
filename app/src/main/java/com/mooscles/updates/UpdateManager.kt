@@ -316,7 +316,8 @@ class UpdateManager(
 
     private suspend fun attemptInstall(userInitiated: Boolean) = withContext(Dispatchers.IO) {
         if (!enabled) return@withContext
-        if (!installGate.tryLock()) return@withContext
+        // A user's install waits: the holder may be an Install tap that backed off on the pending permission.
+        if (userInitiated) installGate.lock() else if (!installGate.tryLock()) return@withContext
         var preparedSession = -1
         try {
             trainingGate.withLock {
