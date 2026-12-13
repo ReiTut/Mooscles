@@ -5,6 +5,9 @@ import android.content.Intent
 import android.os.Looper
 import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ApplicationProvider
+import androidx.work.Configuration
+import androidx.work.testing.SynchronousExecutor
+import androidx.work.testing.WorkManagerTestInitHelper
 import com.mooscles.data.LoadConvention
 import com.mooscles.data.RoutineFolder
 import com.mooscles.ui.UiState
@@ -48,6 +51,10 @@ class AppViewModelInstallHostTest {
         app = ApplicationProvider.getApplicationContext()
         app.deleteDatabase("mooscles.db")
         shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        // onForeground schedules the periodic check; its network constraint keeps any work from running.
+        val executor = SynchronousExecutor()
+        WorkManagerTestInitHelper.initializeTestWorkManager(app,
+            Configuration.Builder().setExecutor(executor).setTaskExecutor(executor).build())
         runBlocking(Dispatchers.IO) {
             app.preferences.selectRoutineFolder(RoutineFolder.DEFAULT_ID)
             app.preferences.autoRest(false)
@@ -61,6 +68,7 @@ class AppViewModelInstallHostTest {
         app.appScope.cancel()
         shadowOf(Looper.getMainLooper()).idle()
         app.database.close()
+        WorkManagerTestInitHelper.closeWorkDatabase()
     }
 
     @Test fun installDuringAnActiveWorkoutIsDeferredByTheTrainingGate() {
@@ -93,6 +101,34 @@ class AppViewModelInstallHostTest {
         val state = updateState()
         assertEquals(UpdatePhase.PERMISSION_REQUIRED, state.phase)
         assertTrue("Only requestInstall marks the permission request as pending", state.sourcePermissionPending)
+    }
+
+    /**
+     * Returning from Android's "install unknown apps" screen runs onForeground twice at once: from the
+     * activity result (approvalReturned) and from onResume. The permission must still continue the
+     * install without a second tap. Here no APK was downloaded, so continuing ends in FAILED.
+     */
+    @Test fun grantedPermissionContinuesTheInstallWhenBothReturnPathsRace() {
+        repeat(10) { attempt ->
+            shadowOf(app.packageManager).setCanRequestPackageInstalls(false)
+            offerUpdate()
+            runBlocking(Dispatchers.IO) { assertNotNull(app.updates.requestInstall()) }
+            assertTrue(updateState().sourcePermissionPending)
+
+            shadowOf(app.packageManager).setCanRequestPackageInstalls(true)
+            runBlocking(Dispatchers.IO) {
+                val start = kotlinx.coroutines.CompletableDeferred<Unit>()
+                val result = launch { start.await(); app.updates.approvalReturned(cancelled = true) }
+                val resume = launch { start.await(); app.updates.onForeground() }
+                start.complete(Unit)
+                result.join(); resume.join()
+            }
+
+            val state = updateState()
+            assertFalse("attempt $attempt: the pending permission was consumed (${state.message})", state.sourcePermissionPending)
+            assertEquals("attempt $attempt: the install continued instead of waiting for a second tap",
+                UpdatePhase.FAILED, state.phase)
+        }
     }
 
     /** Automatic installation off, so only the explicit Install command can move the update. */
