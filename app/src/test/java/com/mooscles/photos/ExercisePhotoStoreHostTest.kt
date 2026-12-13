@@ -3,12 +3,14 @@ package com.mooscles.photos
 import android.content.Context
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.os.Build
 import androidx.test.core.app.ApplicationProvider
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.*
+import org.junit.Assume.assumeFalse
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -30,6 +32,10 @@ class ExercisePhotoStoreHostTest {
     private lateinit var store: AndroidExercisePhotoStore
 
     @Before fun setup() {
+        // Robolectric's native graphics at sdk 26 fail every case on Windows hosts. Linux CI runs them;
+        // sdk 35 still runs everywhere.
+        assumeFalse("sdk 26 native graphics fail on Windows hosts",
+            System.getProperty("os.name").startsWith("Windows") && Build.VERSION.SDK_INT == 26)
         root.deleteRecursively()
         sources.deleteRecursively()
         store = AndroidExercisePhotoStore(context, Dispatchers.Unconfined)
