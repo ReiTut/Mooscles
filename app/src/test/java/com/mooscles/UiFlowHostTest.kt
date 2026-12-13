@@ -1,6 +1,7 @@
 package com.mooscles
 
 import android.Manifest
+import android.os.Looper
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.text.AnnotatedString
@@ -37,6 +38,7 @@ import org.junit.runner.RunWith
 @LooperMode(LooperMode.Mode.PAUSED)
 class UiFlowHostTest {
     private var activityApplication: MoosclesApplication? = null
+    private var preparedApplication: MoosclesApplication? = null
     @get:Rule(order = 0) val environment = object : ExternalResource() {
         override fun before() {
             // AndroidX caches the first Application in a process-wide factory. Robolectric
@@ -45,6 +47,23 @@ class UiFlowHostTest {
             val app = ApplicationProvider.getApplicationContext<MoosclesApplication>()
             app.deleteDatabase("mooscles.db")
             shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+            // Settle the preferences before the Activity launches and subscribes to them. Written
+            // afterwards, the edits raced the Activity's first DataStore read on the paused main
+            // looper and could outlast a 30 s wait on a slow CI runner.
+            val preferences = app.appScope.async(Dispatchers.IO) {
+                app.preferences.autoRest(true)
+                app.preferences.pounds(false)
+                app.preferences.defaultRest(90)
+            }
+            val deadline = System.nanoTime() + 30_000_000_000L
+            while (!preferences.isCompleted && System.nanoTime() < deadline) {
+                // Anything the Application started on the main looper keeps running meanwhile.
+                shadowOf(Looper.getMainLooper()).idle()
+                Thread.sleep(5)
+            }
+            assertTrue("Test preferences were not saved before the Activity launched", preferences.isCompleted)
+            runBlocking { preferences.await() } // Already completed; propagates setup errors.
+            preparedApplication = app
         }
         override fun after() {
             val app = activityApplication ?: ApplicationProvider.getApplicationContext<MoosclesApplication>()
@@ -67,19 +86,7 @@ class UiFlowHostTest {
         val app = (compose.activity.application as MoosclesApplication).also { activityApplication = it }
         val vm = ViewModelProvider(compose.activity)[AppViewModel::class.java]
         assertSame("Observe the same Application used by the Activity ViewModel", app, vm.getApplication<MoosclesApplication>())
-        // The Activity has already subscribed to AppPreferences.flow. Its initial DataStore
-        // migration can resume on Android's paused main looper; blocking that looper here can
-        // deadlock the store's serialized edit queue. Keep driving Compose while setup completes.
-        val configuredPreferences = app.appScope.async(Dispatchers.IO) {
-            app.preferences.autoRest(true)
-            app.preferences.pounds(false)
-            app.preferences.defaultRest(90)
-        }
-        compose.waitUntil(30_000) {
-            compose.onAllNodesWithTag("routines-list").fetchSemanticsNodes()
-            configuredPreferences.isCompleted
-        }
-        runBlocking { configuredPreferences.await() } // Already completed; propagates setup errors.
+        assertSame("The preferences were saved in the Activity's Application", preparedApplication, app)
         shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         val name = "Flow test ${System.currentTimeMillis()}"
         compose.waitUntil(30_000) { compose.onAllNodesWithTag("routines-list").fetchSemanticsNodes().isNotEmpty() }
