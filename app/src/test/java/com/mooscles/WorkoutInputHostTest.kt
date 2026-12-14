@@ -3,7 +3,7 @@ package com.mooscles
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import com.mooscles.designsystem.i18n.LocalAppLocale
 import com.mooscles.designsystem.i18n.ProvideAppLocale
 import com.mooscles.designsystem.theme.MoosclesDesignTheme

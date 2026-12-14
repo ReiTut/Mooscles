@@ -2,7 +2,7 @@ package com.mooscles
 
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import com.mooscles.designsystem.components.MTabBarTag
 import com.mooscles.designsystem.components.WorkoutBarRestTag
 import com.mooscles.designsystem.components.WorkoutBarSkipTag
