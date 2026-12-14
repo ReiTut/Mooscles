@@ -3,7 +3,7 @@ package com.mooscles
 import android.Manifest
 import android.content.Intent
 import android.content.res.Configuration
-import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario

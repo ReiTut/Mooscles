@@ -1,6 +1,6 @@
 package com.mooscles
 
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import com.mooscles.backup.BackupTexts
 import com.mooscles.backup.ImportSummary
 import com.mooscles.designsystem.i18n.ProvideAppLocale

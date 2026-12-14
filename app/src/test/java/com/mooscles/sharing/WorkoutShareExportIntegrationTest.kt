@@ -2,7 +2,7 @@ package com.mooscles.sharing
 
 import android.content.Context
 import android.graphics.BitmapFactory
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.room.Room
 import androidx.sqlite.driver.AndroidSQLiteDriver
 import androidx.test.core.app.ApplicationProvider
