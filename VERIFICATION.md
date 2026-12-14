@@ -1,5 +1,21 @@
 # Verification — 2026-10-25
 
+## Release 1.5.18 / Build 41
+
+This release has no app changes. Since 1.5.17, only test code and the CI workflow changed (#38, #39, #40). Every Compose test now uses the v2 test rules, whose effect dispatcher resumes on the test thread. That fixes the `DiscardNavigationHostTest` flake, where an effect resumed on a background worker and recomposed off the main thread. A new host test, `ComposeTestRuleVersionTest`, fails on any v1 Compose test import. Room schema 7, the backup format, the DataStore keys, the update store and the app's code, resources and R8 rules are unchanged from 1.5.17.
+
+The Windows workstation ran `build.ps1` end to end:
+- **Host tests:** 1,400 Android host tests across the four modules, 0 failures, with the 22 known Windows skips. `:app` ran 603 tests. `:shared` (325), `:designsystem` (126) and `:screens` (346) are unchanged since 1.5.17, so Gradle reused their passing results.
+- **Lint and builds:** lint, and the debug, release and androidTest builds.
+- **`prepare-release`:** it accepted `Mooscles-v1.5.18.apk`: versionCode 41, the trusted signer `0cd093b2…bb35`, 3,613,098 bytes, the same size as 1.5.17.
+
+Main CI passed for each of the three merged changes; the last run passed with 1,400 host tests. On an Android 15 emulator (`Medium_Phone`, API 35), the two `:app` instrumented tests that moved to the v2 rule passed (4 tests in `UiFeatureSmokeTest` and `UiFlowTest`).
+
+Not verified:
+- the 1.5.18 APK updating from Build 40 with the in-app updater, which needs the published release. This is also the first update installed by 1.5.17's updater, so it is the first real run of the Install-tap fix (#33);
+- the other instrumented suites;
+- a real phone: release checks ran on the emulator and the host only, at the owner's request.
+
 ## Release 1.5.17 / Build 40
 
 A saved workout's start and end times can now be edited from its detail screen, in edit mode (#35). The typed `HH:MM` end lands on the start's day, or the next day for an overnight workout, so a workout finished late can be corrected. The repository rewrites only `startedAt` or `endedAt` of a finished workout, in one write transaction, after checking that the start is positive and not in the future and that the end is neither before the start nor in the future. Records are recalculated from the edited history. An Install tap made while returning from Android's "install unknown apps" screen now waits for the install lock instead of being dropped (#33). Room schema 7, the backup format, the DataStore keys and the update store are unchanged. The other changes are test-only: every `:app` host test now opens its own preferences store, which removes the CI stall where a write dropped by an earlier test hung later ones (#36), and two test diagnostics (#32, #34).
