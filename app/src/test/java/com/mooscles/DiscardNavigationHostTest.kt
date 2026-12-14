@@ -1,12 +1,16 @@
 package com.mooscles
 
+import android.os.Looper
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.StateRestorationTester
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import com.mooscles.ui.*
 import java.lang.reflect.Proxy
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -23,6 +27,8 @@ import org.robolectric.annotation.LooperMode
 @Config(sdk = [35])
 @LooperMode(LooperMode.Mode.PAUSED)
 class DiscardNavigationHostTest {
+    // The v2 rule's StandardTestDispatcher resumes effects on the test thread. With v1's unconfined one, a progress
+    // index finishing on Dispatchers.Default resumed History's effect there and recomposed off the main thread.
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private val state = mutableStateOf(UiState(loading = false, active = workout("first")))
     private var discardCalls = 0
@@ -124,6 +130,18 @@ class DiscardNavigationHostTest {
         compose.onNodeWithTag("workout-minimize").performClick()
         tab("routines").performClick()
         assertTrain()
+    }
+
+    @Test fun effectsResumeOnTheMainThreadAfterBackgroundWork() {
+        var resumedOn: Thread? = null
+        compose.setContent {
+            LaunchedEffect(Unit) {
+                withContext(Dispatchers.Default) { Thread.sleep(50) }
+                resumedOn = Thread.currentThread()
+            }
+        }
+        compose.waitUntil(5_000) { resumedOn != null }
+        assertSame(Looper.getMainLooper().thread, resumedOn)
     }
 
     private fun tab(route: String) = compose.onNodeWithTag("tab-$route")
