@@ -379,7 +379,8 @@ jobs:
           # SavedWorkoutTimeUiHostTest +9, SavedWorkoutTimeHostTest +6, SavedWorkoutTimeTest +5. 1375 + 21 = 1396.
           # A fresh preferences store per test, so a dropped main-thread write cannot hang later ones: PreferencesStoreIsolationHostTest +2. 1396 + 2 = 1398.
           # Effects resume on the main thread under the v2 Compose rule: DiscardNavigationHostTest +1. 1398 + 1 = 1399.
-          MIN_HOST_TESTS: 1399
+          # No test source imports the v1 Compose test APIs: ComposeTestRuleVersionTest +1. 1399 + 1 = 1400.
+          MIN_HOST_TESTS: 1400
         run: |
           $files = @(
               'app/build/test-results/testDebugUnitTest',
