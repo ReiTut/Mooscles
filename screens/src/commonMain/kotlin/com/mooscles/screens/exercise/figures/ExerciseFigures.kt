@@ -34,6 +34,7 @@ internal object ExerciseFigures {
     val families: Map<String, Map<String, FigureFrames>> by lazy {
         mapOf(
             "barbell" to BarbellFigures.frames,
+            "barbell_expansion" to BarbellExpansionFigures.frames,
             "dumbbell" to DumbbellFigures.frames,
             "cable" to CableFigures.frames,
             "bodyweight" to BodyweightFigures.frames,

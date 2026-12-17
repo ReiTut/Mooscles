@@ -39,7 +39,14 @@ object ExerciseSearch {
         "catalog_bodyweight_chin_up" to listOf("Underhand pull-up", "Supinated pull-up"),
         "catalog_bodyweight_dip_chest" to listOf("Parallel-bar chest dip"),
         "catalog_bodyweight_row_inverted" to listOf("Australian pull-up", "Bodyweight row"),
-        "catalog_plate_hip_thrust" to listOf("Glute drive machine", "Plate-loaded glute drive")
+        "catalog_plate_hip_thrust" to listOf("Glute drive machine", "Plate-loaded glute drive"),
+        // Catalog expansion D6 (2026-12-15): names other sites use for an exercise the catalog already has.
+        "catalog_dumbbell_row_one_arm" to listOf("Kroc row"),
+        "catalog_cable_curl_high" to listOf("Overhead cable curl"),
+        "catalog_cable_triceps_overhead_rope" to listOf("Overhead cable triceps extension"),
+        "catalog_selectorized_assisted_pull_up" to listOf("Assisted chin-up"),
+        "catalog_smith_split_squat" to listOf("Smith machine lunge"),
+        "catalog_dumbbell_upright_row" to listOf("Monkey row")
     )
 
     // Catalog id -> English name; also read by ExerciseNames and ExerciseSearchIndex.
