@@ -1,5 +1,22 @@
 # Verification — 2026-10-25
 
+## Release 1.5.19 / Build 42
+
+This release adds 43 barbell exercises to the catalog (#42), each with anatomy, a pt-BR name, four execution tips in each language and a two-frame figure in a new figure table, `BarbellExpansionFigures.kt`. It also adds search aliases for six exercises the catalog already had and three pt-BR weightlifting terms. The new exercises are appended to the catalog with new ids only. Room schema 7, the backup format, the DataStore keys, the update store, `applicationId` and the signing key are unchanged from 1.5.18. `compat-reviewer` found the catalog change and the version bump safe. A custom exercise with the same name as a new one appears twice in the library, each with its own history. A backup made on 1.5.19 imports into 1.5.18 without loss, with the new exercises under their stored English names.
+
+The Windows workstation ran `build.ps1` end to end:
+- **Host tests:** 1,402 Android host tests across the four modules, 0 failures, with the 22 known Windows skips. `:app` (603) and `:screens` (346) ran fresh. `:shared` (327) and `:designsystem` (126) reused passing results from runs on the same final content.
+- **Lint and builds:** lint, and the debug, release and androidTest builds.
+- **`prepare-release`:** it accepted `Mooscles-v1.5.19.apk`: versionCode 42, the trusted signer, 3,634,438 bytes, 21,340 more than 1.5.18.
+- **APK budget:** `tools/check-apk-budget.ps1` passed: 22,120 bytes over the base (limit 524,288), fonts 612,863 bytes compressed (limit 921,600), fonts and icons 891,912 bytes (limit 1,048,576).
+
+PR CI passed on the merged head, including the release-script jobs on Linux and Windows. On an Android 15 emulator (`Medium_Phone`, API 35), `PilotSheetCaptureTest` captured the 43 new figures with their pt-BR names in both themes, and the owner approved the sheet. A test race found by CI is fixed in the same PR: `ShellNavigationHostTest` now waits for the History list's background query.
+
+Not verified:
+- the 1.5.19 APK updating from Build 41 with the in-app updater, which needs the published release;
+- the instrumented suites other than the figure sheet capture;
+- a real phone: release checks ran on the emulator and the host only, at the owner's request.
+
 ## Release 1.5.18 / Build 41
 
 This release has no app changes. Since 1.5.17, only test code and the CI workflow changed (#38, #39, #40). Every Compose test now uses the v2 test rules, whose effect dispatcher resumes on the test thread. That fixes the `DiscardNavigationHostTest` flake, where an effect resumed on a background worker and recomposed off the main thread. A new host test, `ComposeTestRuleVersionTest`, fails on any v1 Compose test import. Room schema 7, the backup format, the DataStore keys, the update store and the app's code, resources and R8 rules are unchanged from 1.5.17.
