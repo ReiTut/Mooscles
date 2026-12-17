@@ -358,7 +358,8 @@ internal object BarbellExpansionFigures {
             }
         }
         figure("barbell_clean_and_jerk") {
-            // The bar on the floor; then, after the clean, caught overhead in a split.
+            // The bar on the floor; then, after the clean, caught overhead in a split: the end frame is
+            // barbell_jerk_split's on purpose (the lift finishes with a split jerk), so change both together.
             start {
                 place(ANKLE_NEAR, 40f, 90f); trunk(56f, 65f)
                 arms(180f, 180f)

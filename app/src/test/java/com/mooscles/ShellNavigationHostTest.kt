@@ -100,12 +100,12 @@ class ShellNavigationHostTest {
         tab("history").assertIsSelected().performClick()
         awaitHistoryWorkout()
         compose.onNodeWithTag("workout-details").assertDoesNotExist()
-        compose.onNodeWithTag("history-list").assertIsDisplayed()
+        assertHistoryList()
         tab("history").assertIsSelected()
         // At the root, reselecting stays there.
         tab("history").performClick()
         awaitHistoryWorkout()
-        compose.onNodeWithTag("history-list").assertIsDisplayed()
+        assertHistoryList()
     }
 
     @Test fun reselectFromGalleryAndLicensesReturnsToTheRoot() {
@@ -155,7 +155,7 @@ class ShellNavigationHostTest {
         // Reselecting it still goes back to its own root.
         tab("history").performClick()
         awaitHistoryWorkout()
-        compose.onNodeWithTag("history-list").assertIsDisplayed()
+        assertHistoryList()
     }
 
     @Test fun startNavigatesAtOnceAndShowsOneSkeletonPerRoutineExercise() {
@@ -194,7 +194,7 @@ class ShellNavigationHostTest {
         openFromTheBar()
         compose.onNodeWithTag("workout-minimize").performClick()
         tab("history").assertIsSelected()
-        compose.onNodeWithTag("history-list").assertIsDisplayed()
+        assertHistoryList()
         compose.onNodeWithTag("workout-route").assertDoesNotExist()
     }
 
@@ -549,6 +549,11 @@ class ShellNavigationHostTest {
         compose.onNodeWithTag(ExerciseProgressTag).assertIsDisplayed()
     }
     private fun bounds(tag: String) = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+    // The list appears once the background history query finishes, so wait for it (as UiFlowHostTest does).
+    private fun assertHistoryList() {
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag("history-list").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("history-list").assertIsDisplayed()
+    }
     private fun assertLibraryRoot() {
         tab("library").assertIsSelected()
         compose.onNodeWithTag(LibraryScreenTag).assertExists()
