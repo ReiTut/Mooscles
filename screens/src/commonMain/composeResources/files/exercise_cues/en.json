@@ -287,6 +287,264 @@
     "Roll forward only as far as you can without your lower back sagging.",
     "Pull back with your abs, not by bending at the hips first."
   ],
+  "barbell_board_press": [
+    "Strap a board to the bar or have a partner hold it on your chest.",
+    "Set up as for a bench press: shoulder blades back, feet planted.",
+    "Lower the bar until it touches the board, staying tight.",
+    "Press from the board to lockout without bouncing off it."
+  ],
+  "barbell_pin_press": [
+    "Set the safety pins so the bar rests just above your chest.",
+    "Set your shoulder blades and grip as you would for a bench press.",
+    "Press the bar up from a dead stop on the pins.",
+    "Lower it back to the pins under control and let it settle each rep."
+  ],
+  "barbell_bench_feet_up": [
+    "Lie on the bench with knees bent and feet up off the floor.",
+    "Keep your back flat: no leg drive and only a small arch.",
+    "Lower the bar to your lower chest, elbows about 45° from your body.",
+    "Press up and slightly back while you stay balanced on the bench."
+  ],
+  "barbell_bench_close_grip_feet_up": [
+    "Grip about shoulder-width apart and lift your feet off the floor.",
+    "Keep your back flat on the bench; your legs don't help.",
+    "Lower the bar to your lower chest, elbows close to your sides.",
+    "Press up by straightening your elbows, wrists over elbows."
+  ],
+  "barbell_press_behind_neck": [
+    "Only do this if your shoulders move freely overhead; start light.",
+    "Unrack with the bar on your upper back, hands a bit wider than shoulders.",
+    "Press straight up, head slightly forward, until your arms lock out.",
+    "On each rep, lower the bar behind your head to about ear height, no lower."
+  ],
+  "barbell_press_behind_neck_snatch_grip": [
+    "Take a wide grip, close to your snatch grip, and unrack from your upper back.",
+    "Brace your abs and keep your chest up.",
+    "Press straight up until your arms lock out over your head.",
+    "On each rep, lower slowly behind your head to about ear height, no lower."
+  ],
+  "barbell_z_press": [
+    "Sit on the floor, legs straight, bar on the front of your shoulders.",
+    "Sit tall with no backrest and don't lean back.",
+    "Press straight up, moving your head back a little to clear the bar.",
+    "Lock out overhead, then lower to your shoulders under control."
+  ],
+  "barbell_front_raise": [
+    "Hold the bar at your thighs, hands shoulder-width, palms down.",
+    "Keep your elbows slightly bent and your torso still.",
+    "Raise the bar in front of you to shoulder height.",
+    "Lower slowly, without swinging or leaning back."
+  ],
+  "barbell_rear_delt_row": [
+    "Hinge forward with a wide grip, chest over the bar.",
+    "Keep your upper arms out to the sides, about 90° from your body.",
+    "Pull the bar toward your upper chest, elbows high and wide.",
+    "Lower slowly until your arms are straight."
+  ],
+  "barbell_landmine_press_two_hand": [
+    "Hold the end of the bar at chest height with both hands.",
+    "Stand tall with a slight forward lean and braced abs.",
+    "Press up and forward along the bar's arc until your arms are straight.",
+    "Lower back to your chest under control."
+  ],
+  "barbell_jerk_push": [
+    "Start with the bar on your front shoulders, elbows slightly forward.",
+    "Dip by bending your knees a little, torso upright.",
+    "Drive up hard, then push under the bar into a partial squat, feet planted.",
+    "Catch with locked arms, then stand up with the bar overhead."
+  ],
+  "barbell_jerk_power": [
+    "Start with the bar on your front shoulders, feet hip-width apart.",
+    "Dip straight down a few inches, keeping your heels down.",
+    "Drive up, then move your feet out a little as you push under the bar.",
+    "Catch in a quarter squat with locked arms, then stand tall."
+  ],
+  "barbell_jerk_split": [
+    "Start with the bar on your front shoulders, elbows slightly forward.",
+    "Dip and drive straight up through your legs.",
+    "Split your feet, one forward and one back, as you push under the bar.",
+    "Lock your arms, then step the front foot back, then the back foot in."
+  ],
+  "barbell_jerk_squat": [
+    "Start with the bar on your front shoulders.",
+    "Dip and drive up hard through your legs.",
+    "Push under the bar into a full squat, arms locked overhead.",
+    "Stand up from the squat with the bar stable overhead."
+  ],
+  "barbell_clean": [
+    "Start with the bar over your mid-foot, back flat, arms straight.",
+    "Push the floor away and keep the bar close as it passes your knees.",
+    "Extend hard through hips and knees, then pull yourself under the bar.",
+    "Catch it on your front shoulders in a full squat, elbows high, and stand."
+  ],
+  "barbell_clean_power": [
+    "Start with the bar over your mid-foot, back flat, arms straight.",
+    "Lift the bar past your knees, then extend hips and knees explosively.",
+    "Pull yourself under the bar quickly, elbows whipping forward.",
+    "Catch on your front shoulders in a quarter squat, then stand."
+  ],
+  "barbell_clean_hang": [
+    "Stand with the bar at your thighs, then lower it to just above your knees.",
+    "Keep your back flat and your shoulders over the bar.",
+    "Extend hips and knees explosively and pull yourself under the bar.",
+    "Catch it on your front shoulders in a full squat and stand."
+  ],
+  "barbell_clean_hang_power": [
+    "Stand with the bar at your thighs, then hinge to just above your knees.",
+    "Keep the bar close and your arms long.",
+    "Extend hips and knees fast, then drop under with elbows forward.",
+    "Catch in a quarter squat on your front shoulders and stand."
+  ],
+  "barbell_clean_block": [
+    "Set the bar on blocks at about knee height.",
+    "Set your back flat, shoulders over the bar, arms straight.",
+    "Extend hips and knees explosively and pull yourself under the bar.",
+    "Catch it on your front shoulders in a squat, stand, return it to the blocks."
+  ],
+  "barbell_clean_and_jerk": [
+    "Clean the bar from the floor to your front shoulders and stand up.",
+    "Reset your breath and grip with the bar on your shoulders.",
+    "Dip, drive and split your feet as you push under the bar.",
+    "Lock your arms overhead and bring your feet back together."
+  ],
+  "barbell_snatch": [
+    "Take a wide grip so the bar sits in your hip crease when you stand.",
+    "Lift from the floor with a flat back, keeping the bar close.",
+    "Extend explosively and pull yourself under into a full overhead squat.",
+    "Catch with locked arms, then stand with the bar over your mid-foot."
+  ],
+  "barbell_snatch_power": [
+    "Take a wide grip, bar over your mid-foot, back flat.",
+    "Lift past your knees, then extend hips and knees explosively.",
+    "Turn your elbows over and punch the bar up as you drop under it.",
+    "Catch with locked arms in a quarter squat, then stand."
+  ],
+  "barbell_snatch_hang": [
+    "Stand with a wide grip, then lower the bar to just above your knees.",
+    "Keep your shoulders over the bar and your arms straight.",
+    "Extend fast and pull yourself into a full overhead squat.",
+    "Stand up with the bar locked out overhead."
+  ],
+  "barbell_snatch_hang_power": [
+    "Stand with a wide grip, then hinge until the bar is above your knees.",
+    "Keep the bar close to your thighs.",
+    "Extend hard, then punch the bar up as you drop a little under it.",
+    "Catch with locked arms in a quarter squat, then stand."
+  ],
+  "barbell_snatch_block": [
+    "Set the bar on blocks at about knee height, wide grip.",
+    "Flat back, shoulders over the bar, arms straight.",
+    "Extend explosively and pull yourself under into an overhead squat.",
+    "Stand with the bar locked out, then lower it back to the blocks."
+  ],
+  "barbell_ground_to_overhead": [
+    "Start with the bar on the floor over your mid-foot.",
+    "Lift it to your shoulders any way you like, such as a clean.",
+    "Press, push press or jerk it overhead.",
+    "Finish standing tall with arms locked, then lower it under control."
+  ],
+  "barbell_triceps_overhead": [
+    "Hold the bar overhead with a shoulder-width grip.",
+    "Keep your upper arms close to your head and pointing up.",
+    "Bend only at the elbows to lower the bar behind your head.",
+    "Straighten your elbows fully without arching your lower back."
+  ],
+  "barbell_triceps_incline": [
+    "Lie on an incline bench with the bar over your shoulders.",
+    "Keep your upper arms still and angled slightly back.",
+    "Bend your elbows to lower the bar behind your head.",
+    "Straighten your elbows to bring it back over your shoulders."
+  ],
+  "barbell_hack_squat": [
+    "Stand in front of the bar and grip it behind your legs.",
+    "Squat down with a flat back and lift the bar off the floor.",
+    "Stand up by driving through your feet, bar sliding up your legs.",
+    "Lower it back down behind your calves with control."
+  ],
+  "barbell_forward_lunge": [
+    "Start standing with the bar on your upper back.",
+    "Take a long step forward and lower your back knee toward the floor.",
+    "Keep your torso upright and your front knee over your foot.",
+    "Push off your front foot to step back; finish all reps on that side."
+  ],
+  "barbell_box_squat": [
+    "Set a box so the tops of your thighs are about parallel when seated.",
+    "Push your hips back and sit onto the box under control.",
+    "Pause briefly while staying braced; don't relax on the box.",
+    "Drive up through your feet to stand."
+  ],
+  "barbell_pause_squat": [
+    "Squat down as you normally would, braced and controlled.",
+    "Hold the bottom position for 2–3 seconds without bouncing.",
+    "Stay tight, chest up, knees tracking over your toes.",
+    "Drive up from the pause to standing."
+  ],
+  "barbell_pin_squat": [
+    "Set the safety pins at the depth you want the bar to stop.",
+    "Squat down until the bar rests on the pins.",
+    "Stay braced while the bar rests for a moment.",
+    "Drive up from the dead stop to standing."
+  ],
+  "barbell_zombie_squat": [
+    "Rest the bar on your front shoulders, arms straight out in front.",
+    "Keep your chest up so the bar stays balanced without your hands.",
+    "Squat down with your torso as upright as you can.",
+    "Stand up, keeping your elbows up and the bar in place."
+  ],
+  "barbell_landmine_hack_squat": [
+    "Hold the end of the bar at your shoulders, facing away from the pivot.",
+    "Lean back into the bar with your feet slightly forward.",
+    "Squat down, keeping your back against the bar's angle.",
+    "Push through your feet to stand back up."
+  ],
+  "barbell_deadlift_deficit": [
+    "Stand on a low platform, about 2–5 cm, with the bar over your mid-foot.",
+    "Bend down to grip with a flat back; the start is deeper than usual.",
+    "Push the floor away and keep the bar close to your legs.",
+    "Lock out with hips and knees, then lower the bar the same way."
+  ],
+  "barbell_deadlift_pause": [
+    "Set up as for a normal deadlift.",
+    "Lift the bar to just below or above your knees and hold for 1–2 seconds.",
+    "Keep your back flat and your shoulders over the bar during the pause.",
+    "Finish the lift, then lower the bar under control."
+  ],
+  "barbell_rack_pull": [
+    "Set the bar on pins or blocks at about knee height.",
+    "Grip just outside your legs, back flat, shoulders over the bar.",
+    "Drive your hips forward to stand tall.",
+    "Lower the bar back to the pins under control."
+  ],
+  "barbell_deadlift_snatch_grip": [
+    "Take a wide snatch grip and stand with the bar over your mid-foot.",
+    "Drop your hips lower than in a normal deadlift, back flat.",
+    "Push the floor away, keeping your lats tight and the bar close.",
+    "Lock out at the top, then lower the bar the same way."
+  ],
+  "barbell_jefferson_curl": [
+    "Use a light weight; this trains moving with a rounded spine.",
+    "Stand on a box or step holding the bar, legs straight.",
+    "Roll down slowly from your head, one vertebra at a time.",
+    "Roll back up the same way, ending with your head."
+  ],
+  "barbell_calf_raise_seated": [
+    "Sit with the balls of your feet on a plate, the bar padded on your knees.",
+    "Let your heels drop for a full stretch.",
+    "Push up onto your toes as high as you can.",
+    "Lower slowly to the stretch."
+  ],
+  "barbell_wrist_curl_behind_back": [
+    "Stand holding the bar behind your thighs, palms facing back.",
+    "Let the bar roll down to your fingertips.",
+    "Curl it back into your palms, then curl your wrists up.",
+    "Move only your hands and wrists; your arms stay still."
+  ],
+  "barbell_landmine_rotation": [
+    "Hold the end of the bar at arm's length in front of your chest.",
+    "Keep your arms straight and your abs braced.",
+    "Turn your torso and hips to bring the bar down to one hip.",
+    "Rotate back through the center to the other side."
+  ],
   "dumbbell_bench_flat": [
     "Kick the dumbbells up from your thighs as you lie back.",
     "Pull your shoulder blades together and down on the bench.",

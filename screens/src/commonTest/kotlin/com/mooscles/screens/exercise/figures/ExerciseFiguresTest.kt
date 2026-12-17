@@ -57,22 +57,27 @@ class ExerciseFiguresTest {
     }
 
     /**
-     * Plan Task L: every exercise of a lot has a figure, in its family's table. [members] are the
-     * lot's `stableId`s, read from the catalog by equipment.
+     * Plan Task L: every exercise of a lot has a figure, in any of the [tables] listed (the family's
+     * own by default; a family split for size lists all its tables). [members] are the lot's
+     * `stableId`s, read from the catalog by equipment.
      */
-    private fun familyIsComplete(family: String, members: List<String>) {
-        val table = assertNotNull(ExerciseFigures.families[family], "no $family table")
+    private fun familyIsComplete(family: String, members: List<String>, tables: List<String> = listOf(family)) {
+        val table = tables.flatMap { assertNotNull(ExerciseFigures.families[it], "no $it table").keys }.toSet()
         assertTrue(members.isNotEmpty(), "the $family lot is empty")
         val missing = members.filter { it !in table && it !in ExerciseFigures.NO_FIGURE }
         assertTrue(missing.isEmpty(), "$family lacks ${missing.size} figures: $missing")
     }
 
-    /** The barbell lot (spec D4): every barbell entry of the catalog, EZ bar included, and the trap-bar deadlift. */
+    /**
+     * The barbell lot (spec D4): every barbell entry of the catalog, EZ bar included, and the trap-bar
+     * deadlift, across the barbell table and the catalog expansion's (spec 2026-12-15, lot L1).
+     */
     @Test
     fun barbellFamilyIsComplete() = familyIsComplete(
         "barbell",
         ExerciseCatalog.exercises.filter { it.equipment == Equipment.BARBELL }.map { it.id.removePrefix(ExerciseCatalog.ID_PREFIX) } +
             "trap_bar_deadlift",
+        tables = listOf("barbell", "barbell_expansion"),
     )
 
     /** The dumbbell lot (spec D4): every dumbbell entry of the catalog. */
@@ -297,7 +302,7 @@ class ExerciseFiguresTest {
     @Test
     fun noFamilyTableIsTooLarge() {
         assertEquals(
-            setOf("barbell", "dumbbell", "cable", "bodyweight", "machine", "kettlebell", "smith"),
+            setOf("barbell", "barbell_expansion", "dumbbell", "cable", "bodyweight", "machine", "kettlebell", "smith"),
             ExerciseFigures.families.keys,
         )
         for ((family, table) in ExerciseFigures.families) {

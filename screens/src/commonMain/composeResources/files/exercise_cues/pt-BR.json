@@ -287,6 +287,264 @@
     "Role para a frente só até antes de a lombar ceder.",
     "Volte puxando com o abdômen, sem dobrar o quadril primeiro."
   ],
+  "barbell_board_press": [
+    "Prenda uma tábua na barra ou peça para alguém segurá-la sobre o seu peito.",
+    "Prepare-se como no supino: escápulas para trás, pés firmes no chão.",
+    "Desça a barra até encostar na tábua, sem perder a tensão.",
+    "Empurre da tábua até estender os braços, sem quicar."
+  ],
+  "barbell_pin_press": [
+    "Ajuste os pinos para a barra parar logo acima do peito.",
+    "Posicione as escápulas e a pegada como no supino.",
+    "Empurre a barra parada sobre os pinos.",
+    "Desça de volta aos pinos com controle e deixe a barra assentar a cada repetição."
+  ],
+  "barbell_bench_feet_up": [
+    "Deite no banco com os joelhos dobrados e os pés fora do chão.",
+    "Mantenha as costas retas: sem impulso das pernas e com pouco arco.",
+    "Desça a barra até a parte baixa do peito, cotovelos a uns 45° do corpo.",
+    "Empurre para cima e um pouco para trás, equilibrado no banco."
+  ],
+  "barbell_bench_close_grip_feet_up": [
+    "Pegada na largura dos ombros e pés fora do chão.",
+    "Costas retas no banco; as pernas não ajudam.",
+    "Desça a barra até a parte baixa do peito, cotovelos junto ao corpo.",
+    "Estenda os cotovelos para subir, punhos sobre os cotovelos."
+  ],
+  "barbell_press_behind_neck": [
+    "Só faça se os ombros se movem bem acima da cabeça; comece leve.",
+    "Tire a barra do suporte apoiada no alto das costas, mãos um pouco além dos ombros.",
+    "Empurre reto para cima, cabeça um pouco à frente, até estender os braços.",
+    "A cada repetição, desça atrás da cabeça até a altura das orelhas, e não mais que isso."
+  ],
+  "barbell_press_behind_neck_snatch_grip": [
+    "Pegada bem aberta, perto da do arranco, tirando a barra do suporte no alto das costas.",
+    "Contraia o abdômen e mantenha o peito aberto.",
+    "Empurre reto para cima até travar os braços acima da cabeça.",
+    "A cada repetição, desça devagar atrás da cabeça até a altura das orelhas, não mais."
+  ],
+  "barbell_z_press": [
+    "Sente no chão com as pernas esticadas e a barra na frente dos ombros.",
+    "Fique ereto, sem encosto e sem inclinar para trás.",
+    "Empurre reto para cima, recuando um pouco a cabeça para a barra passar.",
+    "Estenda os braços e desça aos ombros com controle."
+  ],
+  "barbell_front_raise": [
+    "Segure a barra nas coxas, mãos na largura dos ombros, pegada pronada.",
+    "Cotovelos levemente dobrados e tronco parado.",
+    "Eleve a barra à sua frente até a altura dos ombros.",
+    "Desça devagar, sem balançar nem inclinar para trás."
+  ],
+  "barbell_rear_delt_row": [
+    "Incline o tronco à frente com pegada aberta, peito sobre a barra.",
+    "Braços abertos para os lados, a uns 90° do corpo.",
+    "Puxe a barra em direção à parte alta do peito, cotovelos altos e abertos.",
+    "Desça devagar até estender os braços."
+  ],
+  "barbell_landmine_press_two_hand": [
+    "Segure a ponta da barra na altura do peito com as duas mãos.",
+    "Fique em pé, levemente inclinado à frente, com o abdômen firme.",
+    "Empurre para cima e à frente, no arco da barra, até estender os braços.",
+    "Volte ao peito com controle."
+  ],
+  "barbell_jerk_push": [
+    "Comece com a barra na frente dos ombros, cotovelos um pouco à frente.",
+    "Faça um pequeno mergulho dobrando os joelhos, tronco ereto.",
+    "Empurre forte e entre embaixo da barra num agachamento parcial, sem tirar os pés do chão.",
+    "Receba com os braços travados e fique em pé com a barra no alto."
+  ],
+  "barbell_jerk_power": [
+    "Comece com a barra na frente dos ombros, pés na largura do quadril.",
+    "Mergulhe reto alguns centímetros, calcanhares no chão.",
+    "Empurre e afaste um pouco os pés enquanto entra embaixo da barra.",
+    "Receba num quarto de agachamento com os braços travados e levante."
+  ],
+  "barbell_jerk_split": [
+    "Comece com a barra na frente dos ombros, cotovelos um pouco à frente.",
+    "Mergulhe e empurre reto para cima com as pernas.",
+    "Abra as pernas, uma à frente e outra atrás, ao entrar embaixo da barra.",
+    "Trave os braços, recue o pé da frente e depois junte o de trás."
+  ],
+  "barbell_jerk_squat": [
+    "Comece com a barra na frente dos ombros.",
+    "Mergulhe e empurre forte com as pernas.",
+    "Entre embaixo da barra num agachamento completo, braços travados no alto.",
+    "Levante do agachamento com a barra firme acima da cabeça."
+  ],
+  "barbell_clean": [
+    "Comece com a barra sobre o meio do pé, costas retas, braços estendidos.",
+    "Empurre o chão e mantenha a barra perto ao passar pelos joelhos.",
+    "Estenda quadril e joelhos com força e puxe o corpo para baixo da barra.",
+    "Receba nos ombros num agachamento completo, cotovelos altos, e levante."
+  ],
+  "barbell_clean_power": [
+    "Comece com a barra sobre o meio do pé, costas retas, braços estendidos.",
+    "Passe a barra pelos joelhos e estenda quadril e joelhos com explosão.",
+    "Entre rápido embaixo da barra, girando os cotovelos à frente.",
+    "Receba nos ombros num quarto de agachamento e levante."
+  ],
+  "barbell_clean_hang": [
+    "Em pé com a barra nas coxas, desça-a até logo acima dos joelhos.",
+    "Costas retas e ombros à frente da barra.",
+    "Estenda quadril e joelhos com explosão e puxe o corpo para baixo da barra.",
+    "Receba nos ombros num agachamento completo e levante."
+  ],
+  "barbell_clean_hang_power": [
+    "Em pé com a barra nas coxas, incline até ela ficar acima dos joelhos.",
+    "Barra perto do corpo e braços longos.",
+    "Estenda rápido quadril e joelhos e entre embaixo com os cotovelos à frente.",
+    "Receba nos ombros num quarto de agachamento e levante."
+  ],
+  "barbell_clean_block": [
+    "Apoie a barra em blocos mais ou menos na altura dos joelhos.",
+    "Costas retas, ombros à frente da barra, braços estendidos.",
+    "Estenda quadril e joelhos com explosão e puxe o corpo para baixo da barra.",
+    "Receba nos ombros agachado, levante e devolva a barra aos blocos."
+  ],
+  "barbell_clean_and_jerk": [
+    "Faça o clean do chão até os ombros e fique em pé.",
+    "Respire e ajuste a pegada com a barra nos ombros.",
+    "Mergulhe, empurre e abra as pernas ao entrar embaixo da barra.",
+    "Trave os braços no alto e junte os pés de novo."
+  ],
+  "barbell_snatch": [
+    "Pegada bem aberta, para a barra ficar na dobra do quadril em pé.",
+    "Tire do chão com as costas retas e a barra perto do corpo.",
+    "Estenda com explosão e entre num agachamento completo com a barra no alto.",
+    "Receba com os braços travados e levante com a barra sobre o meio do pé."
+  ],
+  "barbell_snatch_power": [
+    "Pegada bem aberta, barra sobre o meio do pé, costas retas.",
+    "Passe os joelhos e estenda quadril e joelhos com explosão.",
+    "Gire os cotovelos e empurre a barra para cima ao entrar embaixo dela.",
+    "Receba com os braços travados num quarto de agachamento e levante."
+  ],
+  "barbell_snatch_hang": [
+    "Em pé com pegada aberta, desça a barra até logo acima dos joelhos.",
+    "Ombros à frente da barra e braços estendidos.",
+    "Estenda rápido e entre num agachamento completo com a barra no alto.",
+    "Levante com a barra travada acima da cabeça."
+  ],
+  "barbell_snatch_hang_power": [
+    "Em pé com pegada aberta, incline até a barra ficar acima dos joelhos.",
+    "Mantenha a barra perto das coxas.",
+    "Estenda forte e empurre a barra para cima, entrando um pouco embaixo dela.",
+    "Receba com os braços travados num quarto de agachamento e levante."
+  ],
+  "barbell_snatch_block": [
+    "Apoie a barra em blocos na altura dos joelhos, pegada aberta.",
+    "Costas retas, ombros à frente da barra, braços estendidos.",
+    "Estenda com explosão e entre num agachamento com a barra no alto.",
+    "Levante com a barra travada e devolva-a aos blocos."
+  ],
+  "barbell_ground_to_overhead": [
+    "Comece com a barra no chão, sobre o meio do pé.",
+    "Leve até os ombros como preferir, por exemplo com um clean.",
+    "Leve acima da cabeça com desenvolvimento, push press ou jerk.",
+    "Termine em pé com os braços travados e desça com controle."
+  ],
+  "barbell_triceps_overhead": [
+    "Segure a barra acima da cabeça com pegada na largura dos ombros.",
+    "Braços junto à cabeça e apontando para cima.",
+    "Dobre só os cotovelos para descer a barra atrás da cabeça.",
+    "Estenda bem os cotovelos sem arquear a lombar."
+  ],
+  "barbell_triceps_incline": [
+    "Deite num banco inclinado com a barra sobre os ombros.",
+    "Braços parados e levemente inclinados para trás.",
+    "Dobre os cotovelos para descer a barra atrás da cabeça.",
+    "Estenda os cotovelos para voltar a barra sobre os ombros."
+  ],
+  "barbell_hack_squat": [
+    "Fique à frente da barra e segure-a atrás das pernas.",
+    "Agache com as costas retas e tire a barra do chão.",
+    "Levante empurrando com os pés, com a barra subindo junto às pernas.",
+    "Desça a barra de volta atrás das panturrilhas com controle."
+  ],
+  "barbell_forward_lunge": [
+    "Comece em pé com a barra no alto das costas.",
+    "Dê um passo longo à frente e desça o joelho de trás em direção ao chão.",
+    "Tronco ereto e joelho da frente alinhado com o pé.",
+    "Empurre com o pé da frente para voltar; faça todas as repetições de um lado."
+  ],
+  "barbell_box_squat": [
+    "Ajuste o box para as coxas ficarem mais ou menos paralelas ao sentar.",
+    "Leve o quadril para trás e sente no box com controle.",
+    "Pause um instante sem relaxar no box.",
+    "Empurre com os pés para levantar."
+  ],
+  "barbell_pause_squat": [
+    "Agache como de costume, firme e com controle.",
+    "Segure embaixo por 2 a 3 segundos, sem quicar.",
+    "Mantenha a tensão, peito aberto e joelhos na direção dos pés.",
+    "Suba a partir da pausa até ficar em pé."
+  ],
+  "barbell_pin_squat": [
+    "Ajuste os pinos na profundidade em que a barra deve parar.",
+    "Agache até a barra apoiar nos pinos.",
+    "Fique firme enquanto a barra descansa um instante.",
+    "Suba a partir da barra parada até ficar em pé."
+  ],
+  "barbell_zombie_squat": [
+    "Apoie a barra na frente dos ombros, braços esticados à frente.",
+    "Peito aberto para a barra ficar equilibrada sem as mãos.",
+    "Agache com o tronco o mais ereto possível.",
+    "Levante mantendo os cotovelos altos e a barra no lugar."
+  ],
+  "barbell_landmine_hack_squat": [
+    "Segure a ponta da barra nos ombros, de costas para o apoio.",
+    "Incline-se contra a barra com os pés um pouco à frente.",
+    "Agache acompanhando o ângulo da barra com as costas.",
+    "Empurre com os pés para voltar em pé."
+  ],
+  "barbell_deadlift_deficit": [
+    "Suba numa plataforma baixa, de 2 a 5 cm, com a barra sobre o meio do pé.",
+    "Desça para pegar a barra com as costas retas; a saída é mais funda.",
+    "Empurre o chão e mantenha a barra perto das pernas.",
+    "Trave quadril e joelhos no alto e desça a barra do mesmo jeito."
+  ],
+  "barbell_deadlift_pause": [
+    "Prepare-se como num levantamento terra normal.",
+    "Suba a barra até perto dos joelhos e segure por 1 a 2 segundos.",
+    "Costas retas e ombros à frente da barra durante a pausa.",
+    "Termine a subida e desça a barra com controle."
+  ],
+  "barbell_rack_pull": [
+    "Apoie a barra em pinos ou blocos mais ou menos na altura dos joelhos.",
+    "Pegada logo fora das pernas, costas retas, ombros à frente da barra.",
+    "Leve o quadril à frente até ficar ereto.",
+    "Desça a barra de volta aos pinos com controle."
+  ],
+  "barbell_deadlift_snatch_grip": [
+    "Pegada aberta de arranco, barra sobre o meio do pé.",
+    "Quadril mais baixo que no terra comum, costas retas.",
+    "Empurre o chão com as dorsais firmes e a barra perto do corpo.",
+    "Trave no alto e desça a barra do mesmo jeito."
+  ],
+  "barbell_jefferson_curl": [
+    "Use carga leve: o exercício treina o movimento com a coluna curvada.",
+    "Fique num caixote ou degrau segurando a barra, pernas estendidas.",
+    "Enrole a coluna devagar a partir da cabeça, uma vértebra por vez.",
+    "Desenrole do mesmo jeito, terminando pela cabeça."
+  ],
+  "barbell_calf_raise_seated": [
+    "Sente com a ponta dos pés numa anilha e a barra acolchoada nos joelhos.",
+    "Deixe os calcanhares descerem para alongar bem.",
+    "Suba na ponta dos pés o máximo que conseguir.",
+    "Desça devagar até o alongamento."
+  ],
+  "barbell_wrist_curl_behind_back": [
+    "Em pé, segure a barra atrás das coxas com as palmas para trás.",
+    "Deixe a barra rolar até a ponta dos dedos.",
+    "Feche os dedos de volta e depois flexione os punhos para cima.",
+    "Mexa só mãos e punhos; os braços ficam parados."
+  ],
+  "barbell_landmine_rotation": [
+    "Segure a ponta da barra com os braços estendidos à frente do peito.",
+    "Braços retos e abdômen firme.",
+    "Gire tronco e quadril para levar a barra até um lado do quadril.",
+    "Volte pelo centro e gire para o outro lado."
+  ],
   "dumbbell_bench_flat": [
     "Leve os halteres das coxas para cima enquanto deita.",
     "Junte e abaixe as escápulas no banco.",

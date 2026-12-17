@@ -133,5 +133,10 @@ object ExerciseAliases {
         "catalog_cable_woodchop_high_low" to listOf("Oblíquo na polia de cima para baixo"),
         "catalog_cable_woodchop_low_high" to listOf("Oblíquo na polia de baixo para cima"),
         "catalog_bodyweight_captains_chair_knee_raise" to listOf("Elevação de joelhos na paralela"),
+        // Catalog expansion L1: Brazilian weightlifting terms and a common short name
+        "catalog_barbell_clean" to listOf("Metida ao peito"),
+        "catalog_barbell_snatch" to listOf("Arranco"),
+        "catalog_barbell_clean_and_jerk" to listOf("Arremesso"),
+        "catalog_barbell_press_behind_neck" to listOf("Desenvolvimento nuca"),
     )
 }

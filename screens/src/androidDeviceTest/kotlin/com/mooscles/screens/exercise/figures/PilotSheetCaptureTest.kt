@@ -60,7 +60,8 @@ import org.junit.Assume.assumeTrue
  *
  * Opt-in, like the phase 3 fixtures: it only runs with `-e pilotSheet true`
  * (`-Pandroid.testInstrumentationRunnerArguments.pilotSheet=true`) and is skipped in a full run.
- * `-e lot <family>` (`…Arguments.lot=barbell`) captures a lot instead: the figures of that family
+ * `-e lot <family>` (`…Arguments.lot=barbell`) captures a lot instead (one table: the barbell exercises
+ * of the catalog expansion are their own family, `lot=barbell_expansion`): the figures of that family
  * table of [ExerciseFigures.families] that are not in the pilot, in the table's order. `-e lot shrugs`
  * captures the three shrugs of every family (`shrugs-…`), the figures the shoulder lift is for.
  *

@@ -51,7 +51,8 @@ class ExerciseSearchEquivalenceTest {
 
     /**
      * A frozen copy of ExerciseSearch before SearchFolding, kept verbatim on purpose: it is the
-     * reference the new code is checked against, so it must not follow later edits. The same
+     * reference the new code is checked against, so its normalization code must not follow later
+     * edits. The alias map is data, not folding: aliases added to ExerciseSearch are appended here. The same
      * Normalizer chain is copied in :shared's SearchFoldingJvmEquivalenceTest, so each module's
      * test stands on its own reference.
      */
@@ -92,7 +93,15 @@ class ExerciseSearchEquivalenceTest {
             "catalog_bodyweight_chin_up" to listOf("Underhand pull-up", "Supinated pull-up"),
             "catalog_bodyweight_dip_chest" to listOf("Parallel-bar chest dip"),
             "catalog_bodyweight_row_inverted" to listOf("Australian pull-up", "Bodyweight row"),
-            "catalog_plate_hip_thrust" to listOf("Glute drive machine", "Plate-loaded glute drive")
+            "catalog_plate_hip_thrust" to listOf("Glute drive machine", "Plate-loaded glute drive"),
+            // Aliases added after the freeze are data, not folding: appended so the comparison stays
+            // about normalization (catalog expansion, lot L1, 2026-12-15). The code below is unchanged.
+            "catalog_dumbbell_row_one_arm" to listOf("Kroc row"),
+            "catalog_cable_curl_high" to listOf("Overhead cable curl"),
+            "catalog_cable_triceps_overhead_rope" to listOf("Overhead cable triceps extension"),
+            "catalog_selectorized_assisted_pull_up" to listOf("Assisted chin-up"),
+            "catalog_smith_split_squat" to listOf("Smith machine lunge"),
+            "catalog_dumbbell_upright_row" to listOf("Monkey row")
         )
 
         private val catalogNames by lazy { ExerciseCatalog.exercises.associate { it.id to it.name } }

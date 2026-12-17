@@ -49,6 +49,30 @@ class ExerciseSearchIndexTest {
         }
     }
 
+    /** Catalog expansion D6: names other sites use find the exercise the catalog already has. */
+    @Test
+    fun expansionAliasesFindTheExistingExercise() {
+        listOf(
+            "kroc row" to "dumbbell_row_one_arm",
+            "overhead cable curl" to "cable_curl_high",
+            "overhead cable triceps extension" to "cable_triceps_overhead_rope",
+            "assisted chin up" to "selectorized_assisted_pull_up",
+            "smith machine lunge" to "smith_split_squat",
+            "monkey row" to "dumbbell_upright_row",
+        ).forEach { (query, expected) ->
+            assertTrue("catalog_$expected" in found(query), "\"$query\" should find $expected")
+        }
+    }
+
+    /** Catalog expansion L1: the Brazilian weightlifting terms find the Olympic lifts, not their variants. */
+    @Test
+    fun barbellLotFindsBrazilianWeightliftingTerms() {
+        assertEquals(setOf("catalog_barbell_snatch"), found("arranco"))
+        assertEquals(setOf("catalog_barbell_clean"), found("metida ao peito"))
+        assertEquals(setOf("catalog_barbell_clean_and_jerk"), found("arremesso"))
+        assertTrue("catalog_barbell_press_behind_neck" in found("desenvolvimento nuca"))
+    }
+
     @Test
     fun wordsOfTwoDifferentAliasesDoNotCombine() {
         // "Voador" is the Portuguese name and "Peck deck" an alias: no single candidate has both.
