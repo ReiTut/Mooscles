@@ -245,13 +245,7 @@ internal object BarbellExpansionFigures {
                 floor(90f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
                 barbell(HAND_NEAR)
             }
-            end {
-                place(ANKLE_NEAR, 46f, 90f); trunk(2f, 0f)
-                arms(-4f, -4f)
-                nearLeg(140f, 178f, 90f); farLeg(212f, 223.9f, 125f)
-                floor(90f, ANKLE_NEAR, TOE_NEAR, TOE_FAR)
-                barbell(HAND_NEAR)
-            }
+            end { splitJerkCatch() }
         }
         figure("barbell_jerk_squat") {
             // The dip; then caught overhead at the bottom of a full squat.
@@ -358,8 +352,7 @@ internal object BarbellExpansionFigures {
             }
         }
         figure("barbell_clean_and_jerk") {
-            // The bar on the floor; then, after the clean, caught overhead in a split: the end frame is
-            // barbell_jerk_split's on purpose (the lift finishes with a split jerk), so change both together.
+            // The bar on the floor; then, after the clean, caught overhead in a split, as in the split jerk.
             start {
                 place(ANKLE_NEAR, 40f, 90f); trunk(56f, 65f)
                 arms(180f, 180f)
@@ -367,13 +360,7 @@ internal object BarbellExpansionFigures {
                 floor(90f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
                 barbell(HAND_NEAR)
             }
-            end {
-                place(ANKLE_NEAR, 46f, 90f); trunk(2f, 0f)
-                arms(-4f, -4f)
-                nearLeg(140f, 178f, 90f); farLeg(212f, 223.9f, 125f)
-                floor(90f, ANKLE_NEAR, TOE_NEAR, TOE_FAR)
-                barbell(HAND_NEAR)
-            }
+            end { splitJerkCatch() }
         }
         figure("barbell_snatch") {
             // The bar on the floor, wide grip, hips low; then caught overhead at the bottom of a squat.
@@ -792,5 +779,18 @@ internal object BarbellExpansionFigures {
                 barbell(HAND_NEAR)
             }
         }
+    }
+
+    /**
+     * The split jerk's catch: bar locked overhead, front foot forward, back knee bent. Shared by
+     * barbell_jerk_split and barbell_clean_and_jerk, which ends in a split jerk. A function, not a
+     * val: [frames] is built first and would read a val declared below it as null.
+     */
+    private fun PoseBuilder.splitJerkCatch() {
+        place(ANKLE_NEAR, 46f, 90f); trunk(2f, 0f)
+        arms(-4f, -4f)
+        nearLeg(140f, 178f, 90f); farLeg(212f, 223.9f, 125f)
+        floor(90f, ANKLE_NEAR, TOE_NEAR, TOE_FAR)
+        barbell(HAND_NEAR)
     }
 }
