@@ -382,7 +382,8 @@ jobs:
           # No test source imports the v1 Compose test APIs: ComposeTestRuleVersionTest +1. 1399 + 1 = 1400.
           # Catalog expansion L1 (aliases and Brazilian weightlifting terms): ExerciseSearchIndexTest +2. 1400 + 2 = 1402.
           # Catalog expansion L2 (pt-BR names and gym terms of the bodyweight lot): ExerciseSearchIndexTest +1. 1402 + 1 = 1403.
-          MIN_HOST_TESTS: 1403
+          # Catalog expansion L3 (pt-BR names and gym terms of the equipment lot): ExerciseSearchIndexTest +1, ExerciseFiguresTest +1 (otherFamilyIsComplete). 1403 + 2 = 1405.
+          MIN_HOST_TESTS: 1405
         run: |
           $files = @(
               'app/build/test-results/testDebugUnitTest',

@@ -83,6 +83,16 @@ class ExerciseSearchIndexTest {
         assertTrue("catalog_bodyweight_jackknife_sit_up" in found("v-up"))
     }
 
+    /** Catalog expansion L3: pt-BR names and gym terms find the new equipment exercises. */
+    @Test
+    fun equipmentLotFindsPortugueseNames() {
+        assertEquals(setOf("catalog_ab_wheel_rollout_kneeling"), found("rodinha abdominal"))
+        assertEquals(setOf("catalog_cable_woodchop_horizontal"), found("lenhador horizontal"))
+        assertTrue("catalog_hand_gripper" in found("fortalecedor de maos"))
+        assertTrue("catalog_selectorized_leg_extension_one_leg" in found("extensora unilateral"))
+        assertTrue("catalog_dumbbell_external_rotation_lying" in found("rotacao externa deitado"))
+    }
+
     @Test
     fun wordsOfTwoDifferentAliasesDoNotCombine() {
         // "Voador" is the Portuguese name and "Peck deck" an alias: no single candidate has both.

@@ -881,6 +881,96 @@
     "Keep your chin slightly tucked and your neck relaxed.",
     "Lower slowly without letting the weight pull you down."
   ],
+  "dumbbell_cuban_press": [
+    "Hold light dumbbells at your thighs, overhand grip, chest up.",
+    "Pull them up until your upper arms are level with your shoulders, elbows bent 90°.",
+    "Rotate your forearms up until they point at the ceiling, elbows staying put.",
+    "Press overhead, then reverse each step slowly on the way down."
+  ],
+  "dumbbell_rear_delt_row": [
+    "Hinge forward with a flat back until your chest is close to parallel with the floor.",
+    "Let the dumbbells hang under your shoulders, palms facing behind you.",
+    "Row them out to the sides, elbows wide and level with your shoulders.",
+    "Lower slowly without letting your back round."
+  ],
+  "dumbbell_raise_poliquin": [
+    "Stand tall with light dumbbells at your sides and your elbows bent about 90°.",
+    "Raise your elbows out to the sides until they reach shoulder height.",
+    "At the top, straighten your arms out to the sides.",
+    "Lower slowly with straight arms, then bend the elbows again at the bottom."
+  ],
+  "dumbbell_internal_rotation_horizontal": [
+    "Lie on your back with your upper arm out to the side at shoulder height, elbow bent 90°.",
+    "Start with the forearm lowered back toward the floor beside your head.",
+    "Rotate the forearm forward and up until it points at the ceiling.",
+    "Keep the upper arm still on the floor; lower slowly and switch sides after the set."
+  ],
+  "dumbbell_external_rotation_horizontal": [
+    "Rest your upper arm on a support at about shoulder height, elbow bent 90°.",
+    "Start with the forearm angled down in front of you.",
+    "Rotate the forearm up and back as far as you can control.",
+    "Keep the elbow still on the support; lower slowly and switch sides after the set."
+  ],
+  "dumbbell_internal_rotation_lying": [
+    "Lie on the side of the working arm, its elbow bent 90° and tucked close to your body.",
+    "Start with the forearm out, the dumbbell near the floor or bench.",
+    "Rotate the forearm up toward your belly without moving the elbow.",
+    "Lower slowly and switch sides after the set."
+  ],
+  "dumbbell_external_rotation_lying": [
+    "Lie on your side with the top arm's elbow bent 90° and pressed to your ribs.",
+    "A small folded towel between elbow and side helps keep it in place.",
+    "Rotate the forearm up and away from your belly as far as you can control.",
+    "Lower slowly to your belly and switch sides after the set."
+  ],
+  "dumbbell_devils_press": [
+    "Start standing with a dumbbell on the floor at each foot, handles parallel.",
+    "Drop to a push-up on the dumbbells, chest to the floor, then jump your feet in.",
+    "Hinge and swing both dumbbells from between your legs straight overhead in one move.",
+    "Lock out with your arms by your ears, then lower the dumbbells to the floor."
+  ],
+  "dumbbell_tate_press": [
+    "Lie on a bench with the dumbbells pressed up over your chest, palms facing your feet.",
+    "Point your elbows out to the sides and keep your upper arms still.",
+    "Bend only at the elbows to lower the inner ends of the dumbbells to your chest.",
+    "Extend your elbows to press back up."
+  ],
+  "dumbbell_deadlift": [
+    "Stand with a dumbbell on the floor at each side of your feet.",
+    "Push your hips back, bend your knees and grip the dumbbells with a flat back.",
+    "Brace and push the floor away until you stand tall, dumbbells at your sides.",
+    "Lower them along the same path, hips back first."
+  ],
+  "dumbbell_squat": [
+    "Stand with your feet about shoulder-width apart, a dumbbell hanging at each side.",
+    "Sit down between your heels, knees tracking over your toes.",
+    "Keep your chest up and the dumbbells hanging straight down.",
+    "Drive through your whole foot to stand back up."
+  ],
+  "dumbbell_squat_sumo": [
+    "Take a wide stance, toes turned out, holding one dumbbell by its end between your legs.",
+    "Keep your chest up and let the dumbbell hang straight down.",
+    "Squat down, pushing your knees out over your toes.",
+    "Stand up by driving through your heels and squeeze your glutes at the top."
+  ],
+  "dumbbell_death_march": [
+    "Stand tall with a dumbbell in each hand at your sides.",
+    "Take a short step forward and keep that knee slightly bent.",
+    "Hinge at the hips with a flat back until the front leg's hamstrings stretch.",
+    "Stand up through the front heel, then step forward with the other leg."
+  ],
+  "dumbbell_frog_pump": [
+    "Lie on your back, soles together and knees falling out to the sides.",
+    "Pull your feet close to your hips and rest a dumbbell across your hips.",
+    "Drive your hips up by squeezing your glutes, without arching your lower back.",
+    "Pause at the top, then lower your hips slowly to the floor."
+  ],
+  "dumbbell_dead_bug": [
+    "Lie on your back, a dumbbell held straight up over each shoulder, knees bent over your hips.",
+    "Press your lower back into the floor and keep it there.",
+    "Lower one arm overhead and the opposite leg toward the floor together.",
+    "Bring them back and repeat on the other side without letting your back arch."
+  ],
   "kettlebell_squat_goblet": [
     "Hold the kettlebell by the sides of the handle, against your chest, elbows down.",
     "Feet a bit wider than your shoulders, toes turned slightly out.",
@@ -1012,6 +1102,30 @@
     "Bend your elbows to lower it behind your head, elbows pointing up.",
     "Keep your elbows close to your head as you straighten your arms.",
     "Brace your abs so your lower back doesn't arch."
+  ],
+  "kettlebell_press_seated": [
+    "Sit tall on a bench or the floor, the kettlebell racked at your shoulder.",
+    "Brace your trunk and don't lean away from the weight.",
+    "Press straight up until the arm is locked out by your ear.",
+    "Lower it back to the rack under control and switch sides after the set."
+  ],
+  "kettlebell_clean_jerk": [
+    "Swing the kettlebell back between your legs and drive your hips forward.",
+    "Pull it close and let it settle in the rack at your shoulder, wrist straight.",
+    "Dip at the knees, drive up and punch the bell overhead, dipping again under it.",
+    "Stand up with the arm locked, then bring it back to the rack and repeat."
+  ],
+  "kettlebell_thruster_double": [
+    "Rack a kettlebell at each shoulder, elbows tucked, feet shoulder-width apart.",
+    "Squat down with your chest up and the bells tight to your body.",
+    "Drive up hard and use that momentum to press both bells overhead.",
+    "Bring them back to the rack as you sink into the next squat."
+  ],
+  "kettlebell_plank_pull_through": [
+    "Hold a high plank, hands under your shoulders, a kettlebell just outside one hand.",
+    "Reach under your body with the other hand and drag the bell across to that side.",
+    "Keep your hips level and square to the floor while one hand is up.",
+    "Switch hands and pull it back, alternating sides."
   ],
   "cable_chest_fly_mid": [
     "Set both pulleys at about shoulder height and stand with one foot forward.",
@@ -1288,6 +1402,54 @@
     "Step away until there's tension, feet hip-width, knees soft.",
     "Press the handle straight out in front and hold it without rotating.",
     "Bring it back to your chest slowly; finish all reps on that side."
+  ],
+  "cable_chest_fly_seated": [
+    "Sit on an upright bench between two pulleys set at about shoulder height.",
+    "Keep your back against the pad and a slight bend in your elbows.",
+    "Bring the handles together in front of your chest in a wide arc.",
+    "Let them open slowly until you feel a stretch across your chest."
+  ],
+  "cable_front_raise_two_hand": [
+    "Stand with your back to a low pulley, the cable between your legs, a bar in both hands.",
+    "Start with your hands in front of your thighs, elbows slightly bent.",
+    "Raise your hands straight forward to shoulder height without leaning back.",
+    "Lower slowly against the cable's pull."
+  ],
+  "cable_rear_delt_row": [
+    "Face a pulley set at chest height or a little higher, a rope in an overhand grip.",
+    "Step back until your arms are straight and the weight is off the stack.",
+    "Row with your elbows high and wide, level with your shoulders.",
+    "Squeeze your shoulder blades at the end, then let your arms extend slowly."
+  ],
+  "cable_internal_rotation": [
+    "Stand side-on to a pulley set at elbow height and take the handle in your near hand.",
+    "Bend your elbow to 90° and keep it against your side.",
+    "Rotate your forearm in across your belly without moving your elbow.",
+    "Use a light load and return slowly; finish all reps on that side."
+  ],
+  "cable_curl_lying_bench": [
+    "Lie on a bench with your head toward a high pulley, a bar in an underhand grip.",
+    "Hold your upper arms still, pointing up and slightly back toward the cable.",
+    "Curl the bar toward your forehead by bending only at the elbows.",
+    "Straighten your arms slowly against the cable."
+  ],
+  "cable_curl_lying_floor": [
+    "Lie on your back with your feet toward a low pulley, a bar in an underhand grip.",
+    "Start with your arms straight and your upper arms on the floor at your sides.",
+    "Curl the bar up toward your shoulders, upper arms staying on the floor.",
+    "Lower it slowly until your arms are straight again."
+  ],
+  "cable_leg_extension_standing": [
+    "Stand with your back to a pulley, an ankle strap on one leg, holding on for balance.",
+    "Lift that thigh to about hip height with the knee bent.",
+    "Straighten the knee to kick the foot forward against the cable.",
+    "Bend it back slowly with the thigh still, and switch legs after the set."
+  ],
+  "cable_woodchop_horizontal": [
+    "Set the pulley at chest height and stand side-on, feet wider than your shoulders.",
+    "Grip the handle with both hands, arms long.",
+    "Pull it straight across in front of your chest, turning your torso away.",
+    "Let the foot nearest the pulley pivot; return slowly and finish all reps on that side."
   ],
   "bodyweight_push_up": [
     "Hands a bit wider than your shoulders, body in one line from head to heels.",
@@ -2003,6 +2165,42 @@
     "Rise as high as you can onto your toes and pause.",
     "Keep your knees straight but not hard-locked."
   ],
+  "smith_bench_reverse_grip": [
+    "Lie on a flat bench under the bar and take an underhand grip a little wider than your shoulders.",
+    "Pinch your shoulder blades together and keep your feet planted.",
+    "Lower the bar to your lower chest, elbows close to your body.",
+    "Press it back up until your arms are straight, wrists stacked over the elbows."
+  ],
+  "smith_landmine_press": [
+    "Kneel facing the Smith machine with the bar at shoulder height in front of you.",
+    "Grip the bar with both hands, squeeze your glutes and brace your trunk.",
+    "Press the bar up until your arms are nearly straight, leaning slightly into it.",
+    "Lower it back to your shoulders under control."
+  ],
+  "smith_skull_crusher": [
+    "Lie on a flat bench under the bar, safeties set just above your face, grip shoulder-width.",
+    "Start with your arms straight up over your forehead.",
+    "Bend only at the elbows to lower the bar toward your forehead.",
+    "Extend your elbows to press it back up, upper arms still."
+  ],
+  "smith_bulgarian_split_squat": [
+    "Set the bar on your upper back and rest the top of your rear foot on a bench behind you.",
+    "Place the front foot far enough forward that its knee stays over the foot.",
+    "Lower straight down until the front thigh is about parallel to the floor.",
+    "Drive through the front foot to stand up; finish all reps before switching legs."
+  ],
+  "smith_deadlift": [
+    "Set the safeties low and stand with the bar over the middle of your feet.",
+    "Push your hips back and grip the bar just outside your knees, back flat.",
+    "Brace and push the floor away until you stand tall.",
+    "Lower the bar by sending your hips back first, keeping it close to your legs."
+  ],
+  "smith_row_one_arm": [
+    "Stand side-on to the bar, set low, and hinge forward with a flat back.",
+    "Grip the middle of the bar with one hand, the other hand on your knee.",
+    "Row the bar toward your hip, keeping the elbow close to your body.",
+    "Lower it slowly until your arm is straight; finish all reps on that side."
+  ],
   "selectorized_chest_press": [
     "Set the seat so the handles line up with your mid-chest.",
     "Back and head against the pad, shoulder blades pulled back.",
@@ -2171,6 +2369,36 @@
     "Rotate slowly through a range you can control, without jerking.",
     "Return slowly; finish all reps on that side, then switch."
   ],
+  "selectorized_triceps_overhead": [
+    "Adjust the seat so the handles sit at or a little above shoulder height.",
+    "Keep your elbows pointing forward and close to your head.",
+    "Extend your elbows to press the handles up until your arms are straight.",
+    "Lower slowly until you feel a stretch in the back of your arms."
+  ],
+  "selectorized_leg_extension_one_leg": [
+    "Line your knee up with the machine pivot and set the pad on the front of one ankle.",
+    "Hold the handles and keep your back against the seat.",
+    "Straighten the knee fully and pause for a moment at the top.",
+    "Lower slowly; finish all reps before switching legs."
+  ],
+  "selectorized_leg_curl_seated_one_leg": [
+    "Line your knee up with the machine pivot and lock the thigh pad down.",
+    "Set the lower pad behind one ankle, the other leg resting.",
+    "Curl the heel down and back as far as you can, then pause.",
+    "Let the leg return slowly; finish all reps before switching legs."
+  ],
+  "selectorized_leg_curl_lying_one_leg": [
+    "Lie face down with your knees just past the bench and the pad behind one ankle.",
+    "Keep your hips pressed into the bench the whole set.",
+    "Curl the heel toward your glutes without lifting your hips.",
+    "Lower slowly until the leg is almost straight; switch legs after the set."
+  ],
+  "selectorized_glute_push_down": [
+    "Stand on an assisted dip machine with one foot on the moving platform.",
+    "Hold the handles and lean your chest slightly forward.",
+    "Push the platform straight down by extending your hip, squeezing your glute.",
+    "Let it rise slowly without the stack touching down; switch legs after the set."
+  ],
   "plate_chest_press": [
     "Set the seat so the handles line up with your mid-chest.",
     "Back against the pad, shoulder blades back and down.",
@@ -2321,10 +2549,94 @@
     "Push the handles down until your arms are fully extended.",
     "Let the handles rise slowly, without shrugging or rocking your torso."
   ],
+  "plate_leg_press_vertical": [
+    "Lie on your back under the sled with your feet shoulder-width apart on the platform.",
+    "Press the sled up and release the safety catches.",
+    "Lower the sled toward your chest while your lower back stays on the pad.",
+    "Press it back up without locking your knees hard; lock the catches before getting out."
+  ],
+  "plate_leg_press_calf_raise": [
+    "Sit in the leg press and put the balls of your feet on the bottom edge of the platform.",
+    "Press the sled out with your knees straight but not locked.",
+    "Let your toes come back toward your shins for a full stretch.",
+    "Push through the balls of your feet as far as you can, then lower slowly."
+  ],
   "trap_bar_deadlift": [
     "Step inside the bar and stand centered, handles beside your mid-foot.",
     "Push your hips back and down, chest up, and grip the middle of the handles.",
     "Brace, then push the floor away until you stand tall.",
     "Lower the bar along the same path, keeping your back flat."
+  ],
+  "trap_bar_deadlift_high_handle": [
+    "Step into the bar, centered, the raised handles beside the middle of your feet.",
+    "Hips back and down, chest up, grip the middle of the handles.",
+    "Brace and push the floor away until you stand tall.",
+    "Lower the bar along the same path with a flat back."
+  ],
+  "safety_bar_squat": [
+    "Set the padded yoke on your upper back and hold the handles in front of you.",
+    "Keep your chest up; the bar tends to pull your upper body forward.",
+    "Squat down between your heels, knees tracking over your toes.",
+    "Drive up through your whole foot, pushing your upper back into the pads."
+  ],
+  "fat_bar_deadlift": [
+    "Stand with the thick bar over the middle of your feet.",
+    "Hinge down with a flat back and squeeze the bar hard; the grip is the hard part.",
+    "Brace and push the floor away until you stand tall.",
+    "Lower the bar close to your legs, hips back first."
+  ],
+  "reverse_hyperextension": [
+    "Lie face down on the pad with your hips at its edge and your legs hanging down.",
+    "Hold the handles to keep your upper body still.",
+    "Raise your legs behind you until they are in line with your body.",
+    "Lower them under control instead of letting them drop."
+  ],
+  "stability_ball_leg_curl": [
+    "Lie on your back with your heels on a stability ball and your arms on the floor.",
+    "Lift your hips until your body is straight from shoulders to heels.",
+    "Curl the ball toward you with your heels, keeping your hips up.",
+    "Roll it back out slowly until your legs are straight."
+  ],
+  "ab_wheel_rollout_kneeling": [
+    "Kneel on a mat holding the ab wheel on the floor under your shoulders.",
+    "Brace your abs and tuck your pelvis slightly.",
+    "Roll the wheel forward as far as you can without your lower back sagging.",
+    "Pull it back to your knees using your abs, not your hips."
+  ],
+  "medicine_ball_chest_pass": [
+    "Stand facing a solid wall or a partner, the ball held at your chest.",
+    "Take a staggered stance with a slight bend in your knees.",
+    "Push the ball away explosively, straightening your arms fully.",
+    "Catch it with soft elbows, bring it back to your chest and repeat."
+  ],
+  "medicine_ball_slam": [
+    "Use a slam ball made to hit the floor, not one that bounces back hard.",
+    "Raise the ball overhead, coming up onto your toes.",
+    "Slam it into the floor in front of your feet, bending your hips and knees.",
+    "Squat to pick it up with a flat back and go straight into the next rep."
+  ],
+  "weight_plate_front_raise": [
+    "Hold a weight plate by its sides at your thighs, arms almost straight.",
+    "Stand tall and brace so your body does not sway.",
+    "Raise the plate straight forward to shoulder height or eye level.",
+    "Lower it slowly back to your thighs."
+  ],
+  "weight_plate_wrist_curl": [
+    "Sit with your forearms on your thighs, palms up, hands past your knees, holding a plate by its rim.",
+    "Let your wrists bend back so the plate lowers toward the floor.",
+    "Curl your wrists up as far as you can, forearms staying on your thighs.",
+    "Lower slowly for a full stretch."
+  ],
+  "hand_gripper": [
+    "Set the gripper deep in your palm with your fingers on the far handle.",
+    "Squeeze until the handles touch, or as far as you can.",
+    "Hold the closed position for a moment.",
+    "Open your hand slowly; finish all reps before switching hands."
+  ],
+  "wrist_roller": [
+    "Stand holding the roller at shoulder height, arms straight in front, the weight hanging.",
+    "Turn the handle one hand at a time, rolling the cord up until the weight reaches the top.",
+    "Keep your arms straight and level the whole time.",
+    "Unroll it slowly in the opposite direction to lower the weight."
   ]
 }

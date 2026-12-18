@@ -61,9 +61,12 @@ import org.junit.Assume.assumeTrue
  * Opt-in, like the phase 3 fixtures: it only runs with `-e pilotSheet true`
  * (`-Pandroid.testInstrumentationRunnerArguments.pilotSheet=true`) and is skipped in a full run.
  * `-e lot <family>` (`…Arguments.lot=barbell`) captures a lot instead (one table: each lot of the catalog
- * expansion is its own family, `lot=barbell_expansion` and `lot=bodyweight_expansion`): the figures of that family
+ * expansion is its own family, `lot=barbell_expansion`, `lot=bodyweight_expansion`, `lot=dumbbell_expansion`
+ * and `lot=other`): the figures of that family
  * table of [ExerciseFigures.families] that are not in the pilot, in the table's order. `-e lot shrugs`
  * captures the three shrugs of every family (`shrugs-…`), the figures the shoulder lift is for.
+ * `-e ids <id,id,…>` captures exactly those figures, across families (a lot spread over several
+ * tables, such as L3), named by `-e lot` when it is given (`ids-…` otherwise).
  *
  * A window holds only part of a sheet, so each sheet is composed page by page in one composition
  * and the pages are stacked into one bitmap. The 64 dp sheet uses the emulator's density, where
@@ -85,7 +88,10 @@ class PilotSheetCaptureTest {
             InstrumentationRegistry.getArguments().getString("pilotSheet") == "true",
         )
         val lot = InstrumentationRegistry.getArguments().getString("lot")
-        val ids = if (lot == null) {
+        val chosen = InstrumentationRegistry.getArguments().getString("ids")
+        val ids = if (chosen != null) {
+            chosen.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+        } else if (lot == null) {
             ExerciseFigures.PILOT
         } else if (lot == SHRUGS) {
             ExerciseFigures.stableIds.filter { it.endsWith("_shrug") }
@@ -94,7 +100,8 @@ class PilotSheetCaptureTest {
             family.keys.filter { it !in ExerciseFigures.PILOT }
         }
         assertTrue(ids.isNotEmpty(), "The ${lot ?: "pilot"} sheet has no figures")
-        val prefix = lot ?: "pilot"
+        for (id in ids) checkNotNull(ExerciseFigures.forExercise(ExerciseCatalog.ID_PREFIX + id)) { "$id has no figure" }
+        val prefix = lot ?: if (chosen != null) "ids" else "pilot"
         val dir = checkNotNull(InstrumentationRegistry.getInstrumentation().targetContext.getExternalFilesDir("captures"))
         val written = mutableListOf<File>()
         for (dark in listOf(false, true)) {

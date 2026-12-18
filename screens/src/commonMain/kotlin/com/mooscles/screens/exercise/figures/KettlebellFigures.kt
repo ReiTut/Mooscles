@@ -399,5 +399,75 @@ internal object KettlebellFigures {
                 kettlebell(HAND_NEAR)
             }
         }
+        figure("kettlebell_press_seated") {
+            // Seated tall on a bench, the kettlebell racked at the shoulder, the other hand on the thigh; then pressed up to lockout.
+            start {
+                hip(44f, 69f); trunk(0f)
+                nearArm(168f, 8f); farArm(150f, 100f)
+                legs(90f, 180f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                bench(32f, 74f, 22f)
+                kettlebell(HAND_NEAR)
+            }
+            end {
+                hip(44f, 69f); trunk(0f, 8f)
+                nearArm(8f, 6f); farArm(150f, 100f)
+                legs(90f, 180f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                bench(32f, 74f, 22f)
+                kettlebell(HAND_NEAR)
+            }
+        }
+        figure("kettlebell_clean_jerk") {
+            // The bell swung back between the legs, hips hinged; then caught overhead in the jerk, arm locked and knees still soft.
+            start {
+                place(ANKLE_NEAR, 44f, 85f); trunk(70f, 76f)
+                nearArm(214f, 214f); farArm(196f, 196f)
+                legs(150f, 182f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                kettlebell(HAND_NEAR)
+            }
+            end {
+                place(ANKLE_NEAR, 44f, 85f); trunk(0f, 8f)
+                nearArm(6f, 4f); farArm(176f, 176f)
+                legs(164f, 196f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                kettlebell(HAND_NEAR)
+            }
+        }
+        figure("kettlebell_thruster_double") {
+            // The bottom of a front squat with a kettlebell racked at each shoulder; then standing with both bells pressed overhead.
+            start {
+                place(ANKLE_NEAR, 44f, 85f); trunk(18f)
+                arms(186f, 26f)
+                legs(95f, 210f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                kettlebell(HAND_NEAR)
+            }
+            end {
+                place(ANKLE_NEAR, 44f, 85f); trunk(0f, 8f)
+                arms(6f, 4f)
+                legs(180f, 180f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                kettlebell(HAND_NEAR)
+            }
+        }
+        figure("kettlebell_plank_pull_through") {
+            // A high plank, one hand on the bell beside the other; then that hand drags the bell back under the body toward the other side.
+            start {
+                place(HAND_FAR, 70f, 85f); trunk(66.9f)
+                nearArm(244.1f, 123.9f); farArm(180f, 180f)
+                legs(246.9f, 246.9f, 155f)
+                floor(85f, HAND_FAR, TOE_NEAR, TOE_FAR)
+                kettlebell(HAND_NEAR)
+            }
+            end {
+                place(HAND_FAR, 70f, 85f); trunk(66.9f)
+                nearArm(-94.5f, 152.7f); farArm(180f, 180f)
+                legs(246.9f, 246.9f, 155f)
+                floor(85f, HAND_FAR, TOE_NEAR, TOE_FAR)
+                kettlebell(HAND_NEAR)
+            }
+        }
     }
 }

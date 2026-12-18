@@ -227,6 +227,26 @@ internal class PoseBuilder {
         cable(x, y, at)
     }
 
+    /** A medicine ball or slam ball held at [at]: a pad [distance] from the hand in the direction [angle]. */
+    fun medicineBall(at: FigureJoint, angle: Float, distance: Float) {
+        pad(at, angle, distance, MEDICINE_BALL_RADIUS)
+    }
+
+    /** A stability ball under [at] (the heels), resting on the joint from below. */
+    fun stabilityBall(at: FigureJoint) {
+        pad(at, BELOW, STABILITY_BALL_RADIUS, STABILITY_BALL_RADIUS)
+    }
+
+    /** An ab wheel held at [at], rolling on the floor under the hands. */
+    fun abWheel(at: FigureJoint) {
+        pad(at, BELOW, AB_WHEEL_RADIUS, AB_WHEEL_RADIUS)
+    }
+
+    /** A loose weight plate held at [at], smaller than a barbell's plates. */
+    fun weightPlate(at: FigureJoint) {
+        pad(at, 0f, 0f, WEIGHT_PLATE_RADIUS)
+    }
+
     fun bar(x: Float, y: Float, length: Float) {
         props += Fixed(FigureProp.Bar(x, y, length))
     }
@@ -280,6 +300,15 @@ internal class PoseBuilder {
 
         /** A ring around the hand, a little wider than a kettlebell's handle so it shows past the fist. */
         const val RING_RADIUS = 3f
+
+        /** Straight down, for a prop that rests under a joint. */
+        const val BELOW = 180f
+
+        /** The ball sizes and the loose plate of lot L3, in box units: each reads apart from the barbell's 8. */
+        const val MEDICINE_BALL_RADIUS = 5f
+        const val STABILITY_BALL_RADIUS = 7f
+        const val AB_WHEEL_RADIUS = 4f
+        const val WEIGHT_PLATE_RADIUS = 6f
     }
 }
 

@@ -147,5 +147,12 @@ object ExerciseAliases {
         "catalog_bodyweight_mountain_climber" to listOf("Alpinista"),
         "catalog_bodyweight_jackknife_sit_up" to listOf("Abdominal V"),
         "catalog_bodyweight_russian_twist" to listOf("Rotação russa"),
+        // Catalog expansion L3: what Brazilian gyms call the new equipment exercises
+        "catalog_cable_woodchop_horizontal" to listOf("Oblíquo na polia na horizontal"),
+        "catalog_ab_wheel_rollout_kneeling" to listOf("Rodinha abdominal"),
+        "catalog_stability_ball_leg_curl" to listOf("Flexora na bola suíça"),
+        "catalog_medicine_ball_slam" to listOf("Slam ball"),
+        "catalog_hand_gripper" to listOf("Fortalecedor de mãos"),
+        "catalog_safety_bar_squat" to listOf("Agachamento com barra safety"),
     )
 }

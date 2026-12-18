@@ -180,6 +180,22 @@ internal val portugueseNameEntries: List<Pair<String, String>> = listOf(
     "dumbbell_wrist_curl_reverse" to "Rosca punho inversa com halter",
     "dumbbell_side_bend" to "Flexão lateral de tronco com halter",
     "dumbbell_crunch" to "Abdominal com halter",
+    // Dumbbell, lot L3 of the catalog expansion (spec 2026-12-15)
+    "dumbbell_cuban_press" to "Desenvolvimento cubano com halteres",
+    "dumbbell_rear_delt_row" to "Remada para deltoide posterior com halteres",
+    "dumbbell_raise_poliquin" to "Elevação lateral Poliquin",
+    "dumbbell_internal_rotation_horizontal" to "Rotação interna horizontal com halter",
+    "dumbbell_external_rotation_horizontal" to "Rotação externa horizontal com halter",
+    "dumbbell_internal_rotation_lying" to "Rotação interna deitado com halter",
+    "dumbbell_external_rotation_lying" to "Rotação externa deitado com halter",
+    "dumbbell_devils_press" to "Devil's press com halteres",
+    "dumbbell_tate_press" to "Tate press com halteres",
+    "dumbbell_deadlift" to "Levantamento terra com halteres",
+    "dumbbell_squat" to "Agachamento com halteres",
+    "dumbbell_squat_sumo" to "Agachamento sumô com halter",
+    "dumbbell_death_march" to "Death march com halteres",
+    "dumbbell_frog_pump" to "Ponte glútea sapo com halter",
+    "dumbbell_dead_bug" to "Dead bug com halteres",
     // Kettlebell
     "kettlebell_squat_goblet" to "Agachamento goblet com kettlebell",
     "kettlebell_squat_front_double" to "Agachamento frontal com dois kettlebells",
@@ -203,6 +219,11 @@ internal val portugueseNameEntries: List<Pair<String, String>> = listOf(
     "kettlebell_windmill" to "Windmill com kettlebell",
     "kettlebell_curl" to "Rosca direta com kettlebell",
     "kettlebell_triceps_overhead" to "Tríceps francês com kettlebell",
+    // Kettlebell, lot L3 of the catalog expansion (spec 2026-12-15)
+    "kettlebell_press_seated" to "Desenvolvimento sentado unilateral com kettlebell",
+    "kettlebell_clean_jerk" to "Clean e jerk unilateral com kettlebell",
+    "kettlebell_thruster_double" to "Thruster com dois kettlebells",
+    "kettlebell_plank_pull_through" to "Prancha com arrasto de kettlebell",
     // Cable
     "cable_chest_fly_mid" to "Crossover na polia média",
     "cable_chest_fly_high_low" to "Crossover na polia alta",
@@ -250,6 +271,15 @@ internal val portugueseNameEntries: List<Pair<String, String>> = listOf(
     "cable_woodchop_high_low" to "Lenhador de cima para baixo",
     "cable_woodchop_low_high" to "Lenhador de baixo para cima",
     "cable_pallof_press" to "Pallof press na polia",
+    // Cable, lot L3 of the catalog expansion (spec 2026-12-15)
+    "cable_chest_fly_seated" to "Crucifixo sentado na polia",
+    "cable_front_raise_two_hand" to "Elevação frontal com as duas mãos na polia",
+    "cable_rear_delt_row" to "Remada para deltoide posterior na polia",
+    "cable_internal_rotation" to "Rotação interna de ombro na polia",
+    "cable_curl_lying_bench" to "Rosca deitado no banco na polia",
+    "cable_curl_lying_floor" to "Rosca deitado no chão na polia",
+    "cable_leg_extension_standing" to "Extensão de joelho em pé na polia",
+    "cable_woodchop_horizontal" to "Lenhador horizontal na polia",
     // Bodyweight
     "bodyweight_push_up" to "Flexão de braço",
     "bodyweight_push_up_incline" to "Flexão de braço inclinada",
@@ -372,6 +402,13 @@ internal val portugueseNameEntries: List<Pair<String, String>> = listOf(
     "smith_deadlift_romanian" to "Levantamento terra romeno no Smith",
     "smith_hip_thrust" to "Elevação pélvica no Smith",
     "smith_calf_raise" to "Panturrilha em pé no Smith",
+    // Smith machine, lot L3 of the catalog expansion (spec 2026-12-15)
+    "smith_bench_reverse_grip" to "Supino com pegada invertida no Smith",
+    "smith_landmine_press" to "Desenvolvimento landmine ajoelhado no Smith",
+    "smith_skull_crusher" to "Tríceps testa no Smith",
+    "smith_bulgarian_split_squat" to "Agachamento búlgaro no Smith",
+    "smith_deadlift" to "Levantamento terra no Smith",
+    "smith_row_one_arm" to "Remada unilateral no Smith",
     // Selectorized machine
     "selectorized_chest_press" to "Supino reto na máquina",
     "selectorized_chest_press_incline" to "Supino inclinado na máquina",
@@ -401,6 +438,12 @@ internal val portugueseNameEntries: List<Pair<String, String>> = listOf(
     "selectorized_abdominal_crunch" to "Abdominal na máquina",
     "selectorized_back_extension" to "Extensão lombar na máquina",
     "selectorized_torso_rotation" to "Rotação de tronco na máquina",
+    // Selectorized machine, lot L3 of the catalog expansion (spec 2026-12-15)
+    "selectorized_triceps_overhead" to "Tríceps francês na máquina",
+    "selectorized_leg_extension_one_leg" to "Cadeira extensora unilateral",
+    "selectorized_leg_curl_seated_one_leg" to "Cadeira flexora unilateral",
+    "selectorized_leg_curl_lying_one_leg" to "Mesa flexora unilateral",
+    "selectorized_glute_push_down" to "Glúteo em pé no gravitron",
     // Plate-loaded machine
     "plate_chest_press" to "Supino reto articulado",
     "plate_chest_press_incline" to "Supino inclinado articulado",
@@ -427,6 +470,22 @@ internal val portugueseNameEntries: List<Pair<String, String>> = listOf(
     "plate_calf_raise_standing" to "Panturrilha em pé articulada",
     "plate_biceps_curl" to "Rosca Scott articulada",
     "plate_triceps_dip" to "Tríceps mergulho articulado",
+    // Plate-loaded machine, lot L3 of the catalog expansion (spec 2026-12-15)
+    "plate_leg_press_vertical" to "Leg press vertical",
+    "plate_leg_press_calf_raise" to "Panturrilha no leg press",
     // Other
     "trap_bar_deadlift" to "Levantamento terra com barra hexagonal",
+    // Other, lot L3 of the catalog expansion (spec 2026-12-15)
+    "trap_bar_deadlift_high_handle" to "Levantamento terra com barra hexagonal, pegada alta",
+    "safety_bar_squat" to "Agachamento com safety bar",
+    "fat_bar_deadlift" to "Levantamento terra com barra grossa",
+    "reverse_hyperextension" to "Hiperextensão reversa",
+    "stability_ball_leg_curl" to "Flexão de pernas na bola suíça",
+    "ab_wheel_rollout_kneeling" to "Roda abdominal ajoelhado",
+    "medicine_ball_chest_pass" to "Passe de peito com medicine ball",
+    "medicine_ball_slam" to "Slam com medicine ball",
+    "weight_plate_front_raise" to "Elevação frontal com anilha",
+    "weight_plate_wrist_curl" to "Rosca punho com anilha",
+    "hand_gripper" to "Hand grip",
+    "wrist_roller" to "Rolo de punho",
 )

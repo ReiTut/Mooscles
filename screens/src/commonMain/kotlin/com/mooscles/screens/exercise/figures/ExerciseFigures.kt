@@ -7,8 +7,9 @@ import com.mooscles.designsystem.illustration.FigureSegment
 /**
  * The exercise figures (spec D3, D4): the family tables joined, keyed by the catalog's
  * `stableId`. The pilot has 20; the lots after the G1 gate drew the rest, family by family, until
- * every catalog exercise but [NO_FIGURE] had one. The catalog's "other" equipment holds only the
- * trap-bar deadlift, which comes with the barbell lot (spec D4), so there is no family of its own.
+ * every catalog exercise but [NO_FIGURE] had one. The trap-bar deadlifts of the catalog's "other"
+ * equipment are in the barbell table (spec D4); the rest of it is the `other` family (catalog
+ * expansion, lot L3).
  */
 internal object ExerciseFigures {
     /** The 20 pilot exercises of spec D4, in its order. */
@@ -30,8 +31,17 @@ internal object ExerciseFigures {
      * - `bodyweight_fire_hydrant` (catalog expansion, lot L2): the bent leg lifts out to the side on
      *   all fours. From the side it moves toward the viewer and does not show; from the front the trunk
      *   points at the viewer, which the fixed bone lengths cannot draw.
+     * - `dumbbell_internal_rotation_horizontal` (lot L3): lying on the back with the upper arm out to the
+     *   side, the forearm turns up toward the ceiling. From above it ends pointing at the viewer; from
+     *   the side the upper arm points at the viewer, so neither view draws it with fixed bone lengths.
+     * - `hand_gripper` (lot L3): only the fingers move, and the figure has no hands.
+     * - `wrist_roller` (lot L3): only the wrists turn while the cord winds up; the figure has no wrists,
+     *   and a cord that shortens between the frames is not a prop the renderer has.
      */
-    val NO_FIGURE: Set<String> = setOf("cable_pallof_press", "selectorized_torso_rotation", "bodyweight_fire_hydrant")
+    val NO_FIGURE: Set<String> = setOf(
+        "cable_pallof_press", "selectorized_torso_rotation", "bodyweight_fire_hydrant",
+        "dumbbell_internal_rotation_horizontal", "hand_gripper", "wrist_roller",
+    )
 
     /** Each family's table, for the size checks: a family stays well below the JVM's method size limit. */
     val families: Map<String, Map<String, FigureFrames>> by lazy {
@@ -39,12 +49,14 @@ internal object ExerciseFigures {
             "barbell" to BarbellFigures.frames,
             "barbell_expansion" to BarbellExpansionFigures.frames,
             "dumbbell" to DumbbellFigures.frames,
+            "dumbbell_expansion" to DumbbellExpansionFigures.frames,
             "cable" to CableFigures.frames,
             "bodyweight" to BodyweightFigures.frames,
             "bodyweight_expansion" to BodyweightExpansionFigures.frames,
             "machine" to MachineFigures.frames,
             "kettlebell" to KettlebellFigures.frames,
             "smith" to SmithFigures.frames,
+            "other" to OtherFigures.frames,
         )
     }
 

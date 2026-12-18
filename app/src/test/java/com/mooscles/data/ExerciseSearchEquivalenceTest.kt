@@ -106,7 +106,15 @@ class ExerciseSearchEquivalenceTest {
             "catalog_bodyweight_scap_pull_up" to listOf("Scapular pull-up"),
             "catalog_bodyweight_jackknife_sit_up" to listOf("V-up"),
             "catalog_bodyweight_leg_curl_sliding" to listOf("Slider leg curl"),
-            "catalog_bodyweight_plank_shoulder_tap" to listOf("Shoulder tap")
+            "catalog_bodyweight_plank_shoulder_tap" to listOf("Shoulder tap"),
+            // Lot L3 (2026-12-18), appended the same way.
+            "catalog_smith_landmine_press" to listOf("Kneeling Smith machine press"),
+            "catalog_medicine_ball_slam" to listOf("Medicine ball slam", "Slam ball"),
+            "catalog_ab_wheel_rollout_kneeling" to listOf("Ab roller rollout"),
+            "catalog_stability_ball_leg_curl" to listOf("Swiss ball leg curl"),
+            "catalog_reverse_hyperextension" to listOf("Reverse hyper"),
+            "catalog_safety_bar_squat" to listOf("Safety squat bar squat"),
+            "catalog_hand_gripper" to listOf("Grip trainer")
         )
 
         private val catalogNames by lazy { ExerciseCatalog.exercises.associate { it.id to it.name } }

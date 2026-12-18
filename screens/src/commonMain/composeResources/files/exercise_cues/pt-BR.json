@@ -881,6 +881,96 @@
     "Queixo levemente recolhido e pescoço relaxado.",
     "Desça devagar, sem deixar o peso puxar você."
   ],
+  "dumbbell_cuban_press": [
+    "Segure halteres leves na frente das coxas, pegada pronada, peito aberto.",
+    "Puxe até os braços ficarem na altura dos ombros, cotovelos a 90°.",
+    "Gire os antebraços para cima até apontarem para o teto, sem mexer os cotovelos.",
+    "Empurre acima da cabeça e desfaça cada etapa devagar na volta."
+  ],
+  "dumbbell_rear_delt_row": [
+    "Incline o tronco com as costas retas até o peito ficar quase paralelo ao chão.",
+    "Deixe os halteres pendurados abaixo dos ombros, palmas para trás.",
+    "Puxe para os lados, cotovelos abertos e na linha dos ombros.",
+    "Desça devagar sem arredondar as costas."
+  ],
+  "dumbbell_raise_poliquin": [
+    "Fique ereto com halteres leves ao lado do corpo e cotovelos dobrados a uns 90°.",
+    "Eleve os cotovelos para os lados até a altura dos ombros.",
+    "No alto, estique os braços para os lados.",
+    "Desça devagar com os braços esticados e dobre os cotovelos de novo embaixo."
+  ],
+  "dumbbell_internal_rotation_horizontal": [
+    "Deite de costas com o braço aberto na altura do ombro e o cotovelo a 90°.",
+    "Comece com o antebraço baixado para trás, em direção ao chão, ao lado da cabeça.",
+    "Gire o antebraço para a frente e para cima até apontar para o teto.",
+    "Mantenha o braço parado no chão; desça devagar e troque de lado ao fim da série."
+  ],
+  "dumbbell_external_rotation_horizontal": [
+    "Apoie o braço num suporte mais ou menos na altura do ombro, com o cotovelo a 90°.",
+    "Comece com o antebraço inclinado para baixo, à sua frente.",
+    "Gire o antebraço para cima e para trás até onde conseguir controlar.",
+    "Mantenha o cotovelo parado no apoio; desça devagar e troque de lado ao fim da série."
+  ],
+  "dumbbell_internal_rotation_lying": [
+    "Deite de lado sobre o braço que trabalha, cotovelo a 90° e junto ao corpo.",
+    "Comece com o antebraço para fora, o halter perto do chão ou do banco.",
+    "Gire o antebraço para cima, em direção à barriga, sem mexer o cotovelo.",
+    "Desça devagar e troque de lado ao fim da série."
+  ],
+  "dumbbell_external_rotation_lying": [
+    "Deite de lado com o cotovelo do braço de cima a 90° e encostado nas costelas.",
+    "Uma toalha dobrada entre o cotovelo e o corpo ajuda a mantê-lo no lugar.",
+    "Gire o antebraço para cima, afastando da barriga, até onde conseguir controlar.",
+    "Desça devagar até a barriga e troque de lado ao fim da série."
+  ],
+  "dumbbell_devils_press": [
+    "Comece em pé com um halter no chão ao lado de cada pé, pegadores paralelos.",
+    "Desça em flexão sobre os halteres, peito no chão, e salte os pés para perto das mãos.",
+    "Flexione o quadril e balance os halteres do meio das pernas até acima da cabeça.",
+    "Trave com os braços junto às orelhas e depois leve os halteres de volta ao chão."
+  ],
+  "dumbbell_tate_press": [
+    "Deite no banco com os halteres estendidos sobre o peito, palmas para os pés.",
+    "Aponte os cotovelos para os lados e mantenha os braços parados.",
+    "Dobre só os cotovelos para encostar as pontas internas dos halteres no peito.",
+    "Estenda os cotovelos para voltar."
+  ],
+  "dumbbell_deadlift": [
+    "Fique em pé com um halter no chão de cada lado dos pés.",
+    "Leve o quadril para trás, dobre os joelhos e segure os halteres com as costas retas.",
+    "Trave o abdômen e empurre o chão até ficar ereto, halteres ao lado do corpo.",
+    "Desça pelo mesmo caminho, levando o quadril para trás primeiro."
+  ],
+  "dumbbell_squat": [
+    "Fique com os pés na largura dos ombros e um halter pendurado de cada lado.",
+    "Agache entre os calcanhares, joelhos na direção dos pés.",
+    "Mantenha o peito aberto e os halteres pendurados retos para baixo.",
+    "Empurre o chão com o pé inteiro para subir."
+  ],
+  "dumbbell_squat_sumo": [
+    "Abra bem as pernas, pontas dos pés para fora, segurando um halter pela ponta entre elas.",
+    "Mantenha o peito aberto e o halter pendurado reto para baixo.",
+    "Agache empurrando os joelhos para fora, na direção dos pés.",
+    "Suba empurrando com os calcanhares e contraia os glúteos no alto."
+  ],
+  "dumbbell_death_march": [
+    "Fique ereto com um halter em cada mão ao lado do corpo.",
+    "Dê um passo curto à frente e mantenha esse joelho levemente dobrado.",
+    "Incline o tronco a partir do quadril, costas retas, até alongar o posterior da coxa da frente.",
+    "Suba empurrando o calcanhar da frente e dê o passo com a outra perna."
+  ],
+  "dumbbell_frog_pump": [
+    "Deite de costas, solas dos pés juntas e joelhos caindo para os lados.",
+    "Puxe os pés para perto do quadril e apoie um halter sobre o quadril.",
+    "Suba o quadril contraindo os glúteos, sem arquear a lombar.",
+    "Pare um instante no alto e desça o quadril devagar até o chão."
+  ],
+  "dumbbell_dead_bug": [
+    "Deite de costas, um halter estendido sobre cada ombro e joelhos dobrados sobre o quadril.",
+    "Pressione a lombar no chão e mantenha assim.",
+    "Leve um braço para trás da cabeça e a perna oposta em direção ao chão, juntos.",
+    "Volte e repita do outro lado, sem deixar a lombar arquear."
+  ],
   "kettlebell_squat_goblet": [
     "Segure o kettlebell pelas laterais da alça, junto ao peito, cotovelos para baixo.",
     "Pés um pouco além da largura dos ombros, pontas levemente para fora.",
@@ -1012,6 +1102,30 @@
     "Dobre os cotovelos e desça o kettlebell atrás da cabeça, cotovelos para cima.",
     "Cotovelos perto da cabeça enquanto estende os braços.",
     "Trave o abdômen para não arquear a lombar."
+  ],
+  "kettlebell_press_seated": [
+    "Sente ereto num banco ou no chão, com o kettlebell apoiado no ombro.",
+    "Trave o tronco e não incline para longe do peso.",
+    "Empurre reto para cima até travar o braço junto à orelha.",
+    "Desça controlando até o ombro e troque de lado ao fim da série."
+  ],
+  "kettlebell_clean_jerk": [
+    "Balance o kettlebell para trás entre as pernas e projete o quadril à frente.",
+    "Puxe-o rente ao corpo e deixe-o assentar no ombro, punho reto.",
+    "Flexione os joelhos, impulsione e empurre o peso para cima, flexionando de novo embaixo dele.",
+    "Fique ereto com o braço travado, depois volte o peso ao ombro e repita."
+  ],
+  "kettlebell_thruster_double": [
+    "Apoie um kettlebell em cada ombro, cotovelos fechados, pés na largura dos ombros.",
+    "Agache com o peito aberto e os pesos junto ao corpo.",
+    "Suba com força e use o impulso para empurrar os dois acima da cabeça.",
+    "Traga-os de volta aos ombros enquanto desce para o próximo agachamento."
+  ],
+  "kettlebell_plank_pull_through": [
+    "Fique em prancha alta, mãos sob os ombros, um kettlebell ao lado de uma das mãos.",
+    "Passe a outra mão por baixo do corpo e arraste o peso para o lado dela.",
+    "Mantenha o quadril nivelado e de frente para o chão enquanto uma mão sai.",
+    "Troque de mão e puxe de volta, alternando os lados."
   ],
   "cable_chest_fly_mid": [
     "Polias na altura dos ombros; fique com um pé à frente do outro.",
@@ -1288,6 +1402,54 @@
     "Afaste-se até sentir tensão, pés na largura do quadril e joelhos levemente flexionados.",
     "Estenda os braços à frente e segure sem deixar o tronco girar.",
     "Traga de volta ao peito devagar; faça todas as repetições desse lado."
+  ],
+  "cable_chest_fly_seated": [
+    "Sente num banco reto entre duas polias mais ou menos na altura dos ombros.",
+    "Mantenha as costas no encosto e os cotovelos levemente dobrados.",
+    "Junte os pegadores à frente do peito num arco largo.",
+    "Abra devagar até sentir o peito alongar."
+  ],
+  "cable_front_raise_two_hand": [
+    "Fique de costas para a polia baixa, cabo entre as pernas, barra nas duas mãos.",
+    "Comece com as mãos à frente das coxas e os cotovelos levemente dobrados.",
+    "Eleve as mãos reto à frente até a altura dos ombros, sem jogar o tronco para trás.",
+    "Desça devagar, segurando a puxada do cabo."
+  ],
+  "cable_rear_delt_row": [
+    "Fique de frente para a polia na altura do peito ou um pouco acima, corda em pegada pronada.",
+    "Dê um passo para trás até os braços ficarem esticados e o peso sair da pilha.",
+    "Puxe com os cotovelos altos e abertos, na linha dos ombros.",
+    "Aproxime as escápulas no fim e estenda os braços devagar."
+  ],
+  "cable_internal_rotation": [
+    "Fique de lado para a polia na altura do cotovelo, com o pegador na mão mais próxima.",
+    "Dobre o cotovelo a 90° e mantenha-o encostado no corpo.",
+    "Gire o antebraço para dentro, em direção à barriga, sem mexer o cotovelo.",
+    "Use carga leve e volte devagar; faça todas as repetições desse lado."
+  ],
+  "cable_curl_lying_bench": [
+    "Deite no banco com a cabeça voltada para a polia alta, barra em pegada supinada.",
+    "Mantenha os braços parados, apontando para cima e um pouco para trás, para o cabo.",
+    "Puxe a barra em direção à testa dobrando só os cotovelos.",
+    "Estenda os braços devagar contra o cabo."
+  ],
+  "cable_curl_lying_floor": [
+    "Deite de costas com os pés voltados para a polia baixa, barra em pegada supinada.",
+    "Comece com os braços esticados e apoiados no chão ao lado do corpo.",
+    "Puxe a barra em direção aos ombros, sem tirar os braços do chão.",
+    "Desça devagar até esticar os braços de novo."
+  ],
+  "cable_leg_extension_standing": [
+    "Fique de costas para a polia, tornozeleira numa perna, segurando em algo para se equilibrar.",
+    "Eleve essa coxa até mais ou menos a altura do quadril, joelho dobrado.",
+    "Estique o joelho levando o pé à frente contra o cabo.",
+    "Dobre de volta devagar com a coxa parada e troque de perna ao fim da série."
+  ],
+  "cable_woodchop_horizontal": [
+    "Ajuste a polia na altura do peito e fique de lado, pés mais abertos que os ombros.",
+    "Segure o pegador com as duas mãos, braços estendidos.",
+    "Puxe reto, cruzando à frente do peito, girando o tronco para longe da polia.",
+    "Deixe o pé mais perto da polia girar; volte devagar e faça todas as repetições desse lado."
   ],
   "bodyweight_push_up": [
     "Mãos um pouco além da largura dos ombros, corpo alinhado da cabeça aos calcanhares.",
@@ -2003,6 +2165,42 @@
     "Suba o máximo na ponta dos pés e segure um instante.",
     "Joelhos estendidos, mas sem travar com força."
   ],
+  "smith_bench_reverse_grip": [
+    "Deite no banco reto sob a barra, pegada supinada um pouco mais aberta que os ombros.",
+    "Aproxime as escápulas e mantenha os pés firmes no chão.",
+    "Desça a barra até a parte baixa do peito, cotovelos junto ao corpo.",
+    "Empurre de volta até esticar os braços, punhos alinhados sobre os cotovelos."
+  ],
+  "smith_landmine_press": [
+    "Ajoelhe de frente para o Smith, com a barra na altura dos ombros à sua frente.",
+    "Segure a barra com as duas mãos, contraia os glúteos e trave o tronco.",
+    "Empurre a barra para cima até os braços ficarem quase esticados, inclinando-se um pouco.",
+    "Desça de volta até os ombros com controle."
+  ],
+  "smith_skull_crusher": [
+    "Deite no banco reto sob a barra, travas logo acima do rosto, pegada na largura dos ombros.",
+    "Comece com os braços estendidos acima da testa.",
+    "Dobre só os cotovelos para descer a barra em direção à testa.",
+    "Estenda os cotovelos para voltar, sem mexer os braços."
+  ],
+  "smith_bulgarian_split_squat": [
+    "Apoie a barra na parte alta das costas e o peito do pé de trás num banco atrás de você.",
+    "Posicione o pé da frente longe o bastante para o joelho ficar sobre o pé.",
+    "Desça reto até a coxa da frente ficar quase paralela ao chão.",
+    "Suba empurrando com o pé da frente; faça todas as repetições antes de trocar de perna."
+  ],
+  "smith_deadlift": [
+    "Deixe as travas baixas e fique com a barra sobre o meio dos pés.",
+    "Leve o quadril para trás e segure a barra logo fora dos joelhos, costas retas.",
+    "Trave o abdômen e empurre o chão até ficar ereto.",
+    "Desça levando o quadril para trás primeiro, com a barra perto das pernas."
+  ],
+  "smith_row_one_arm": [
+    "Fique de lado para a barra, ajustada baixa, e incline o tronco com as costas retas.",
+    "Segure o meio da barra com uma mão e apoie a outra no joelho.",
+    "Puxe a barra em direção ao quadril, cotovelo junto ao corpo.",
+    "Desça devagar até esticar o braço; faça todas as repetições desse lado."
+  ],
   "selectorized_chest_press": [
     "Ajuste o banco para os pegadores ficarem na altura do meio do peito.",
     "Costas e cabeça no encosto, escápulas para trás.",
@@ -2171,6 +2369,36 @@
     "Gire devagar, numa amplitude que você consiga controlar, sem trancos.",
     "Volte devagar e faça todas as repetições desse lado antes de trocar."
   ],
+  "selectorized_triceps_overhead": [
+    "Ajuste o banco para os pegadores ficarem na altura dos ombros ou um pouco acima.",
+    "Mantenha os cotovelos apontando para a frente e perto da cabeça.",
+    "Estenda os cotovelos para empurrar os pegadores para cima até esticar os braços.",
+    "Desça devagar até sentir a parte de trás dos braços alongar."
+  ],
+  "selectorized_leg_extension_one_leg": [
+    "Alinhe o joelho com o eixo da máquina e ajuste o rolo na frente de um tornozelo.",
+    "Segure os pegadores e mantenha as costas no encosto.",
+    "Estique o joelho por completo e pare um instante no alto.",
+    "Desça devagar; faça todas as repetições antes de trocar de perna."
+  ],
+  "selectorized_leg_curl_seated_one_leg": [
+    "Alinhe o joelho com o eixo da máquina e trave o apoio da coxa.",
+    "Ajuste o rolo de baixo atrás de um tornozelo, com a outra perna parada.",
+    "Puxe o calcanhar para baixo e para trás até onde der e pare um instante.",
+    "Volte devagar; faça todas as repetições antes de trocar de perna."
+  ],
+  "selectorized_leg_curl_lying_one_leg": [
+    "Deite de bruços com os joelhos logo fora do banco e o rolo atrás de um tornozelo.",
+    "Mantenha o quadril colado no banco a série toda.",
+    "Puxe o calcanhar em direção aos glúteos sem levantar o quadril.",
+    "Desça devagar até a perna quase esticar; troque de perna ao fim da série."
+  ],
+  "selectorized_glute_push_down": [
+    "Fique no gravitron com um pé sobre a plataforma móvel.",
+    "Segure os pegadores e incline um pouco o peito à frente.",
+    "Empurre a plataforma reto para baixo estendendo o quadril e contraindo o glúteo.",
+    "Deixe subir devagar sem encostar os pesos; troque de perna ao fim da série."
+  ],
   "plate_chest_press": [
     "Ajuste o banco para os pegadores ficarem na altura do meio do peito.",
     "Costas no encosto, escápulas para trás e para baixo.",
@@ -2321,10 +2549,94 @@
     "Empurre os pegadores para baixo até estender totalmente os braços.",
     "Deixe os pegadores subirem devagar, sem encolher os ombros nem balançar o tronco."
   ],
+  "plate_leg_press_vertical": [
+    "Deite de costas sob a plataforma com os pés na largura dos ombros.",
+    "Empurre a plataforma para cima e solte as travas de segurança.",
+    "Desça a plataforma em direção ao peito, mantendo a lombar no encosto.",
+    "Empurre de volta sem travar os joelhos; acione as travas de segurança antes de sair."
+  ],
+  "plate_leg_press_calf_raise": [
+    "Sente no leg press com a ponta dos pés na borda de baixo da plataforma.",
+    "Empurre a plataforma com os joelhos estendidos, sem travar.",
+    "Deixe as pontas dos pés voltarem em direção às canelas para alongar bem.",
+    "Empurre com a ponta dos pés até onde der e desça devagar."
+  ],
   "trap_bar_deadlift": [
     "Entre na barra e fique no centro, com os pegadores ao lado do meio dos pés.",
     "Leve o quadril para trás e para baixo, peito aberto, e segure no meio dos pegadores.",
     "Trave o abdômen e empurre o chão com os pés até ficar ereto.",
     "Desça a barra pelo mesmo caminho, mantendo as costas retas."
+  ],
+  "trap_bar_deadlift_high_handle": [
+    "Entre na barra e fique no centro, com os pegadores altos ao lado do meio dos pés.",
+    "Leve o quadril para trás e para baixo, peito aberto, e segure no meio dos pegadores.",
+    "Trave o abdômen e empurre o chão com os pés até ficar ereto.",
+    "Desça a barra pelo mesmo caminho, mantendo as costas retas."
+  ],
+  "safety_bar_squat": [
+    "Apoie a parte acolchoada nas costas altas e segure os pegadores à sua frente.",
+    "Mantenha o peito aberto; a barra tende a puxar o tronco para a frente.",
+    "Agache entre os calcanhares, joelhos na direção dos pés.",
+    "Suba empurrando o chão com o pé inteiro e as costas contra o acolchoado."
+  ],
+  "fat_bar_deadlift": [
+    "Fique com a barra grossa sobre o meio dos pés.",
+    "Desça com as costas retas e aperte bem a barra; a pegada é a parte difícil.",
+    "Trave o abdômen e empurre o chão até ficar ereto.",
+    "Desça a barra perto das pernas, levando o quadril para trás primeiro."
+  ],
+  "reverse_hyperextension": [
+    "Deite de bruços no apoio com o quadril na borda e as pernas penduradas.",
+    "Segure os pegadores para manter o tronco parado.",
+    "Eleve as pernas para trás até ficarem alinhadas com o corpo.",
+    "Desça com controle, sem deixar as pernas caírem."
+  ],
+  "stability_ball_leg_curl": [
+    "Deite de costas com os calcanhares sobre uma bola suíça e os braços no chão.",
+    "Suba o quadril até o corpo ficar reto dos ombros aos calcanhares.",
+    "Puxe a bola para perto com os calcanhares, mantendo o quadril alto.",
+    "Role a bola de volta devagar até esticar as pernas."
+  ],
+  "ab_wheel_rollout_kneeling": [
+    "Ajoelhe num colchonete segurando a roda no chão, abaixo dos ombros.",
+    "Contraia o abdômen e encaixe um pouco o quadril.",
+    "Role a roda para a frente até onde der sem deixar a lombar afundar.",
+    "Puxe de volta até os joelhos usando o abdômen, não o quadril."
+  ],
+  "medicine_ball_chest_pass": [
+    "Fique de frente para uma parede firme ou um parceiro, a bola junto ao peito.",
+    "Fique com um pé à frente do outro e os joelhos levemente dobrados.",
+    "Empurre a bola com explosão, esticando bem os braços.",
+    "Receba a bola amortecendo com os cotovelos, traga ao peito e repita."
+  ],
+  "medicine_ball_slam": [
+    "Use uma bola feita para bater no chão, que não volte quicando forte.",
+    "Leve a bola acima da cabeça, subindo na ponta dos pés.",
+    "Arremesse no chão à frente dos pés, dobrando o quadril e os joelhos.",
+    "Agache para pegá-la com as costas retas e siga para a próxima repetição."
+  ],
+  "weight_plate_front_raise": [
+    "Segure uma anilha pelas laterais na frente das coxas, braços quase esticados.",
+    "Fique ereto e trave o tronco para o corpo não balançar.",
+    "Eleve a anilha reto à frente até a altura dos ombros ou dos olhos.",
+    "Desça devagar até as coxas."
+  ],
+  "weight_plate_wrist_curl": [
+    "Sente com os antebraços nas coxas, palmas para cima, mãos além dos joelhos, segurando a anilha pela borda.",
+    "Deixe os punhos dobrarem para trás e a anilha descer em direção ao chão.",
+    "Flexione os punhos para cima até onde der, antebraços apoiados nas coxas.",
+    "Desça devagar para alongar bem."
+  ],
+  "hand_gripper": [
+    "Encaixe o hand grip fundo na palma, com os dedos no cabo de fora.",
+    "Aperte até os cabos se encostarem, ou até onde conseguir.",
+    "Segure fechado por um instante.",
+    "Abra a mão devagar; faça todas as repetições antes de trocar de mão."
+  ],
+  "wrist_roller": [
+    "Fique em pé segurando o rolo na altura dos ombros, braços esticados, o peso pendurado.",
+    "Gire o rolo uma mão de cada vez, enrolando a corda até o peso chegar em cima.",
+    "Mantenha os braços esticados e na mesma altura o tempo todo.",
+    "Desenrole devagar no sentido contrário para descer o peso."
   ]
 }

@@ -2,10 +2,14 @@ package com.mooscles.screens.exercise.figures
 
 import com.mooscles.designsystem.illustration.FigureJoint.ANKLE_FAR
 import com.mooscles.designsystem.illustration.FigureJoint.ANKLE_NEAR
+import com.mooscles.designsystem.illustration.FigureJoint.ELBOW_FAR
+import com.mooscles.designsystem.illustration.FigureJoint.ELBOW_NEAR
 import com.mooscles.designsystem.illustration.FigureJoint.HAND_FAR
 import com.mooscles.designsystem.illustration.FigureJoint.HAND_NEAR
+import com.mooscles.designsystem.illustration.FigureJoint.HIP
 import com.mooscles.designsystem.illustration.FigureJoint.KNEE_FAR
 import com.mooscles.designsystem.illustration.FigureJoint.KNEE_NEAR
+import com.mooscles.designsystem.illustration.FigureJoint.SHOULDER
 import com.mooscles.designsystem.illustration.FigureJoint.TOE_FAR
 import com.mooscles.designsystem.illustration.FigureJoint.TOE_NEAR
 
@@ -15,7 +19,7 @@ import com.mooscles.designsystem.illustration.FigureJoint.TOE_NEAR
  * the ankle strap, and the pulley stays put between the frames. A pulley set beside the body is
  * drawn behind or in front of it, where the cable pulls from. When a cue has the free hand hold the
  * machine, its upright is a tall narrow box with the pulley at its foot. A movement in the frontal
- * plane (the lateral raise, the external rotation, the high curl, the cross-body extension, the hip
+ * plane (the lateral raise, the external and internal rotations, the high curl, the cross-body extension, the hip
  * abduction and adduction, the woodchops) is drawn from the front, like the pilot's lateral raise.
  */
 internal object CableFigures {
@@ -839,6 +843,154 @@ internal object CableFigures {
                 nearLeg(156f, 172f, 150f); farLeg(206f, 188f, 210f)
                 floor(85f, TOE_NEAR, TOE_FAR)
                 cable(14f, 84f, HAND_NEAR)
+            }
+        }
+        figure("cable_chest_fly_seated") {
+            // Seated against an upright backrest, the pulleys behind at shoulder height: arms open, then swept together in front of the chest.
+            start {
+                hip(48f, 69f); trunk(0f)
+                arms(265f, 275f)
+                legs(90f, 180f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                bench(43f, 74f, 22f)
+                bench(43f, 74f, 26f, 0f)
+                cable(14f, 46f, HAND_NEAR)
+            }
+            end {
+                hip(48f, 69f); trunk(0f)
+                arms(88f, 94f)
+                legs(90f, 180f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                bench(43f, 74f, 22f)
+                bench(43f, 74f, 26f, 0f)
+                cable(14f, 46f, HAND_NEAR)
+            }
+        }
+        figure("cable_front_raise_two_hand") {
+            // Back to a low pulley, the cable between the legs, both hands on the bar at the thighs; then raised straight forward to shoulder height.
+            start {
+                place(ANKLE_NEAR, 46f, 85f); trunk(0f)
+                arms(172f, 176f)
+                legs(180f, 180f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                cable(14f, 84f, HAND_NEAR)
+            }
+            end {
+                place(ANKLE_NEAR, 46f, 85f); trunk(0f)
+                arms(88f, 98f)
+                legs(180f, 180f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                cable(14f, 84f, HAND_NEAR)
+            }
+        }
+        figure("cable_rear_delt_row") {
+            // Facing a pulley at chest height, arms straight on the rope; then rowed with the elbows high and wide, hands at the chest.
+            start {
+                place(ANKLE_NEAR, 40f, 85f); trunk(0f)
+                arms(92f, 92f)
+                legs(180f, 180f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                cable(84f, 36f, HAND_NEAR)
+            }
+            end {
+                place(ANKLE_NEAR, 40f, 85f); trunk(0f)
+                arms(275f, 85f)
+                legs(180f, 180f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                cable(84f, 36f, HAND_NEAR)
+            }
+        }
+        figure("cable_internal_rotation") {
+            // From the front, the pulley at elbow height on the same side: the forearm out toward it, elbow at the side, then rotated in across the belly.
+            start {
+                place(TOE_NEAR, 45f, 85f); trunk(0f)
+                front()
+                nearArm(165f, 85f); farArm(198f, 190f)
+                nearLeg(170f, 176f, 160f); farLeg(190f, 184f, 200f)
+                floor(85f, TOE_NEAR, TOE_FAR)
+                cable(86f, 46f, HAND_NEAR)
+            }
+            end {
+                place(TOE_NEAR, 45f, 85f); trunk(0f)
+                front()
+                nearArm(165f, 255f); farArm(198f, 190f)
+                nearLeg(170f, 176f, 160f); farLeg(190f, 184f, 200f)
+                floor(85f, TOE_NEAR, TOE_FAR)
+                cable(86f, 46f, HAND_NEAR)
+            }
+        }
+        figure("cable_curl_lying_bench") {
+            // On a flat bench, head toward a high pulley, arms straight up toward it; then the bar curled toward the forehead, upper arms still.
+            start {
+                hip(51f, 69f); trunk(-90f)
+                arms(-20f, -20f)
+                legs(95f, 204f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                bench(19f, 74f, 38f)
+                cable(16f, 14f, HAND_NEAR)
+            }
+            end {
+                hip(51f, 69f); trunk(-90f)
+                arms(-20f, -140f)
+                legs(95f, 204f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                bench(19f, 74f, 38f)
+                cable(16f, 14f, HAND_NEAR)
+            }
+        }
+        figure("cable_curl_lying_floor") {
+            // On the back, feet toward a low pulley, arms straight along the floor; then the bar curled up toward the shoulders, upper arms down.
+            start {
+                place(SHOULDER, 24f, 85f); trunk(-90f)
+                arms(90f, 90f)
+                legs(90f, 90f, 0f)
+                floor(85f, SHOULDER, HIP, ELBOW_NEAR, ELBOW_FAR, HAND_NEAR, HAND_FAR, ANKLE_NEAR, ANKLE_FAR)
+                cable(84f, 84f, HAND_NEAR)
+            }
+            end {
+                place(SHOULDER, 24f, 85f); trunk(-90f)
+                arms(90f, -20f)
+                legs(90f, 90f, 0f)
+                floor(85f, SHOULDER, HIP, ELBOW_NEAR, ELBOW_FAR, ANKLE_NEAR, ANKLE_FAR)
+                cable(84f, 84f, HAND_NEAR)
+            }
+        }
+        figure("cable_leg_extension_standing") {
+            // Back to a pulley, holding a post, the strapped thigh raised to hip height with the knee bent; then the knee straightened forward.
+            start {
+                place(ANKLE_FAR, 44f, 85f); trunk(8f)
+                arms(118.8f, 99f)
+                nearLeg(90f, 180f, 90f); farLeg(180f, 180f, 90f)
+                floor(85f, ANKLE_FAR, TOE_FAR)
+                box(72f, 22f, 4f, 68f)
+                cable(14f, 64f, ANKLE_NEAR)
+            }
+            end {
+                place(ANKLE_FAR, 44f, 85f); trunk(8f)
+                arms(118.8f, 99f)
+                nearLeg(90f, 90f, 0f); farLeg(180f, 180f, 90f)
+                floor(85f, ANKLE_FAR, TOE_FAR)
+                box(72f, 22f, 4f, 68f)
+                cable(14f, 64f, ANKLE_NEAR)
+            }
+        }
+        figure("cable_woodchop_horizontal") {
+            // From the front, the pulley at chest height on one side: arms long toward it, then pulled straight across the chest to the other side.
+            start {
+                place(TOE_NEAR, 60f, 85f); trunk(-4f)
+                front()
+                arms(-86f, -90f)
+                nearLeg(160f, 166f, 150f); farLeg(200f, 194f, 210f)
+                floor(85f, TOE_NEAR, TOE_FAR)
+                cable(16f, 36f, HAND_NEAR)
+            }
+            end {
+                place(TOE_NEAR, 60f, 85f); trunk(6f)
+                front()
+                arms(84f, 88f)
+                nearLeg(160f, 166f, 150f); farLeg(200f, 194f, 210f)
+                floor(85f, TOE_NEAR, TOE_FAR)
+                cable(16f, 36f, HAND_NEAR)
             }
         }
     }
