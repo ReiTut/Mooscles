@@ -100,6 +100,12 @@ internal class PoseBuilder {
         frontView = true
     }
 
+    /**
+     * Draws a figure lying on its back from above (only with the trunk flat, `trunk(-90f)`): the same
+     * projection as [front], since a body seen from above while lying face up shows its front.
+     */
+    fun overhead() = front()
+
     /** Puts the hip at ([x], [y]). */
     fun hip(x: Float, y: Float) {
         hipX = x
@@ -207,6 +213,20 @@ internal class PoseBuilder {
         props += PadAt(joint, angle, distance, radius)
     }
 
+    /**
+     * A gymnastics ring held at [at], hanging on a strap from ([anchorX], [anchorY]): a cable from the
+     * anchor to the hand and a ring around the hand. Both rings are drawn as one, as both arms are.
+     */
+    fun ring(anchorX: Float, anchorY: Float, at: FigureJoint) {
+        cable(anchorX, anchorY, at)
+        pad(at, 0f, 0f, RING_RADIUS)
+    }
+
+    /** A towel hung over a bar at ([x], [y]) and held at [at]: a strap from the bar to the hand. */
+    fun towel(x: Float, y: Float, at: FigureJoint) {
+        cable(x, y, at)
+    }
+
     fun bar(x: Float, y: Float, length: Float) {
         props += Fixed(FigureProp.Bar(x, y, length))
     }
@@ -257,6 +277,9 @@ internal class PoseBuilder {
 
     private companion object {
         const val FLAT = 90f
+
+        /** A ring around the hand, a little wider than a kettlebell's handle so it shows past the fist. */
+        const val RING_RADIUS = 3f
     }
 }
 

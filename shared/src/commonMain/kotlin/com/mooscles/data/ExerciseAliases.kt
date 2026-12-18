@@ -138,5 +138,14 @@ object ExerciseAliases {
         "catalog_barbell_snatch" to listOf("Arranco"),
         "catalog_barbell_clean_and_jerk" to listOf("Arremesso"),
         "catalog_barbell_press_behind_neck" to listOf("Desenvolvimento nuca"),
+        // Catalog expansion L2: what Brazilian gyms call the new bodyweight exercises
+        "catalog_bodyweight_dip_rings" to listOf("Mergulho nas argolas"),
+        "catalog_bodyweight_lunge_curtsy" to listOf("Afundo reverência"),
+        "catalog_bodyweight_donkey_kick" to listOf("Glúteo em quatro apoios"),
+        "catalog_bodyweight_fire_hydrant" to listOf("Hidrante"),
+        "catalog_bodyweight_calf_raise_donkey" to listOf("Panturrilha donkey"),
+        "catalog_bodyweight_mountain_climber" to listOf("Alpinista"),
+        "catalog_bodyweight_jackknife_sit_up" to listOf("Abdominal V"),
+        "catalog_bodyweight_russian_twist" to listOf("Rotação russa"),
     )
 }

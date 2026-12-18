@@ -46,7 +46,12 @@ object ExerciseSearch {
         "catalog_cable_triceps_overhead_rope" to listOf("Overhead cable triceps extension"),
         "catalog_selectorized_assisted_pull_up" to listOf("Assisted chin-up"),
         "catalog_smith_split_squat" to listOf("Smith machine lunge"),
-        "catalog_dumbbell_upright_row" to listOf("Monkey row")
+        "catalog_dumbbell_upright_row" to listOf("Monkey row"),
+        // Catalog expansion L2: other English names of the new bodyweight exercises.
+        "catalog_bodyweight_scap_pull_up" to listOf("Scapular pull-up"),
+        "catalog_bodyweight_jackknife_sit_up" to listOf("V-up"),
+        "catalog_bodyweight_leg_curl_sliding" to listOf("Slider leg curl"),
+        "catalog_bodyweight_plank_shoulder_tap" to listOf("Shoulder tap")
     )
 
     // Catalog id -> English name; also read by ExerciseNames and ExerciseSearchIndex.

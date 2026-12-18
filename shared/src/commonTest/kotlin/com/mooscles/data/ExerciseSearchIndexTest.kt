@@ -73,6 +73,16 @@ class ExerciseSearchIndexTest {
         assertTrue("catalog_barbell_press_behind_neck" in found("desenvolvimento nuca"))
     }
 
+    /** Catalog expansion L2: pt-BR names and gym terms find the new bodyweight exercises. */
+    @Test
+    fun bodyweightLotFindsPortugueseNames() {
+        assertEquals(setOf("catalog_bodyweight_fire_hydrant"), found("hidrante"))
+        assertEquals(setOf("catalog_bodyweight_russian_twist"), found("giro russo"))
+        assertTrue("catalog_bodyweight_mountain_climber" in found("alpinista"))
+        assertTrue("catalog_bodyweight_push_up_rings" in found("flexão argolas"))
+        assertTrue("catalog_bodyweight_jackknife_sit_up" in found("v-up"))
+    }
+
     @Test
     fun wordsOfTwoDifferentAliasesDoNotCombine() {
         // "Voador" is the Portuguese name and "Peck deck" an alias: no single candidate has both.
