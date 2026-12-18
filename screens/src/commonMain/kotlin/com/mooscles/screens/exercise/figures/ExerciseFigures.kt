@@ -5,7 +5,7 @@ import com.mooscles.data.MuscleRegion
 import com.mooscles.designsystem.illustration.FigureSegment
 
 /**
- * The exercise figures (spec D3, D4): the seven family tables joined, keyed by the catalog's
+ * The exercise figures (spec D3, D4): the family tables joined, keyed by the catalog's
  * `stableId`. The pilot has 20; the lots after the G1 gate drew the rest, family by family, until
  * every catalog exercise but [NO_FIGURE] had one. The catalog's "other" equipment holds only the
  * trap-bar deadlift, which comes with the barbell lot (spec D4), so there is no family of its own.
@@ -27,8 +27,11 @@ internal object ExerciseFigures {
      * - `cable_pallof_press`: the side view cannot show an anti-rotation pull; the equipment icon is clearer.
      * - `selectorized_torso_rotation`: the torso turns about its own axis, which neither the side nor
      *   the front view shows; both frames would be the same seated figure.
+     * - `bodyweight_fire_hydrant` (catalog expansion, lot L2): the bent leg lifts out to the side on
+     *   all fours. From the side it moves toward the viewer and does not show; from the front the trunk
+     *   points at the viewer, which the fixed bone lengths cannot draw.
      */
-    val NO_FIGURE: Set<String> = setOf("cable_pallof_press", "selectorized_torso_rotation")
+    val NO_FIGURE: Set<String> = setOf("cable_pallof_press", "selectorized_torso_rotation", "bodyweight_fire_hydrant")
 
     /** Each family's table, for the size checks: a family stays well below the JVM's method size limit. */
     val families: Map<String, Map<String, FigureFrames>> by lazy {
@@ -38,6 +41,7 @@ internal object ExerciseFigures {
             "dumbbell" to DumbbellFigures.frames,
             "cable" to CableFigures.frames,
             "bodyweight" to BodyweightFigures.frames,
+            "bodyweight_expansion" to BodyweightExpansionFigures.frames,
             "machine" to MachineFigures.frames,
             "kettlebell" to KettlebellFigures.frames,
             "smith" to SmithFigures.frames,

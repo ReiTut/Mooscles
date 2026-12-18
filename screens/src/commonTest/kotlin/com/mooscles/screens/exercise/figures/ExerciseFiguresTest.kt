@@ -94,11 +94,15 @@ class ExerciseFiguresTest {
         ExerciseCatalog.exercises.filter { it.equipment == Equipment.CABLE }.map { it.id.removePrefix(ExerciseCatalog.ID_PREFIX) },
     )
 
-    /** The bodyweight lot (spec D4): every bodyweight entry of the catalog, those on a bar, rings, a bench or a box included. */
+    /**
+     * The bodyweight lot (spec D4): every bodyweight entry of the catalog, those on a bar, rings, a bench
+     * or a box included, across the bodyweight table and the catalog expansion's (spec 2026-12-15, lot L2).
+     */
     @Test
     fun bodyweightFamilyIsComplete() = familyIsComplete(
         "bodyweight",
         ExerciseCatalog.exercises.filter { it.equipment == Equipment.BODYWEIGHT }.map { it.id.removePrefix(ExerciseCatalog.ID_PREFIX) },
+        tables = listOf("bodyweight", "bodyweight_expansion"),
     )
 
     /** The machine lot (spec D4): every selectorized and plate-loaded entry of the catalog; the Smith machine is a lot of its own. */
@@ -302,7 +306,7 @@ class ExerciseFiguresTest {
     @Test
     fun noFamilyTableIsTooLarge() {
         assertEquals(
-            setOf("barbell", "barbell_expansion", "dumbbell", "cable", "bodyweight", "machine", "kettlebell", "smith"),
+            setOf("barbell", "barbell_expansion", "dumbbell", "cable", "bodyweight", "bodyweight_expansion", "machine", "kettlebell", "smith"),
             ExerciseFigures.families.keys,
         )
         for ((family, table) in ExerciseFigures.families) {

@@ -1565,6 +1565,354 @@
     "Empurre a ponta dos pés contra a plataforma e suba o corpo usando os posteriores.",
     "Quadril estendido o tempo todo; desça devagar até a horizontal."
   ],
+  "bodyweight_push_up_clap": [
+    "Comece na posição de flexão, mãos sob os ombros, corpo alinhado.",
+    "Desça o peito em direção ao chão com controle.",
+    "Empurre forte para tirar as mãos do chão e bata palma uma vez.",
+    "Aterrisse com os cotovelos levemente flexionados e emende a próxima repetição."
+  ],
+  "bodyweight_push_up_cobra": [
+    "Deite de bruços, mãos espalmadas ao lado das costelas, pernas estendidas.",
+    "Mantenha quadril e pernas no chão o tempo todo.",
+    "Empurre o peito para cima até onde o quadril no chão permitir, olhando um pouco para cima.",
+    "Desça o peito de volta ao chão devagar."
+  ],
+  "bodyweight_push_up_kneeling": [
+    "Ajoelhe com as mãos sob os ombros e os joelhos atrás do quadril.",
+    "Mantenha uma linha reta dos joelhos à cabeça.",
+    "Desça o peito em direção ao chão, cotovelos a uns 45° do corpo.",
+    "Empurre o chão até estender os braços."
+  ],
+  "bodyweight_push_up_kneeling_incline": [
+    "Ajoelhe de frente para um banco e apoie as mãos na borda, na largura dos ombros.",
+    "Mantenha uma linha reta dos joelhos à cabeça.",
+    "Desça o peito até a borda do banco, cotovelos para trás.",
+    "Empurre de volta até estender os braços."
+  ],
+  "bodyweight_push_up_wall": [
+    "Fique a um braço de distância da parede, mãos nela na altura do peito.",
+    "Incline o corpo na ponta dos pés, reto dos calcanhares à cabeça.",
+    "Dobre os cotovelos e aproxime o peito da parede.",
+    "Empurre até estender os braços. Afaste os pés para dificultar."
+  ],
+  "bodyweight_push_up_rings": [
+    "Deixe as argolas um pouco acima do chão e segure-as sob os ombros.",
+    "Contraia o corpo em linha reta e mantenha as argolas próximas.",
+    "Desça o peito entre as argolas, cotovelos junto ao corpo.",
+    "Suba até estender os braços, girando as palmas um pouco para a frente no alto."
+  ],
+  "bodyweight_dip_rings": [
+    "Comece apoiado nas argolas, braços estendidos e argolas junto ao quadril.",
+    "Mantenha as argolas perto do corpo para não abrirem.",
+    "Desça até os ombros ficarem logo abaixo dos cotovelos, tronco um pouco à frente.",
+    "Empurre até estender os braços. Use elástico ou os pés para começar, se precisar."
+  ],
+  "bodyweight_push_up_close_grip": [
+    "Apoie as mãos sob os ombros ou um pouco mais juntas, dedos para a frente.",
+    "Mantenha o corpo alinhado dos calcanhares à cabeça.",
+    "Desça com os cotovelos colados ao corpo, apontando para trás.",
+    "Suba estendendo os cotovelos por completo."
+  ],
+  "bodyweight_triceps_extension": [
+    "Segure uma barra ou a borda de um banco na altura do quadril, braços estendidos.",
+    "Afaste os pés até o corpo ficar reto; quanto mais longe, mais difícil.",
+    "Dobre só os cotovelos e leve a testa para baixo da barra.",
+    "Estenda os cotovelos para voltar, sem deixar o quadril cair."
+  ],
+  "bodyweight_wall_walk": [
+    "Comece na posição de flexão com os pés encostados na base da parede.",
+    "Suba os pés pela parede enquanto as mãos andam para trás, em direção a ela.",
+    "Pare com as mãos perto da parede e o peito voltado para ela, corpo reto.",
+    "Afaste as mãos e desça os pés com controle."
+  ],
+  "bodyweight_curl": [
+    "Pendure-se sob uma barra baixa com pegada supinada, calcanhares no chão, corpo reto.",
+    "Mantenha os cotovelos apontando para a frente e os ombros parados.",
+    "Puxe o corpo dobrando só os cotovelos, levando a testa até a barra.",
+    "Desça devagar até estender os braços. Aproxime os pés da barra para facilitar."
+  ],
+  "bodyweight_plank_to_push_up": [
+    "Comece em prancha nos antebraços, corpo alinhado dos calcanhares à cabeça.",
+    "Apoie uma mão e depois a outra sob os ombros e suba até estender os braços.",
+    "Volte aos antebraços, um braço de cada vez.",
+    "Mantenha o quadril nivelado e parado; alterne o braço que começa."
+  ],
+  "bodyweight_pull_up_chest_to_bar": [
+    "Pendure-se na barra com pegada pronada um pouco mais aberta que os ombros.",
+    "Puxe os ombros para baixo e para trás antes de dobrar os braços.",
+    "Suba até o peito encostar na barra, cotovelos para baixo e para trás.",
+    "Desça com controle até ficar pendurado."
+  ],
+  "bodyweight_chin_up_close_grip": [
+    "Segure a barra com pegada supinada e as mãos próximas.",
+    "Comece pendurado, com o corpo parado.",
+    "Puxe o peito em direção à barra, cotovelos juntos e à frente do corpo.",
+    "Passe o queixo da barra e desça até o fim."
+  ],
+  "bodyweight_scap_pull_up": [
+    "Pendure-se na barra com os braços estendidos e pegada pronada.",
+    "Mantenha os cotovelos estendidos a repetição inteira.",
+    "Puxe as escápulas para baixo e para dentro, subindo um pouco o corpo.",
+    "Deixe os ombros subirem devagar até ficar pendurado de novo."
+  ],
+  "bodyweight_muscle_up_bar": [
+    "Pendure-se com pegada pronada firme, um pouco mais fechada que na barra fixa.",
+    "Puxe forte e alto, levando a barra para baixo e em direção ao quadril.",
+    "Quando a barra chegar ao peito, passe o peito por cima dela e gire os punhos.",
+    "Estenda os braços em cima e depois desça com controle."
+  ],
+  "bodyweight_muscle_up_rings": [
+    "Pendure-se nas argolas com a pegada falsa: punhos por cima das argolas.",
+    "Puxe as argolas até a parte de baixo do peito, junto ao corpo.",
+    "Incline-se à frente e passe o peito por cima das argolas, chegando ao fundo da paralela.",
+    "Estenda os braços e depois desça devagar até ficar pendurado."
+  ],
+  "bodyweight_muscle_up_jumping": [
+    "Use uma barra que você alcance do chão ou de uma caixa.",
+    "Salte e puxe ao mesmo tempo, levando a barra em direção ao quadril.",
+    "Passe o peito por cima da barra e estenda os braços.",
+    "Use só o salto necessário e desça devagar."
+  ],
+  "bodyweight_pull_up_rings": [
+    "Pendure-se nas argolas, braços estendidos, palmas para a frente ou frente a frente.",
+    "Deixe as mãos girarem livremente durante a puxada.",
+    "Puxe até as argolas chegarem ao peito, cotovelos junto ao corpo.",
+    "Desça devagar até ficar pendurado."
+  ],
+  "bodyweight_row_rings": [
+    "Segure as argolas e incline o corpo para trás, braços estendidos, calcanhares no chão.",
+    "Mantenha o corpo reto dos calcanhares à cabeça.",
+    "Puxe as argolas até o peito, juntando as escápulas.",
+    "Desça com controle. Aproxime os pés da base para dificultar."
+  ],
+  "bodyweight_pull_up_towel": [
+    "Passe duas toalhas por cima da barra e segure uma em cada mão.",
+    "Comece pendurado e aperte bem as toalhas.",
+    "Puxe até as mãos chegarem ao queixo, cotovelos para baixo.",
+    "Desça devagar, sem afrouxar a pegada."
+  ],
+  "bodyweight_row_towel": [
+    "Passe duas toalhas por uma barra baixa e segure uma ponta de cada.",
+    "Incline para trás sobre os calcanhares, braços estendidos e corpo reto.",
+    "Puxe o peito em direção às mãos, cotovelos junto ao corpo.",
+    "Desça devagar até estender os braços, sem deixar o quadril cair."
+  ],
+  "bodyweight_back_extension_floor": [
+    "Deite de bruços, pernas estendidas, mãos nas têmporas ou ao lado do corpo.",
+    "Mantenha os pés e o quadril no chão.",
+    "Tire o peito do chão estendendo as costas, olhando para o chão.",
+    "Faça uma pausa curta em cima e desça devagar."
+  ],
+  "bodyweight_superman": [
+    "Deite de bruços com os braços e as pernas estendidos.",
+    "Tire braços, peito e pernas do chão ao mesmo tempo.",
+    "Mantenha o pescoço alongado, olhando para o chão.",
+    "Segure um instante e desça tudo devagar."
+  ],
+  "bodyweight_leg_curl_sliding": [
+    "Deite de costas com os calcanhares sobre discos deslizantes ou uma toalha em piso liso.",
+    "Suba o quadril até o corpo ficar reto dos ombros aos calcanhares.",
+    "Puxe os calcanhares em direção ao quadril mantendo o quadril no alto.",
+    "Deslize as pernas de volta devagar, sem deixar o quadril cair."
+  ],
+  "bodyweight_box_jump": [
+    "Fique de frente para uma caixa firme, a cerca de um passo dela.",
+    "Balance os braços para trás e flexione num quarto de agachamento.",
+    "Salte e aterrisse suave na caixa, agachado, com os pés inteiros nela.",
+    "Fique de pé na caixa e desça andando, sem saltar para baixo."
+  ],
+  "bodyweight_depth_jump": [
+    "Fique sobre uma caixa baixa com as pontas dos pés na borda.",
+    "Dê um passo para fora, sem saltar, e aterrisse com os dois pés.",
+    "Assim que os pés tocarem o chão, salte o mais alto que puder.",
+    "Mantenha o contato com o chão curto e aterrisse amortecendo com os joelhos."
+  ],
+  "bodyweight_lateral_bound": [
+    "Fique sobre uma perna, joelho e quadril levemente flexionados.",
+    "Impulsione para saltar de lado o mais longe que controlar.",
+    "Aterrisse no outro pé, dobrando o joelho para amortecer.",
+    "Segure a aterrissagem um instante e salte de volta."
+  ],
+  "bodyweight_lunge_jumping": [
+    "Comece em afundo com um pé à frente e o joelho de trás dobrado.",
+    "Salte para cima, balançando os braços.",
+    "Troque as pernas no ar e aterrisse suave em afundo do outro lado.",
+    "Mantenha o tronco ereto e deixe o joelho de trás descer sem tocar o chão."
+  ],
+  "bodyweight_squat_chair": [
+    "Fique de pé na frente de uma cadeira, pés na largura do quadril.",
+    "Leve o quadril para trás e dobre os joelhos para descer.",
+    "Sente de leve na cadeira, ou só encoste, sem largar o corpo.",
+    "Incline um pouco à frente e levante empurrando o pé inteiro no chão."
+  ],
+  "bodyweight_squat_half": [
+    "Fique com os pés na largura dos ombros, pontas um pouco para fora.",
+    "Agache até os joelhos dobrarem uns 90°, coxas acima da paralela.",
+    "Mantenha os calcanhares no chão e o peito aberto.",
+    "Suba até ficar reto e repita num ritmo constante."
+  ],
+  "bodyweight_lunge_shallow": [
+    "Fique em pé, com o tronco ereto e as mãos no quadril.",
+    "Dê um passo curto para a frente ou para trás.",
+    "Dobre os dois joelhos só parte do caminho, tronco ereto.",
+    "Volte à posição de pé empurrando com o pé da frente."
+  ],
+  "bodyweight_cossack_squat": [
+    "Fique com os pés bem afastados, pontas um pouco para fora.",
+    "Passe o peso para um lado e agache fundo sobre essa perna.",
+    "Mantenha a outra perna estendida, ponta do pé para cima e calcanhar no chão.",
+    "Suba empurrando com a perna dobrada e troque de lado."
+  ],
+  "bodyweight_step_up_poliquin": [
+    "Fique num degrau baixo sobre um pé, com o calcanhar elevado numa rampa ou anilha.",
+    "Deixe o outro pé solto à frente, logo fora do degrau.",
+    "Leve o joelho de apoio à frente, sobre os dedos, até o outro calcanhar tocar o chão.",
+    "Suba estendendo o joelho, com o quadril nivelado."
+  ],
+  "bodyweight_prisoner_get_up": [
+    "Fique em pé, com o tronco ereto e as mãos atrás da cabeça.",
+    "Ajoelhe um joelho de cada vez até ficar sobre os dois.",
+    "Coloque um pé à frente e levante com essa perna.",
+    "Mantenha o tronco ereto; troque a perna que começa a cada repetição."
+  ],
+  "bodyweight_hip_flexor_raise": [
+    "Fique em pé, com o tronco ereto, mãos no quadril ou uma mão apoiada para equilíbrio.",
+    "Suba um joelho o mais alto que puder, com as costas retas.",
+    "Segure em cima um instante sem inclinar para trás.",
+    "Desça a perna devagar e troque de lado."
+  ],
+  "bodyweight_lunge_curtsy": [
+    "Fique de pé, pés na largura do quadril, mãos no peito.",
+    "Leve uma perna para trás, cruzando por trás da outra, como numa reverência.",
+    "Dobre os joelhos até o de trás chegar perto do chão, o da frente sobre o pé.",
+    "Empurre com o pé da frente para subir e troque de lado."
+  ],
+  "bodyweight_donkey_kick": [
+    "Fique em quatro apoios, mãos sob os ombros e joelhos sob o quadril.",
+    "Com um joelho dobrado a 90°, suba-o até a coxa ficar alinhada com as costas.",
+    "Empurre a sola do pé em direção ao teto, sem arquear a lombar.",
+    "Desça o joelho devagar e repita antes de trocar de lado."
+  ],
+  "bodyweight_fire_hydrant": [
+    "Fique em quatro apoios, mãos sob os ombros e joelhos sob o quadril.",
+    "Com o joelho dobrado, eleve-o para o lado.",
+    "Suba o mais alto que puder sem inclinar o quadril nem as costas.",
+    "Desça devagar e repita antes de trocar de lado."
+  ],
+  "bodyweight_frog_pump": [
+    "Deite de costas, solas dos pés juntas e joelhos abertos para os lados.",
+    "Traga os pés para perto do quadril.",
+    "Suba o quadril contraindo os glúteos, sem arquear a lombar.",
+    "Desça o quadril até o chão e repita num ritmo constante."
+  ],
+  "bodyweight_hip_thrust_one_leg": [
+    "Apoie a parte de cima das costas num banco, um pé no chão e a outra perna elevada.",
+    "Mantenha a perna elevada parada, com o joelho dobrado ou estendido.",
+    "Suba o quadril empurrando com o calcanhar de apoio até o corpo ficar nivelado.",
+    "Desça com controle, mantendo a pelve nivelada."
+  ],
+  "bodyweight_calf_raise_donkey": [
+    "Apoie a ponta dos pés num degrau e incline o tronco à frente sobre um apoio.",
+    "Mantenha o quadril dobrado e as pernas quase estendidas.",
+    "Desça os calcanhares abaixo do degrau para alongar bem.",
+    "Suba o mais alto que puder na ponta dos pés e faça uma pausa."
+  ],
+  "bodyweight_heel_drop_eccentric": [
+    "Fique num degrau na ponta dos pés, segurando-se para ter equilíbrio.",
+    "Suba com os dois pés.",
+    "Tire um pé e desça o outro calcanhar devagar, em uns 3 a 5 segundos.",
+    "Use os dois pés para subir de novo e repita."
+  ],
+  "bodyweight_captains_chair_leg_raise": [
+    "Apoie os antebraços nas almofadas e encoste as costas no encosto.",
+    "Deixe as pernas penduradas, estendidas.",
+    "Suba as pernas estendidas até ficarem mais ou menos na altura do quadril.",
+    "Desça devagar, sem balançar."
+  ],
+  "bodyweight_dragon_flag": [
+    "Deite num banco e segure-o atrás da cabeça.",
+    "Suba o corpo até ficar quase na vertical, apoiado na parte de cima das costas.",
+    "Desça o corpo reto como uma peça só, sem dobrar o quadril.",
+    "Pare logo acima do banco e suba de novo."
+  ],
+  "bodyweight_side_plank_dynamic": [
+    "Deite de lado sobre um antebraço, cotovelo sob o ombro, pernas sobrepostas.",
+    "Suba o quadril numa prancha lateral, corpo em linha reta.",
+    "Desça o quadril até quase encostar no chão.",
+    "Suba de novo e repita antes de trocar de lado."
+  ],
+  "bodyweight_hanging_sit_up": [
+    "Pendure-se de cabeça para baixo numa barra pelos joelhos, ou com botas de inversão.",
+    "Cruze os braços no peito ou deixe as mãos junto à cabeça.",
+    "Enrole o tronco para cima em direção aos joelhos.",
+    "Desça devagar até ficar reto de novo, sem balançar."
+  ],
+  "bodyweight_windshield_wiper_hanging": [
+    "Pendure-se na barra e suba as pernas até os pés ficarem perto dela.",
+    "Mantenha as pernas estendidas e juntas.",
+    "Gire as pernas para um lado e depois leve-as para o outro.",
+    "Vá devagar e mantenha os ombros firmes para não balançar."
+  ],
+  "bodyweight_windshield_wiper_lying": [
+    "Deite de costas, braços abertos para os lados, pernas estendidas para cima.",
+    "Mantenha os ombros no chão.",
+    "Desça as duas pernas juntas para um lado, parando logo acima do chão.",
+    "Volte ao centro e leve-as para o outro lado."
+  ],
+  "bodyweight_windshield_wiper_lying_bent_knee": [
+    "Deite de costas, braços abertos para os lados, joelhos dobrados sobre o quadril.",
+    "Mantenha os joelhos juntos e os ombros no chão.",
+    "Desça os joelhos para um lado até ficarem logo acima do chão.",
+    "Volte ao centro e leve-os para o outro lado."
+  ],
+  "bodyweight_hollow_crunch": [
+    "Deite de costas com a lombar pressionada contra o chão.",
+    "Comece na posição canoa: braços acima da cabeça, ombros e pernas fora do chão.",
+    "Junte joelhos e peito, abraçando os joelhos.",
+    "Volte à posição canoa sem encostar no chão."
+  ],
+  "bodyweight_jackknife_sit_up": [
+    "Deite de costas, braços estendidos acima da cabeça e pernas estendidas.",
+    "Suba braços e pernas ao mesmo tempo, dobrando no quadril.",
+    "Leve as mãos em direção aos pés no alto.",
+    "Desça devagar até ficar deitado."
+  ],
+  "bodyweight_mountain_climber": [
+    "Comece na posição de flexão, mãos sob os ombros.",
+    "Leve um joelho em direção ao peito enquanto a outra perna fica estendida.",
+    "Troque as pernas rápido, como se corresse no lugar.",
+    "Mantenha o quadril baixo e os ombros sobre as mãos."
+  ],
+  "bodyweight_crunch_oblique": [
+    "Deite de costas, joelhos dobrados e caídos juntos para um lado.",
+    "Mantenha as mãos junto à cabeça e os ombros voltados para o teto.",
+    "Tire a parte de cima das costas do chão, levando as costelas ao quadril.",
+    "Desça devagar, termine a série e troque de lado."
+  ],
+  "bodyweight_sit_up_oblique": [
+    "Deite de costas, joelhos dobrados, pés no chão e mãos junto à cabeça.",
+    "Suba girando, levando um cotovelo em direção ao joelho oposto.",
+    "Desça com controle.",
+    "Alterne os lados a cada repetição."
+  ],
+  "bodyweight_plank_leg_lift": [
+    "Faça uma prancha nos antebraços, cotovelos sob os ombros, corpo alinhado.",
+    "Suba uma perna estendida um pouco acima da altura do quadril.",
+    "Mantenha o quadril nivelado e parado enquanto a perna sobe.",
+    "Desça e alterne as pernas."
+  ],
+  "bodyweight_plank_shoulder_tap": [
+    "Comece na posição de flexão, pés um pouco mais afastados que o normal.",
+    "Tire uma mão do chão e toque o ombro oposto.",
+    "Mantenha o quadril nivelado, sem balançar de um lado para o outro.",
+    "Volte a mão ao chão e alterne."
+  ],
+  "bodyweight_russian_twist": [
+    "Sente com os joelhos dobrados e incline o tronco para trás até sentir o abdômen.",
+    "Mantenha o peito aberto e as mãos juntas à frente.",
+    "Gire o tronco para um lado e depois para o outro, mãos ao lado do quadril.",
+    "Tire os pés do chão para dificultar."
+  ],
   "smith_bench_flat": [
     "Posicione o banco para a barra descer na parte baixa do peito.",
     "Junte e abaixe as escápulas, com os pés firmes no chão.",

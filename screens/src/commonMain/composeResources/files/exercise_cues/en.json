@@ -1565,6 +1565,354 @@
     "Press your toes into the plate and curl your body up with your hamstrings.",
     "Keep your hips extended and lower slowly back to level."
   ],
+  "bodyweight_push_up_clap": [
+    "Start in a push-up position, hands under your shoulders, body in one line.",
+    "Lower your chest toward the floor under control.",
+    "Push up hard enough for your hands to leave the floor, and clap once.",
+    "Land with soft elbows and go straight into the next rep."
+  ],
+  "bodyweight_push_up_cobra": [
+    "Lie face down, hands flat beside your lower ribs, legs straight.",
+    "Keep your hips and legs on the floor the whole time.",
+    "Press your chest up as far as your hips on the floor allow, looking slightly up.",
+    "Lower your chest back to the floor slowly."
+  ],
+  "bodyweight_push_up_kneeling": [
+    "Kneel with your hands under your shoulders and your knees behind your hips.",
+    "Keep a straight line from your knees to your head.",
+    "Lower your chest toward the floor, elbows about 45° from your body.",
+    "Push the floor away until your arms are straight."
+  ],
+  "bodyweight_push_up_kneeling_incline": [
+    "Kneel facing a bench and put your hands on its edge, shoulder-width apart.",
+    "Keep one line from your knees to your head.",
+    "Lower your chest to the edge of the bench, elbows angled back.",
+    "Push back up until your arms are straight."
+  ],
+  "bodyweight_push_up_wall": [
+    "Stand an arm's length from a wall, hands on it at chest height.",
+    "Lean in on your toes with your body straight from heels to head.",
+    "Bend your elbows to bring your chest close to the wall.",
+    "Push away until your arms are straight. Step back to make it harder."
+  ],
+  "bodyweight_push_up_rings": [
+    "Set the rings a little above the floor and hold them under your shoulders.",
+    "Brace your body in one line and keep the rings close together.",
+    "Lower your chest between the rings, elbows close to your body.",
+    "Push up to straight arms and turn your palms slightly forward at the top."
+  ],
+  "bodyweight_dip_rings": [
+    "Start in a support on the rings, arms straight and rings by your hips.",
+    "Keep the rings close to your body so they don't drift apart.",
+    "Lower until your shoulders are just below your elbows, leaning slightly forward.",
+    "Press back up to straight arms. Use a band or your feet to start, if needed."
+  ],
+  "bodyweight_push_up_close_grip": [
+    "Set your hands under your shoulders or a little closer, fingers forward.",
+    "Keep your body in one line from heels to head.",
+    "Lower with your elbows close to your sides, pointing back.",
+    "Press up by straightening your elbows fully."
+  ],
+  "bodyweight_triceps_extension": [
+    "Hold a bar or bench edge at about hip height, arms straight, body leaning in.",
+    "Walk your feet back so your body is straight; further back is harder.",
+    "Bend only your elbows to lower your forehead below the bar.",
+    "Straighten your elbows to push back up, keeping your hips in line."
+  ],
+  "bodyweight_wall_walk": [
+    "Start in a push-up position with your feet against the base of a wall.",
+    "Walk your feet up the wall while your hands walk back toward it.",
+    "Stop with your hands close to the wall and your chest facing it, body straight.",
+    "Walk your hands back out and your feet down under control."
+  ],
+  "bodyweight_curl": [
+    "Hang under a low bar with an underhand grip, heels on the floor, body straight.",
+    "Keep your elbows pointing forward and your shoulders still.",
+    "Curl yourself up by bending only your elbows, bringing your forehead to the bar.",
+    "Lower slowly to straight arms. Move your feet back toward the bar to make it easier."
+  ],
+  "bodyweight_plank_to_push_up": [
+    "Start in a forearm plank, body in one line from heels to head.",
+    "Place one hand, then the other, under your shoulders and push up to straight arms.",
+    "Lower back to your forearms one arm at a time.",
+    "Keep your hips level and still; alternate the arm that leads."
+  ],
+  "bodyweight_pull_up_chest_to_bar": [
+    "Hang from the bar with an overhand grip a little wider than your shoulders.",
+    "Pull your shoulders down and back before you bend your arms.",
+    "Pull until your chest touches the bar, elbows driving down and back.",
+    "Lower to a dead hang under control."
+  ],
+  "bodyweight_chin_up_close_grip": [
+    "Grip the bar underhand with your hands close together.",
+    "Start from a dead hang with your body still.",
+    "Pull your chest toward the bar, elbows close and in front of you.",
+    "Get your chin over the bar, then lower all the way down."
+  ],
+  "bodyweight_scap_pull_up": [
+    "Hang from the bar with straight arms and an overhand grip.",
+    "Keep your elbows straight through the whole rep.",
+    "Pull your shoulder blades down and together, lifting your body a little.",
+    "Let your shoulders rise back up slowly to a full hang."
+  ],
+  "bodyweight_muscle_up_bar": [
+    "Hang from the bar with a firm overhand grip, a little narrower than for pull-ups.",
+    "Pull hard and high toward your hips, driving the bar down and back.",
+    "As the bar reaches your chest, lean your chest over it and turn your wrists.",
+    "Press to straight arms on top, then lower back down under control."
+  ],
+  "bodyweight_muscle_up_rings": [
+    "Hang from the rings with a false grip: wrists over the rings.",
+    "Pull the rings to your lower chest, keeping them close to your body.",
+    "Lean forward and roll your chest over the rings into the bottom of a dip.",
+    "Press to straight arms, then lower back to a hang slowly."
+  ],
+  "bodyweight_muscle_up_jumping": [
+    "Use a bar you can reach from the floor or a box.",
+    "Jump and pull at the same time, driving the bar toward your hips.",
+    "Lean your chest over the bar and press to straight arms.",
+    "Use as little jump as you need, and lower yourself slowly."
+  ],
+  "bodyweight_pull_up_rings": [
+    "Hang from the rings, arms straight, palms facing forward or each other.",
+    "Let your hands turn freely as you pull.",
+    "Pull until the rings reach your chest, elbows down by your sides.",
+    "Lower slowly to a full hang."
+  ],
+  "bodyweight_row_rings": [
+    "Hold the rings and lean back with straight arms, heels on the floor.",
+    "Keep your body straight from heels to head.",
+    "Pull the rings to your chest, squeezing your shoulder blades together.",
+    "Lower under control. Walk your feet forward to make it harder."
+  ],
+  "bodyweight_pull_up_towel": [
+    "Hang two towels over the bar and grip one in each hand.",
+    "Start from a dead hang and squeeze the towels hard.",
+    "Pull until your hands reach your chin, elbows down.",
+    "Lower slowly, keeping your grip tight."
+  ],
+  "bodyweight_row_towel": [
+    "Loop two towels over a low bar and hold one end of each.",
+    "Lean back on your heels with straight arms and a straight body.",
+    "Pull your chest toward your hands, elbows close to your sides.",
+    "Lower slowly to straight arms without letting your hips sag."
+  ],
+  "bodyweight_back_extension_floor": [
+    "Lie face down, legs straight, hands by your temples or along your sides.",
+    "Keep your feet and hips on the floor.",
+    "Lift your chest off the floor by extending your back, looking at the floor.",
+    "Pause briefly at the top, then lower slowly."
+  ],
+  "bodyweight_superman": [
+    "Lie face down with your arms straight ahead and legs long.",
+    "Lift your arms, chest and legs off the floor at the same time.",
+    "Keep your neck long, looking at the floor.",
+    "Hold for a moment, then lower everything slowly."
+  ],
+  "bodyweight_leg_curl_sliding": [
+    "Lie on your back with your heels on sliders or a towel on a smooth floor.",
+    "Lift your hips so your body is straight from shoulders to heels.",
+    "Pull your heels toward your hips while keeping your hips up.",
+    "Slide your legs back out slowly without dropping your hips."
+  ],
+  "bodyweight_box_jump": [
+    "Stand facing a sturdy box, about a step away.",
+    "Swing your arms back and dip into a quarter squat.",
+    "Jump up and land softly on the box in a squat, whole feet on it.",
+    "Stand up on the box, then step down instead of jumping down."
+  ],
+  "bodyweight_depth_jump": [
+    "Stand on a low box with your toes at the edge.",
+    "Step off, don't jump, and land on both feet.",
+    "As soon as your feet touch the floor, jump up as high as you can.",
+    "Keep the ground contact short and land with soft knees."
+  ],
+  "bodyweight_lateral_bound": [
+    "Stand on one leg with a slight bend in the knee and hip.",
+    "Push off to jump sideways as far as you can under control.",
+    "Land on the other foot, bending the knee to absorb the landing.",
+    "Hold the landing for a moment, then bound back."
+  ],
+  "bodyweight_lunge_jumping": [
+    "Start in a lunge with one foot forward and the back knee bent.",
+    "Jump straight up, swinging your arms.",
+    "Switch legs in the air and land softly in a lunge on the other side.",
+    "Keep your torso upright and let your back knee lower without touching the floor."
+  ],
+  "bodyweight_squat_chair": [
+    "Stand in front of a chair, feet about hip-width apart.",
+    "Push your hips back and bend your knees to lower yourself.",
+    "Sit lightly on the chair, or just touch it, without slumping.",
+    "Lean forward slightly and stand up by pushing through your whole foot."
+  ],
+  "bodyweight_squat_half": [
+    "Stand with your feet about shoulder-width apart, toes slightly out.",
+    "Squat down until your knees bend to about 90°, thighs above parallel.",
+    "Keep your heels down and your chest up.",
+    "Stand straight back up and repeat at a steady pace."
+  ],
+  "bodyweight_lunge_shallow": [
+    "Stand tall with your hands on your hips.",
+    "Take a short step forward or back.",
+    "Bend both knees only part of the way down, torso upright.",
+    "Push back to standing through your front foot."
+  ],
+  "bodyweight_cossack_squat": [
+    "Stand with your feet wide, toes slightly out.",
+    "Shift your weight to one side and squat deep over that leg.",
+    "Keep the other leg straight, toes pointing up and heel on the floor.",
+    "Push back up through the bent leg and switch sides."
+  ],
+  "bodyweight_step_up_poliquin": [
+    "Stand on a low step on one foot, with the heel raised on a slant or a plate.",
+    "Let the other foot hang in front, just off the step.",
+    "Bend the standing knee forward over the toes until the other heel touches the floor.",
+    "Push back up by straightening the knee, keeping your hips level."
+  ],
+  "bodyweight_prisoner_get_up": [
+    "Stand tall with your hands behind your head.",
+    "Kneel down one knee at a time until you're on both knees.",
+    "Step one foot forward, then stand up through that leg.",
+    "Keep your torso upright; switch the leading leg each rep."
+  ],
+  "bodyweight_hip_flexor_raise": [
+    "Stand tall, hands on your hips or a hand on something for balance.",
+    "Raise one knee as high as you can, keeping your back straight.",
+    "Hold the top for a moment without leaning back.",
+    "Lower the leg slowly and switch sides."
+  ],
+  "bodyweight_lunge_curtsy": [
+    "Stand tall with your feet hip-width apart, hands at your chest.",
+    "Step one leg back and across behind the other, like a curtsy.",
+    "Bend both knees until the back knee nears the floor, front knee over the foot.",
+    "Push through the front foot to stand up and switch sides."
+  ],
+  "bodyweight_donkey_kick": [
+    "Kneel on all fours, hands under your shoulders and knees under your hips.",
+    "Keep one knee bent at 90° and lift it until your thigh is in line with your back.",
+    "Push the sole of your foot up toward the ceiling without arching your back.",
+    "Lower the knee slowly and repeat before switching sides."
+  ],
+  "bodyweight_fire_hydrant": [
+    "Kneel on all fours, hands under your shoulders and knees under your hips.",
+    "Keep your knee bent and lift it out to the side.",
+    "Raise it as high as you can without tilting your hips or back.",
+    "Lower slowly and repeat before switching sides."
+  ],
+  "bodyweight_frog_pump": [
+    "Lie on your back, soles together and knees falling out to the sides.",
+    "Pull your feet close to your hips.",
+    "Drive your hips up by squeezing your glutes, without arching your lower back.",
+    "Lower your hips to the floor and repeat at a steady pace."
+  ],
+  "bodyweight_hip_thrust_one_leg": [
+    "Rest your upper back on a bench, one foot flat and the other leg raised.",
+    "Hold the raised leg still, knee bent or straight.",
+    "Drive your hips up through the planted heel until your body is level.",
+    "Lower your hips under control, keeping your pelvis level."
+  ],
+  "bodyweight_calf_raise_donkey": [
+    "Stand with the balls of your feet on a step and lean forward on a support.",
+    "Keep your hips bent and your legs nearly straight.",
+    "Lower your heels below the step for a full stretch.",
+    "Rise up as high as you can on your toes and pause."
+  ],
+  "bodyweight_heel_drop_eccentric": [
+    "Stand on a step on the balls of your feet, holding on for balance.",
+    "Rise up on both feet.",
+    "Lift one foot and lower the other heel slowly, for about 3 to 5 seconds.",
+    "Use both feet to rise again, then repeat."
+  ],
+  "bodyweight_captains_chair_leg_raise": [
+    "Rest your forearms on the pads and press your back against the backrest.",
+    "Let your legs hang straight down.",
+    "Raise your straight legs until they're about level with your hips.",
+    "Lower them slowly without swinging."
+  ],
+  "bodyweight_dragon_flag": [
+    "Lie on a bench and grip it behind your head.",
+    "Raise your body until it's nearly vertical, resting on your upper back.",
+    "Lower your straight body as one piece, hips not bending.",
+    "Stop just above the bench, then raise back up."
+  ],
+  "bodyweight_side_plank_dynamic": [
+    "Lie on your side on one forearm, elbow under your shoulder, legs stacked.",
+    "Lift your hips into a side plank, body in a straight line.",
+    "Lower your hips until they almost touch the floor.",
+    "Lift them back up, then repeat before switching sides."
+  ],
+  "bodyweight_hanging_sit_up": [
+    "Hang upside down from a bar by your knees, or in gravity boots.",
+    "Cross your arms on your chest or hold your hands by your head.",
+    "Curl your torso up toward your knees.",
+    "Lower slowly to hang straight again, without swinging."
+  ],
+  "bodyweight_windshield_wiper_hanging": [
+    "Hang from the bar and raise your legs until your feet are near the bar.",
+    "Keep your legs straight and together.",
+    "Rotate your legs to one side, then sweep them across to the other.",
+    "Move slowly and keep your shoulders active to avoid swinging."
+  ],
+  "bodyweight_windshield_wiper_lying": [
+    "Lie on your back, arms out to the sides, legs straight up.",
+    "Keep your shoulders on the floor.",
+    "Lower both legs together to one side, stopping just above the floor.",
+    "Bring them back up and over to the other side."
+  ],
+  "bodyweight_windshield_wiper_lying_bent_knee": [
+    "Lie on your back, arms out to the sides, knees bent over your hips.",
+    "Keep your knees together and your shoulders on the floor.",
+    "Lower your knees to one side until they're just above the floor.",
+    "Bring them back up and over to the other side."
+  ],
+  "bodyweight_hollow_crunch": [
+    "Lie on your back with your lower back pressed into the floor.",
+    "Start in a hollow hold: arms overhead, shoulders and legs off the floor.",
+    "Bring your knees and chest together, hugging your knees.",
+    "Extend back out to the hollow hold without touching the floor."
+  ],
+  "bodyweight_jackknife_sit_up": [
+    "Lie on your back, arms straight overhead and legs straight.",
+    "Raise your arms and legs at the same time, folding at the hips.",
+    "Reach your hands toward your feet at the top.",
+    "Lower back down slowly to lying flat."
+  ],
+  "bodyweight_mountain_climber": [
+    "Start in a push-up position, hands under your shoulders.",
+    "Drive one knee toward your chest while the other leg stays straight.",
+    "Switch legs quickly, as if running in place.",
+    "Keep your hips low and your shoulders over your hands."
+  ],
+  "bodyweight_crunch_oblique": [
+    "Lie on your back, knees bent and dropped together to one side.",
+    "Keep your hands by your head and your shoulders square to the ceiling.",
+    "Curl your upper back off the floor, ribs toward your hips.",
+    "Lower slowly, finish the set and switch sides."
+  ],
+  "bodyweight_sit_up_oblique": [
+    "Lie on your back, knees bent, feet flat and hands by your head.",
+    "Sit up and turn as you rise, bringing one elbow toward the opposite knee.",
+    "Lower back down under control.",
+    "Alternate sides each rep."
+  ],
+  "bodyweight_plank_leg_lift": [
+    "Hold a forearm plank, elbows under your shoulders, body in one line.",
+    "Lift one straight leg a little above hip height.",
+    "Keep your hips level and still as the leg rises.",
+    "Lower it and alternate legs."
+  ],
+  "bodyweight_plank_shoulder_tap": [
+    "Start in a push-up position, feet a bit wider than usual.",
+    "Lift one hand and tap the opposite shoulder.",
+    "Keep your hips level; don't let them rock side to side.",
+    "Put the hand back down and alternate."
+  ],
+  "bodyweight_russian_twist": [
+    "Sit with your knees bent and lean back until your abs are working.",
+    "Keep your chest up and your hands together in front of you.",
+    "Turn your torso to one side, then the other, hands by each hip.",
+    "Lift your feet off the floor to make it harder."
+  ],
   "smith_bench_flat": [
     "Place the bench so the bar comes down on your lower chest.",
     "Squeeze your shoulder blades together and down, feet planted.",
