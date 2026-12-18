@@ -1,5 +1,23 @@
 # Verification — 2026-10-25
 
+## Release 1.5.20 / Build 43
+
+This release adds 58 bodyweight exercises to the catalog (#44), each with anatomy, a pt-BR name and four execution tips in each language. 57 have a two-frame figure in a new figure table, `BodyweightExpansionFigures.kt`. The fire hydrant has none, because neither the side nor the front view shows the sideways leg lift. The figure DSL gains ring, towel and overhead views. Search gains four English gym terms and eight pt-BR aliases. The standing hip flexor raise is filed under core, because the app has no hip-flexor group. The new exercises are added to the catalog with new ids only. Room schema 7, the backup format, the DataStore keys, the update store, `applicationId` and the signing key are unchanged from 1.5.19. `compat-reviewer` found the catalog change safe, including the hip flexor raise's move to core. A custom exercise with the same name as a new one appears twice in the library, each with its own history.
+
+The Windows workstation ran `build.ps1` end to end:
+- **Host tests:** 1,403 Android host tests across the four modules, 0 failures, with the 22 known Windows skips. `:app` (603) ran fresh. `:shared` (328), `:screens` (346) and `:designsystem` (126) reused passing results from runs on the same final content.
+- **Lint and builds:** lint, and the debug, release and androidTest builds.
+- **`prepare-release`:** it accepted `Mooscles-v1.5.20.apk`: versionCode 43, the trusted signer, 3,642,354 bytes, 7,916 more than 1.5.19.
+- **APK budget:** `tools/check-apk-budget.ps1` passed: 30,036 bytes over the base (limit 524,288), fonts 612,863 bytes compressed (limit 921,600), fonts and icons 891,912 bytes (limit 1,048,576).
+
+PR CI passed on the merged head of #44, including the release-script jobs on Linux and Windows. On an Android 15 emulator (`Medium_Phone`, API 35), `PilotSheetCaptureTest` captured the 57 new figures with their pt-BR names in both themes, and the owner approved the sheet.
+
+Not verified:
+- the 1.5.20 APK updating from Build 42 with the in-app updater, which needs the published release;
+- the instrumented suites other than the figure sheet capture;
+- the pt-BR detail screens of the new exercises on the emulator;
+- a real phone: release checks ran on the emulator and the host only, at the owner's request.
+
 ## Release 1.5.19 / Build 42
 
 This release adds 43 barbell exercises to the catalog (#42), each with anatomy, a pt-BR name, four execution tips in each language and a two-frame figure in a new figure table, `BarbellExpansionFigures.kt`. It also adds search aliases for six exercises the catalog already had and three pt-BR weightlifting terms. The new exercises are appended to the catalog with new ids only. Room schema 7, the backup format, the DataStore keys, the update store, `applicationId` and the signing key are unchanged from 1.5.18. `compat-reviewer` found the catalog change and the version bump safe. A custom exercise with the same name as a new one appears twice in the library, each with its own history. A backup made on 1.5.19 imports into 1.5.18 without loss, with the new exercises under their stored English names.
