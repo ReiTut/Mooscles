@@ -12,6 +12,7 @@ import com.mooscles.designsystem.tokens.MoosclesIllustration
 import com.mooscles.screens.exercise.exerciseMedia
 import com.mooscles.ui.ExerciseUi
 import kotlin.math.abs
+import kotlin.math.hypot
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
@@ -176,6 +177,28 @@ class ExerciseFiguresTest {
                 val at = FigureKinematics.solve(pose).joints.getValue(bar.at)
                 assertTrue(abs(at.x - rail.x) <= tolerance, "$id $frame: the bar at x ${at.x}, the rail at ${rail.x}")
                 assertTrue(at.y in rail.top..rail.bottom, "$id $frame: the bar at y ${at.y} is off the rail")
+            }
+        }
+    }
+
+    /**
+     * A stability ball rests under the heels and an ab wheel turns on the hands' axle; both roll on
+     * the floor. The ball sits [CONTACT_GAP] past its radius from the ankle, so the strokes just touch,
+     * as a foot touches the floor line; the wheel is centred on the hands. Each pad's bottom stroke
+     * meets the floor line's.
+     */
+    @Test
+    fun rollingPadsTouchTheFloorAndTheBody() {
+        val equipmentStroke = MoosclesIllustration().figureHeadStroke * BOX
+        for ((id, joint) in listOf("stability_ball_leg_curl" to FigureJoint.ANKLE_NEAR, "ab_wheel_rollout_kneeling" to FigureJoint.HAND_NEAR)) {
+            val frames = assertNotNull(ExerciseFigures.forExercise(ExerciseCatalog.ID_PREFIX + id), id)
+            for ((frame, pose) in listOf("start" to frames.start, "end" to frames.end)) {
+                val pad = pose.props.filterIsInstance<FigureProp.Pad>().single()
+                val at = FigureKinematics.solve(pose).joints.getValue(joint)
+                val distance = if (joint == FigureJoint.HAND_NEAR) 0f else pad.radius + CONTACT_GAP
+                assertEquals(distance, hypot(pad.x - at.x, pad.y - at.y), tolerance, "$id $frame: the pad from $joint")
+                val line = pose.props.filterIsInstance<FigureProp.Floor>().single()
+                assertEquals(line.y - equipmentStroke, pad.y + pad.radius, tolerance, "$id $frame: the pad's bottom on the floor line")
             }
         }
     }

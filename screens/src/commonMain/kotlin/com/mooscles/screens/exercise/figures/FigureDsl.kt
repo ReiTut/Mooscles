@@ -232,14 +232,14 @@ internal class PoseBuilder {
         pad(at, angle, distance, MEDICINE_BALL_RADIUS)
     }
 
-    /** A stability ball under [at] (the heels), resting on the joint from below. */
+    /** A stability ball under [at] (the heels), [CONTACT_GAP] past its radius so the strokes just touch. */
     fun stabilityBall(at: FigureJoint) {
-        pad(at, BELOW, STABILITY_BALL_RADIUS, STABILITY_BALL_RADIUS)
+        pad(at, BELOW, STABILITY_BALL_RADIUS + CONTACT_GAP, STABILITY_BALL_RADIUS)
     }
 
-    /** An ab wheel held at [at], rolling on the floor under the hands. */
+    /** An ab wheel centred on [at], the hands on its axle; the pose puts its rim on the floor. */
     fun abWheel(at: FigureJoint) {
-        pad(at, BELOW, AB_WHEEL_RADIUS, AB_WHEEL_RADIUS)
+        pad(at, 0f, 0f, AB_WHEEL_RADIUS)
     }
 
     /** A loose weight plate held at [at], smaller than a barbell's plates. */
