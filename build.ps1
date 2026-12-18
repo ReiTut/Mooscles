@@ -17,7 +17,7 @@ try {
     $releaseApk = Join-Path (Join-Path (Join-Path $buildOutputs 'apk') 'release') 'app-release.apk'
     if (($Tasks | Where-Object { $_ -match '(^|:)assembleRelease$' }) -and (Test-Path -LiteralPath $releaseApk -PathType Leaf)) {
         $releaseAssets = & (Join-Path (Join-Path $projectRoot 'tools') 'prepare-release.ps1') -ApkPath $releaseApk `
-            -OutputDirectory (Join-Path $buildOutputs 'release') -PreviousVersionCode 41
+            -OutputDirectory (Join-Path $buildOutputs 'release') -PreviousVersionCode 42
         Write-Output "Verified release APK: $($releaseAssets.ApkPath)"
         Write-Output "Update metadata: $($releaseAssets.MetadataPath)"
     }
