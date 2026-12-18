@@ -21,7 +21,9 @@ import com.mooscles.designsystem.illustration.FigureJoint.TOE_NEAR
  * hang on straps from an anchor above ([PoseBuilder.ring]); towels hang from the bar
  * ([PoseBuilder.towel]). Drawn from the front: the lateral bound, the Cossack squat, the curtsy lunge,
  * the dynamic side plank, the hanging windshield wiper and the Russian twist. The two lying windshield
- * wipers are seen from above, the only view that shows the legs swinging from side to side. The
+ * wipers are seen from above, the only view that shows the legs swinging from side to side: there
+ * is no overhead view, so they use [PoseBuilder.front] with the trunk turned flat (`trunk(-90f)`), which
+ * is what a body lying on its back looks like from above. The
  * muscle-ups start from a high pull rather than a dead hang, which would not fit in the box together
  * with the support on top. The fire hydrant has no figure (see [ExerciseFigures.NO_FIGURE]).
  */
