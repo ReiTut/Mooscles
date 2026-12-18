@@ -100,6 +100,12 @@ internal class PoseBuilder {
         frontView = true
     }
 
+    /**
+     * Draws a figure lying on its back from above (only with the trunk flat, `trunk(-90f)`): the same
+     * projection as [front], since a body seen from above while lying face up shows its front.
+     */
+    fun overhead() = front()
+
     /** Puts the hip at ([x], [y]). */
     fun hip(x: Float, y: Float) {
         hipX = x

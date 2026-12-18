@@ -21,9 +21,8 @@ import com.mooscles.designsystem.illustration.FigureJoint.TOE_NEAR
  * hang on straps from an anchor above ([PoseBuilder.ring]); towels hang from the bar
  * ([PoseBuilder.towel]). Drawn from the front: the lateral bound, the Cossack squat, the curtsy lunge,
  * the dynamic side plank, the hanging windshield wiper and the Russian twist. The two lying windshield
- * wipers are seen from above, the only view that shows the legs swinging from side to side: there
- * is no overhead view, so they use [PoseBuilder.front] with the trunk turned flat (`trunk(-90f)`), which
- * is what a body lying on its back looks like from above. The
+ * wipers are seen from above ([PoseBuilder.overhead]), the only view that shows the legs swinging
+ * from side to side. The
  * muscle-ups start from a high pull rather than a dead hang, which would not fit in the box together
  * with the support on top. The fire hydrant has no figure (see [ExerciseFigures.NO_FIGURE]).
  */
@@ -796,13 +795,13 @@ internal object BodyweightExpansionFigures {
             // Seen from above, on the back, arms out: both straight legs lowered to one side, then over to the other.
             start {
                 hip(54f, 50f); trunk(-90f)
-                front()
+                overhead()
                 nearArm(180f, 180f); farArm(0f, 0f)
                 legs(30f, 30f, 30f)
             }
             end {
                 hip(54f, 50f); trunk(-90f)
-                front()
+                overhead()
                 nearArm(180f, 180f); farArm(0f, 0f)
                 legs(150f, 150f, 150f)
             }
@@ -811,13 +810,13 @@ internal object BodyweightExpansionFigures {
             // Seen from above, on the back, arms out, knees bent: both knees lowered to one side, then over to the other.
             start {
                 hip(50f, 50f); trunk(-90f)
-                front()
+                overhead()
                 nearArm(180f, 180f); farArm(0f, 0f)
                 legs(28f, 92f, 92f)
             }
             end {
                 hip(50f, 50f); trunk(-90f)
-                front()
+                overhead()
                 nearArm(180f, 180f); farArm(0f, 0f)
                 legs(152f, 88f, 88f)
             }
