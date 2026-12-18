@@ -4,6 +4,7 @@ import com.mooscles.designsystem.illustration.FigureJoint.ANKLE_FAR
 import com.mooscles.designsystem.illustration.FigureJoint.ANKLE_NEAR
 import com.mooscles.designsystem.illustration.FigureJoint.ELBOW_FAR
 import com.mooscles.designsystem.illustration.FigureJoint.ELBOW_NEAR
+import com.mooscles.designsystem.illustration.FigureJoint.HAND_FAR
 import com.mooscles.designsystem.illustration.FigureJoint.HAND_NEAR
 import com.mooscles.designsystem.illustration.FigureJoint.HIP
 import com.mooscles.designsystem.illustration.FigureJoint.KNEE_FAR
@@ -1086,6 +1087,139 @@ internal object MachineFigures {
                 seat(35f, 74f, 20f)
                 bench(37f, 74f, 26f, 0f)
                 platform(HAND_NEAR, 10f, 75f)
+            }
+        }
+        figure("selectorized_triceps_overhead") {
+            // Seated against the pad, elbows up by the head and the handles behind it; then the elbows straighten to press the handles up.
+            start {
+                hip(30f, 69f); trunk(0f)
+                arms(18f, 205f)
+                legs(90f, 180f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                seat(20f, 74f, 18f)
+                bench(25f, 74f, 26f, 0f)
+                platform(HAND_NEAR, 8f, 90f)
+            }
+            end {
+                hip(30f, 69f); trunk(0f)
+                arms(8f, 4f)
+                legs(90f, 180f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                seat(20f, 74f, 18f)
+                bench(25f, 74f, 26f, 0f)
+                platform(HAND_NEAR, 8f, 90f)
+            }
+        }
+        figure("selectorized_leg_extension_one_leg") {
+            // Seated, one ankle under the pad, the other leg resting; then that knee straightened fully.
+            start {
+                hip(40f, 60f); trunk(0f)
+                arms(180f, 150f)
+                legs(90f, 180f, 100f)
+                seat(30f, 65f, 24f)
+                bench(35f, 65f, 24f, 0f)
+                pad(ANKLE_NEAR, 70f, 5.5f, 3f)
+            }
+            end {
+                hip(40f, 60f); trunk(0f)
+                arms(180f, 150f)
+                nearLeg(90f, 90f, 30f); farLeg(90f, 180f, 100f)
+                seat(30f, 65f, 24f)
+                bench(35f, 65f, 24f, 0f)
+                pad(ANKLE_NEAR, -20f, 5.5f, 3f)
+            }
+        }
+        figure("selectorized_leg_curl_seated_one_leg") {
+            // Seated with the thigh pad locked, one leg on the lower pad, nearly straight; then that heel curled down and back.
+            start {
+                hip(40f, 60f); trunk(0f)
+                arms(180f, 150f)
+                legs(90f, 95f, 10f)
+                seat(30f, 65f, 24f)
+                bench(35f, 65f, 24f, 0f)
+                pad(KNEE_NEAR, -20f, 6f, 3f)
+                pad(ANKLE_NEAR, 185f, 5.5f, 3f)
+            }
+            end {
+                hip(40f, 60f); trunk(0f)
+                arms(180f, 150f)
+                nearLeg(90f, 200f, 110f); farLeg(90f, 95f, 10f)
+                seat(30f, 65f, 24f)
+                bench(35f, 65f, 24f, 0f)
+                pad(KNEE_NEAR, -20f, 6f, 3f)
+                pad(ANKLE_NEAR, 290f, 5.5f, 3f)
+            }
+        }
+        figure("selectorized_leg_curl_lying_one_leg") {
+            // Face down, one ankle under the pad, legs long; then that heel curled toward the glutes, hips down.
+            start {
+                hip(46f, 60f); trunk(90f)
+                arms(100f, 150f)
+                legs(-90f, -90f, 180f)
+                bench(32f, 65f, 44f)
+                pad(ANKLE_NEAR, 20f, 5.5f, 3f)
+            }
+            end {
+                hip(46f, 60f); trunk(90f)
+                arms(100f, 150f)
+                nearLeg(-90f, 20f, -60f); farLeg(-90f, -90f, 180f)
+                bench(32f, 65f, 44f)
+                pad(ANKLE_NEAR, 130f, 5.5f, 3f)
+            }
+        }
+        figure("selectorized_glute_push_down") {
+            // Standing on one leg, hands on the handles, the other foot on the raised platform; then the platform pushed straight down by extending the hip.
+            start {
+                place(ANKLE_FAR, 40f, 85f); trunk(14f)
+                arms(147.6f, 86.9f)
+                nearLeg(100f, 180f, 90f); farLeg(180f, 180f, 90f)
+                floor(85f, ANKLE_FAR, TOE_FAR)
+                bar(58f, 44f, 14f)
+                platform(ANKLE_NEAR, 12f, 90f)
+            }
+            end {
+                place(ANKLE_FAR, 40f, 85f); trunk(14f)
+                arms(147.6f, 86.9f)
+                nearLeg(150f, 156f, 90f); farLeg(180f, 180f, 90f)
+                floor(85f, ANKLE_FAR, TOE_FAR)
+                bar(58f, 44f, 14f)
+                platform(ANKLE_NEAR, 12f, 90f)
+            }
+        }
+        figure("plate_leg_press_vertical") {
+            // On the back under the sled, knees bent toward the chest, feet under the platform; then the legs pressed straight up.
+            start {
+                place(HIP, 46f, 85f); trunk(-90f)
+                arms(90f, 90f)
+                legs(-40f, 50f, 90f)
+                floor(85f, SHOULDER, HIP, ELBOW_NEAR, ELBOW_FAR, HAND_NEAR, HAND_FAR)
+                platform(ANKLE_NEAR, 16f, 90f)
+            }
+            end {
+                place(HIP, 46f, 85f); trunk(-90f)
+                arms(90f, 90f)
+                legs(0f, 0f, 90f)
+                floor(85f, SHOULDER, HIP, ELBOW_NEAR, ELBOW_FAR, HAND_NEAR, HAND_FAR)
+                platform(ANKLE_NEAR, 16f, 90f)
+            }
+        }
+        figure("plate_leg_press_calf_raise") {
+            // In the 45° leg press with the legs straight, the balls of the feet on the platform: heels toward the body, then pushed through the toes.
+            start {
+                hip(40f, 72f); trunk(-55f, -40f)
+                arms(150f, 120f)
+                legs(21.2f, 35.1f, -75f)
+                seat(39.6f, 77.8f, 26f, -55f)
+                groundLine(86.3f)
+                platform(TOE_NEAR, 16f, -45f)
+            }
+            end {
+                hip(40f, 72f); trunk(-55f, -40f)
+                arms(150f, 120f)
+                legs(21.2f, 35.1f, -15f)
+                seat(39.6f, 77.8f, 26f, -55f)
+                groundLine(86.3f)
+                platform(TOE_NEAR, 16f, -45f)
             }
         }
     }

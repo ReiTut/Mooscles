@@ -180,6 +180,22 @@ internal val anatomyEntries: List<Pair<String, Anatomy>> = listOf(
     "dumbbell_wrist_curl_reverse" to Anatomy(of(FOREARMS), none),
     "dumbbell_side_bend" to Anatomy(of(ABDOMINALS), of(LOWER_BACK)),
     "dumbbell_crunch" to Anatomy(of(ABDOMINALS), none),
+    // Dumbbell, lot L3 of the catalog expansion (spec 2026-12-15)
+    "dumbbell_cuban_press" to Anatomy(of(SHOULDERS), of(MIDDLE_BACK, TRAPS, TRICEPS)),
+    "dumbbell_rear_delt_row" to Anatomy(of(SHOULDERS), of(TRAPS, MIDDLE_BACK, BICEPS)),
+    "dumbbell_raise_poliquin" to Anatomy(of(SHOULDERS), of(TRAPS)),
+    "dumbbell_internal_rotation_horizontal" to Anatomy(of(SHOULDERS), of(CHEST)),
+    "dumbbell_external_rotation_horizontal" to Anatomy(of(SHOULDERS), of(MIDDLE_BACK)),
+    "dumbbell_internal_rotation_lying" to Anatomy(of(SHOULDERS), of(CHEST)),
+    "dumbbell_external_rotation_lying" to Anatomy(of(SHOULDERS), of(MIDDLE_BACK)),
+    "dumbbell_devils_press" to Anatomy(of(SHOULDERS, GLUTES, HAMSTRINGS), of(CHEST, TRICEPS, QUADRICEPS, ABDOMINALS)),
+    "dumbbell_tate_press" to Anatomy(of(TRICEPS), none),
+    "dumbbell_deadlift" to Anatomy(of(LOWER_BACK, GLUTES, HAMSTRINGS), of(QUADRICEPS, TRAPS, FOREARMS)),
+    "dumbbell_squat" to Anatomy(of(QUADRICEPS), of(GLUTES, ADDUCTORS, FOREARMS)),
+    "dumbbell_squat_sumo" to Anatomy(of(QUADRICEPS, ADDUCTORS), of(GLUTES, HAMSTRINGS)),
+    "dumbbell_death_march" to Anatomy(of(GLUTES, HAMSTRINGS), of(LOWER_BACK, FOREARMS)),
+    "dumbbell_frog_pump" to Anatomy(of(GLUTES), of(ADDUCTORS)),
+    "dumbbell_dead_bug" to Anatomy(of(ABDOMINALS), of(SHOULDERS)),
 
     // Kettlebell
     "kettlebell_squat_goblet" to Anatomy(of(QUADRICEPS), of(GLUTES, ADDUCTORS, ABDOMINALS)),
@@ -204,6 +220,11 @@ internal val anatomyEntries: List<Pair<String, Anatomy>> = listOf(
     "kettlebell_windmill" to Anatomy(of(ABDOMINALS), of(SHOULDERS, GLUTES, HAMSTRINGS)),
     "kettlebell_curl" to Anatomy(of(BICEPS), of(FOREARMS)),
     "kettlebell_triceps_overhead" to Anatomy(of(TRICEPS), none),
+    // Kettlebell, lot L3 of the catalog expansion (spec 2026-12-15)
+    "kettlebell_press_seated" to Anatomy(of(SHOULDERS), of(TRICEPS, ABDOMINALS)),
+    "kettlebell_clean_jerk" to Anatomy(of(SHOULDERS, GLUTES, HAMSTRINGS), of(QUADRICEPS, TRICEPS, LOWER_BACK, TRAPS)),
+    "kettlebell_thruster_double" to Anatomy(of(QUADRICEPS, SHOULDERS, GLUTES), of(TRICEPS, ABDOMINALS)),
+    "kettlebell_plank_pull_through" to Anatomy(of(ABDOMINALS), of(SHOULDERS, GLUTES)),
 
     // Cable
     "cable_chest_fly_mid" to Anatomy(of(CHEST), of(SHOULDERS)),
@@ -252,6 +273,15 @@ internal val anatomyEntries: List<Pair<String, Anatomy>> = listOf(
     "cable_woodchop_high_low" to Anatomy(of(ABDOMINALS), of(SHOULDERS)),
     "cable_woodchop_low_high" to Anatomy(of(ABDOMINALS), of(SHOULDERS)),
     "cable_pallof_press" to Anatomy(of(ABDOMINALS), none),
+    // Cable, lot L3 of the catalog expansion (spec 2026-12-15)
+    "cable_chest_fly_seated" to Anatomy(of(CHEST), of(SHOULDERS)),
+    "cable_front_raise_two_hand" to Anatomy(of(SHOULDERS), of(CHEST, TRAPS)),
+    "cable_rear_delt_row" to Anatomy(of(SHOULDERS), of(TRAPS, MIDDLE_BACK, BICEPS)),
+    "cable_internal_rotation" to Anatomy(of(SHOULDERS), of(CHEST)),
+    "cable_curl_lying_bench" to Anatomy(of(BICEPS), of(FOREARMS)),
+    "cable_curl_lying_floor" to Anatomy(of(BICEPS), of(FOREARMS)),
+    "cable_leg_extension_standing" to Anatomy(of(QUADRICEPS), none),
+    "cable_woodchop_horizontal" to Anatomy(of(ABDOMINALS), of(SHOULDERS)),
 
     // Bodyweight
     "bodyweight_push_up" to Anatomy(of(CHEST), of(TRICEPS, SHOULDERS, ABDOMINALS)),
@@ -376,6 +406,13 @@ internal val anatomyEntries: List<Pair<String, Anatomy>> = listOf(
     "smith_deadlift_romanian" to Anatomy(of(HAMSTRINGS, GLUTES), of(LOWER_BACK)),
     "smith_hip_thrust" to Anatomy(of(GLUTES), of(HAMSTRINGS)),
     "smith_calf_raise" to Anatomy(of(CALVES), none),
+    // Smith machine, lot L3 of the catalog expansion (spec 2026-12-15)
+    "smith_bench_reverse_grip" to Anatomy(of(CHEST), of(TRICEPS, SHOULDERS)),
+    "smith_landmine_press" to Anatomy(of(SHOULDERS), of(CHEST, TRICEPS, ABDOMINALS)),
+    "smith_skull_crusher" to Anatomy(of(TRICEPS), none),
+    "smith_bulgarian_split_squat" to Anatomy(of(QUADRICEPS), of(GLUTES, ADDUCTORS, HAMSTRINGS)),
+    "smith_deadlift" to Anatomy(of(LOWER_BACK, GLUTES, HAMSTRINGS), of(QUADRICEPS, TRAPS, FOREARMS)),
+    "smith_row_one_arm" to Anatomy(of(LATS, MIDDLE_BACK), of(TRAPS, BICEPS, SHOULDERS)),
 
     // Selectorized machine
     "selectorized_chest_press" to Anatomy(of(CHEST), of(TRICEPS, SHOULDERS)),
@@ -406,6 +443,12 @@ internal val anatomyEntries: List<Pair<String, Anatomy>> = listOf(
     "selectorized_abdominal_crunch" to Anatomy(of(ABDOMINALS), none),
     "selectorized_back_extension" to Anatomy(of(LOWER_BACK), of(GLUTES, HAMSTRINGS)),
     "selectorized_torso_rotation" to Anatomy(of(ABDOMINALS), none),
+    // Selectorized machine, lot L3 of the catalog expansion (spec 2026-12-15)
+    "selectorized_triceps_overhead" to Anatomy(of(TRICEPS), none),
+    "selectorized_leg_extension_one_leg" to Anatomy(of(QUADRICEPS), none),
+    "selectorized_leg_curl_seated_one_leg" to Anatomy(of(HAMSTRINGS), of(CALVES)),
+    "selectorized_leg_curl_lying_one_leg" to Anatomy(of(HAMSTRINGS), of(CALVES)),
+    "selectorized_glute_push_down" to Anatomy(of(GLUTES), of(HAMSTRINGS, ADDUCTORS)),
 
     // Plate-loaded machine
     "plate_chest_press" to Anatomy(of(CHEST), of(TRICEPS, SHOULDERS)),
@@ -433,9 +476,25 @@ internal val anatomyEntries: List<Pair<String, Anatomy>> = listOf(
     "plate_calf_raise_standing" to Anatomy(of(CALVES), none),
     "plate_biceps_curl" to Anatomy(of(BICEPS), of(FOREARMS)),
     "plate_triceps_dip" to Anatomy(of(TRICEPS), of(CHEST, SHOULDERS)),
+    // Plate-loaded machine, lot L3 of the catalog expansion (spec 2026-12-15)
+    "plate_leg_press_vertical" to Anatomy(of(QUADRICEPS), of(GLUTES, ADDUCTORS, HAMSTRINGS)),
+    "plate_leg_press_calf_raise" to Anatomy(of(CALVES), none),
 
     // Other
-    "trap_bar_deadlift" to Anatomy(of(QUADRICEPS, GLUTES), of(HAMSTRINGS, LOWER_BACK, TRAPS, FOREARMS))
+    "trap_bar_deadlift" to Anatomy(of(QUADRICEPS, GLUTES), of(HAMSTRINGS, LOWER_BACK, TRAPS, FOREARMS)),
+    // Other, lot L3 of the catalog expansion (spec 2026-12-15)
+    "trap_bar_deadlift_high_handle" to Anatomy(of(QUADRICEPS, GLUTES), of(HAMSTRINGS, LOWER_BACK, TRAPS, FOREARMS)),
+    "safety_bar_squat" to Anatomy(of(QUADRICEPS, GLUTES), of(ADDUCTORS, LOWER_BACK, TRAPS)),
+    "fat_bar_deadlift" to Anatomy(of(LOWER_BACK, GLUTES, HAMSTRINGS), of(FOREARMS, QUADRICEPS, TRAPS)),
+    "reverse_hyperextension" to Anatomy(of(GLUTES, HAMSTRINGS), of(LOWER_BACK)),
+    "stability_ball_leg_curl" to Anatomy(of(HAMSTRINGS), of(GLUTES, CALVES, ABDOMINALS)),
+    "ab_wheel_rollout_kneeling" to Anatomy(of(ABDOMINALS), of(LATS, SHOULDERS)),
+    "medicine_ball_chest_pass" to Anatomy(of(CHEST), of(TRICEPS, SHOULDERS)),
+    "medicine_ball_slam" to Anatomy(of(LATS, ABDOMINALS, SHOULDERS), of(TRICEPS, GLUTES, HAMSTRINGS)),
+    "weight_plate_front_raise" to Anatomy(of(SHOULDERS), of(CHEST, TRAPS)),
+    "weight_plate_wrist_curl" to Anatomy(of(FOREARMS), none),
+    "hand_gripper" to Anatomy(of(FOREARMS), none),
+    "wrist_roller" to Anatomy(of(FOREARMS), of(SHOULDERS))
 )
 
 internal val anatomyTable: Map<String, Anatomy> = anatomyEntries.toMap()

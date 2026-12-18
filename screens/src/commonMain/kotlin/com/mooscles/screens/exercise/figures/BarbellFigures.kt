@@ -12,8 +12,8 @@ import com.mooscles.designsystem.illustration.FigureJoint.TOE_FAR
 import com.mooscles.designsystem.illustration.FigureJoint.TOE_NEAR
 
 /**
- * Barbell exercises, the EZ bar included, and the trap-bar deadlift (spec D4: it comes with the
- * barbell lot). Poses drawn by hand, in the catalog's order; see [FigureFrames]. A landmine's bar is
+ * Barbell exercises, the EZ bar included, and the two trap-bar deadlifts (spec D4: they come with the
+ * barbell lot; the high-handle one with the catalog expansion's lot L3). Poses drawn by hand, in the catalog's order; see [FigureFrames]. A landmine's bar is
  * drawn with `cable`: a line from its pivot on the floor (the ring) to the hands.
  */
 internal object BarbellFigures {
@@ -893,6 +893,23 @@ internal object BarbellFigures {
                 place(ANKLE_NEAR, 44f, 85f); trunk(48f, 58f)
                 arms(180f, 180f)
                 legs(106.8f, 191.6f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                barbell(HAND_NEAR)
+            }
+            end {
+                place(ANKLE_NEAR, 44f, 85f); trunk(0f)
+                arms(180f, 180f)
+                legs(180f, 180f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                barbell(HAND_NEAR)
+            }
+        }
+        figure("trap_bar_deadlift_high_handle") {
+            // Inside the bar on the raised handles: hips back less far than with the low handles, back flat; then standing tall.
+            start {
+                place(ANKLE_NEAR, 44f, 85f); trunk(38f, 48f)
+                arms(180f, 180f)
+                legs(126f, 188f, 90f)
                 floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
                 barbell(HAND_NEAR)
             }

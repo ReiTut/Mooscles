@@ -4,6 +4,8 @@ import com.mooscles.designsystem.illustration.FigureJoint.ANKLE_FAR
 import com.mooscles.designsystem.illustration.FigureJoint.ANKLE_NEAR
 import com.mooscles.designsystem.illustration.FigureJoint.HAND_NEAR
 import com.mooscles.designsystem.illustration.FigureJoint.HIP
+import com.mooscles.designsystem.illustration.FigureJoint.KNEE_FAR
+import com.mooscles.designsystem.illustration.FigureJoint.KNEE_NEAR
 import com.mooscles.designsystem.illustration.FigureJoint.TOE_FAR
 import com.mooscles.designsystem.illustration.FigureJoint.TOE_NEAR
 
@@ -317,6 +319,126 @@ internal object SmithFigures {
                 box(49f, 83f, 16f, 7f)
                 groundLine(90f)
                 rail(47.5f, 6f, 90f)
+                barbell(HAND_NEAR)
+            }
+        }
+        figure("smith_bench_reverse_grip") {
+            // On a flat bench under the bar, an underhand grip: arms straight over the lower chest, then the bar lowered to it, elbows tucked.
+            start {
+                hip(46f, 69f); trunk(-90f)
+                arms(12.1f, 29.9f)
+                legs(95f, 204f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                bench(14f, 74f, 38f)
+                rail(36f, 6f, 90f)
+                barbell(HAND_NEAR)
+            }
+            end {
+                hip(46f, 69f); trunk(-90f)
+                arms(122.5f, -4.9f)
+                legs(95f, 204f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                bench(14f, 74f, 38f)
+                rail(36f, 6f, 90f)
+                barbell(HAND_NEAR)
+            }
+        }
+        figure("smith_landmine_press") {
+            // Tall kneeling facing the machine, both hands on the bar in front of the shoulders; then pressed up until the arms are nearly straight.
+            start {
+                place(KNEE_NEAR, 40f, 85f); trunk(6f)
+                arms(136.9f, 8.1f)
+                legs(180f, 270f, 270f)
+                floor(85f, KNEE_NEAR, KNEE_FAR, ANKLE_NEAR, ANKLE_FAR, TOE_NEAR, TOE_FAR)
+                rail(52f, 6f, 90f)
+                barbell(HAND_NEAR)
+            }
+            end {
+                place(KNEE_NEAR, 40f, 85f); trunk(6f)
+                arms(23.5f, 23.4f)
+                legs(180f, 270f, 270f)
+                floor(85f, KNEE_NEAR, KNEE_FAR, ANKLE_NEAR, ANKLE_FAR, TOE_NEAR, TOE_FAR)
+                rail(52f, 6f, 90f)
+                barbell(HAND_NEAR)
+            }
+        }
+        figure("smith_skull_crusher") {
+            // On a flat bench, arms straight up over the forehead; then the elbows bend and the bar comes down just above the forehead.
+            start {
+                hip(46f, 69f); trunk(-90f)
+                arms(8.1f, -21.2f)
+                legs(95f, 204f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                bench(14f, 74f, 38f)
+                rail(24f, 6f, 90f)
+                barbell(HAND_NEAR)
+            }
+            end {
+                hip(46f, 69f); trunk(-90f)
+                arms(52.2f, -73.7f)
+                legs(95f, 204f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                bench(14f, 74f, 38f)
+                rail(24f, 6f, 90f)
+                barbell(HAND_NEAR)
+            }
+        }
+        figure("smith_bulgarian_split_squat") {
+            // The bar on the upper back, the top of the rear foot on a bench behind: tall, then lowered straight down until the front thigh is about level.
+            start {
+                hip(54f, 56f); trunk(0f)
+                arms(242.8f, 48.1f)
+                nearLeg(146.3f, 168.8f, 90f); farLeg(-128.5f, -104.6f, 270f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR)
+                bench(12f, 74f, 24f)
+                rail(53f, 6f, 90f)
+                barbell(HAND_NEAR)
+            }
+            end {
+                hip(54f, 68f); trunk(0f)
+                arms(242.8f, 48.1f)
+                nearLeg(95.3f, -165.8f, 90f); farLeg(-122.8f, -65.4f, 270f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR)
+                bench(12f, 74f, 24f)
+                rail(53f, 6f, 90f)
+                barbell(HAND_NEAR)
+            }
+        }
+        figure("smith_deadlift") {
+            // Hips back, the bar low over the middle of the feet, back flat; then standing tall with the bar at the thighs.
+            start {
+                place(ANKLE_NEAR, 44f, 85f); trunk(56f, 65f)
+                arms(180f, 180f)
+                legs(114.6f, 192f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                rail(48.5f, 6f, 90f)
+                barbell(HAND_NEAR)
+            }
+            end {
+                place(ANKLE_NEAR, 44f, 85f); trunk(0f)
+                arms(169.8f, 169.8f)
+                legs(180f, 180f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                rail(48.5f, 6f, 90f)
+                barbell(HAND_NEAR)
+            }
+        }
+        figure("smith_row_one_arm") {
+            // Hinged forward beside the bar, one hand on the knee, the other arm hanging on the bar; then the bar rowed toward the hip.
+            start {
+                place(ANKLE_NEAR, 52f, 85f); trunk(62f, 70f)
+                nearArm(196.7f, 196.7f); farArm(-130.8f, 174.2f)
+                legs(150f, 185f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                rail(55f, 6f, 90f)
+                barbell(HAND_NEAR)
+            }
+            end {
+                place(ANKLE_NEAR, 52f, 85f); trunk(62f, 70f)
+                nearArm(-78.2f, 159.4f); farArm(-130.8f, 174.2f)
+                legs(150f, 185f, 90f)
+                floor(85f, ANKLE_NEAR, TOE_NEAR, ANKLE_FAR, TOE_FAR)
+                rail(55f, 6f, 90f)
                 barbell(HAND_NEAR)
             }
         }

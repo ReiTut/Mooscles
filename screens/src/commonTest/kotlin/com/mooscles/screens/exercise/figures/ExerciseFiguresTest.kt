@@ -69,22 +69,23 @@ class ExerciseFiguresTest {
     }
 
     /**
-     * The barbell lot (spec D4): every barbell entry of the catalog, EZ bar included, and the trap-bar
-     * deadlift, across the barbell table and the catalog expansion's (spec 2026-12-15, lot L1).
+     * The barbell lot (spec D4): every barbell entry of the catalog, EZ bar included, and the two trap-bar
+     * deadlifts, across the barbell table and the catalog expansion's (spec 2026-12-15, lot L1).
      */
     @Test
     fun barbellFamilyIsComplete() = familyIsComplete(
         "barbell",
         ExerciseCatalog.exercises.filter { it.equipment == Equipment.BARBELL }.map { it.id.removePrefix(ExerciseCatalog.ID_PREFIX) } +
-            "trap_bar_deadlift",
+            listOf("trap_bar_deadlift", "trap_bar_deadlift_high_handle"),
         tables = listOf("barbell", "barbell_expansion"),
     )
 
-    /** The dumbbell lot (spec D4): every dumbbell entry of the catalog. */
+    /** The dumbbell lot (spec D4): every dumbbell entry of the catalog, across the dumbbell table and the catalog expansion's (lot L3). */
     @Test
     fun dumbbellFamilyIsComplete() = familyIsComplete(
         "dumbbell",
         ExerciseCatalog.exercises.filter { it.equipment == Equipment.DUMBBELL }.map { it.id.removePrefix(ExerciseCatalog.ID_PREFIX) },
+        tables = listOf("dumbbell", "dumbbell_expansion"),
     )
 
     /** The cable lot (spec D4): every cable entry of the catalog. */
@@ -126,6 +127,14 @@ class ExerciseFiguresTest {
     fun smithFamilyIsComplete() = familyIsComplete(
         "smith",
         ExerciseCatalog.exercises.filter { it.equipment == Equipment.SMITH_MACHINE }.map { it.id.removePrefix(ExerciseCatalog.ID_PREFIX) },
+    )
+
+    /** The catalog's "other" equipment (catalog expansion, lot L3): every entry but the two trap-bar deadlifts, which are barbell figures. */
+    @Test
+    fun otherFamilyIsComplete() = familyIsComplete(
+        "other",
+        ExerciseCatalog.exercises.filter { it.equipment == Equipment.OTHER }.map { it.id.removePrefix(ExerciseCatalog.ID_PREFIX) } -
+            setOf("trap_bar_deadlift", "trap_bar_deadlift_high_handle"),
     )
 
     /**
@@ -306,7 +315,10 @@ class ExerciseFiguresTest {
     @Test
     fun noFamilyTableIsTooLarge() {
         assertEquals(
-            setOf("barbell", "barbell_expansion", "dumbbell", "cable", "bodyweight", "bodyweight_expansion", "machine", "kettlebell", "smith"),
+            setOf(
+                "barbell", "barbell_expansion", "dumbbell", "dumbbell_expansion", "cable", "bodyweight", "bodyweight_expansion",
+                "machine", "kettlebell", "smith", "other",
+            ),
             ExerciseFigures.families.keys,
         )
         for ((family, table) in ExerciseFigures.families) {
