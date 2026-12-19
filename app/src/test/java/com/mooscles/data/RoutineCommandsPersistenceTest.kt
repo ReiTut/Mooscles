@@ -53,9 +53,13 @@ class RoutineCommandsPersistenceTest {
     }
 
     private suspend fun record(planned: RoutineSet, weightKg: Double, reps: Int) {
+        val following = repo.snapshot().routineSets.single { it.id == planned.id }.inheritPr
         val (workout, set) = startFor(planned)
         repo.updateSet(set.copy(reps = reps, weightKg = weightKg, completed = true))
         assertTrue(repo.finishWorkout(workout, now = clock))
+        // 2026-12-19 (save workout changes, D8): the finish wrote the set as a typed target. These tests need a row
+        // that follows the record, so one that did is put back as the editor's "Follow the record" does.
+        if (following) repo.inheritRoutineSet(planned.id)
     }
 
     private suspend fun rows(entryId: String): List<RoutineSet> = repo.snapshot().plannedSets(entryId)

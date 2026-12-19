@@ -35,6 +35,7 @@ import com.mooscles.screens.routines.TrainRoute
 import com.mooscles.screens.shell.AppShellBottom
 import com.mooscles.screens.shell.ShellTabs
 import com.mooscles.screens.summary.WorkoutSummaryScreen
+import com.mooscles.screens.summary.changedRoutine
 import com.mooscles.screens.workout.ActiveWorkoutRoute
 import com.mooscles.screens.workout.ActiveWorkoutScreenState
 import com.mooscles.screens.workout.ScreenErrorToast
@@ -522,7 +523,10 @@ private fun WorkoutRoute(
 private fun SummaryRoute(workout: WorkoutUi, state: UiState, actions: MoosclesActions, onDone: () -> Unit, onDetails: () -> Unit) {
     var share by rememberSaveable(workout.id) { mutableStateOf(false) }
     Box(Modifier.fillMaxSize()) {
-        WorkoutSummaryScreen(workout, state.history, state.preferences.pounds, onDone = onDone, onShare = { share = true }, onDetails = onDetails)
+        WorkoutSummaryScreen(workout, state.history, state.preferences.pounds, onDone = onDone, onShare = { share = true }, onDetails = onDetails,
+            changedRoutineName = changedRoutine(workout, state.routines)?.name,
+            routineSaveFailures = state.subjectFailures[workout.id] ?: 0,
+            onSaveToRoutine = { actions.saveWorkoutToRoutine(workout.id) })
         ScreenErrorToast(state.errorCode, actions, Modifier.fillMaxSize())
     }
     if (share) WorkoutSharePreview(workout.id, state.preferences.pounds, onDismiss = { share = false })

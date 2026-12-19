@@ -793,8 +793,71 @@ class WorkoutRepository(private val db: WorkoutDatabase) {
         dataRequire(sets.any { it.completed }, DataError.NO_COMPLETED_SET) { "Complete at least one set before finishing." }
         sets.forEach(EditRules::workoutSet)
         dao.updateWorkout(workout.copy(status = WorkoutStatus.FINISHED, endedAt = now.coerceAtLeast(workout.startedAt)))
+        writeCompletedSetsToRoutine(workout)
         synchronizeRoutineTargets()
         true
+    }
+
+    /**
+     * Spec D8 (2026-12-19): what was done wins. Each valid completed set of [workout] becomes the target of the planned
+     * row it came from, which stops following the record so the record sync cannot put the best-ever set back; a
+     * completed set added in the workout is appended to its plan. Rows not completed stay. Only plans of the
+     * workout's routine that still hold the same exercise are touched; nothing here can fail the finish.
+     */
+    private suspend fun writeCompletedSetsToRoutine(workout: Workout) {
+        val routineId = workout.sourceRoutineId ?: return
+        for (entry in dao.workoutItems(workout.id)) {
+            // A load in another convention is another weight, and an assisted load never becomes a regular one or
+            // the reverse (the same rules as the records and RoutineStartValues).
+            if (dao.exercise(entry.exerciseId)?.convention != entry.convention) continue
+            val assisted = entry.convention == LoadConvention.ASSISTANCE
+            val sets = dao.exerciseSets(entry.id)
+            val completed = sets.filter { WorkoutCalculations.validCompleted(it) && it.assistance == assisted }
+            if (completed.isEmpty()) continue
+            val linked = sets.mapNotNull { set -> set.sourceRoutineSetId?.let { dao.routineSet(it) } }
+            val plan = linked.firstOrNull()?.let { dao.routineExercise(it.routineExerciseId) } ?: continue
+            if (plan.routineId != routineId || plan.exerciseId != entry.exerciseId) continue
+            val rows = dao.plannedSets(plan.id).associateBy { it.id }
+            var next = (rows.values.maxOfOrNull { it.position } ?: -1) + 1
+            var count = rows.size
+            for (set in completed) {
+                val reps = set.reps.coerceAtMost(9999)
+                val load = set.weightKg.coerceAtMost(100000.0).takeUnless { it == 0.0 }
+                val source = set.sourceRoutineSetId
+                if (source != null) {
+                    // A planned row deleted or moved to another plan since the start stays as the editor left it.
+                    val row = rows[source] ?: continue
+                    dao.updateRoutineSet(row.copy(targetReps = reps, targetWeightKg = load, warmup = set.warmup, inheritPr = false))
+                } else if (count < EditRules.MAX_ROUTINE_SETS) {
+                    dao.insertRoutineSet(RoutineSet(routineExerciseId = plan.id, position = next++, targetReps = reps,
+                        targetWeightKg = load, inheritPr = false, warmup = set.warmup))
+                    count++
+                }
+            }
+            mirrorPlan(plan.id)
+        }
+    }
+
+    /**
+     * Spec D4: the routine [workoutId] came from takes the finished workout's exercise list and order. Each exercise
+     * reuses the first unused plan of the same exercise (its sets, targets and rest stay), a new one is added as
+     * [addRoutineExercise] adds it, and a plan left unused is deleted with its planned sets. History is untouched.
+     */
+    suspend fun applyWorkoutExercisesToRoutine(workoutId: String) = db.writeTransaction {
+        val workout = dataRequireNotNull(dao.workout(workoutId), DataError.WORKOUT_NOT_FOUND) { "Workout not found." }
+        dataRequire(workout.status == WorkoutStatus.FINISHED, DataError.INVALID_VALUE) { "Only saved workouts can be applied." }
+        val routine = dataRequireNotNull(workout.sourceRoutineId?.let { dao.routine(it) }, DataError.ROUTINE_NOT_FOUND) { "Routine not found." }
+        val unused = dao.routineItems(routine.id).toMutableList()
+        val order = dao.workoutItems(workoutId).map { entry ->
+            val reused = unused.firstOrNull { it.exerciseId == entry.exerciseId }
+            if (reused != null) reused.id.also { unused.remove(reused) } else addRoutineExercise(routine.id, entry.exerciseId)
+        }
+        unused.forEach { dao.deleteRoutineExercise(it.id) }
+        val plans = dao.routineItems(routine.id).associateBy { it.id }
+        order.forEachIndexed { index, id ->
+            val plan = plans.getValue(id)
+            if (plan.position != index) dao.updateRoutineExercise(plan.copy(position = index))
+        }
     }
 
     suspend fun discardWorkout(id: String) = db.writeTransaction {

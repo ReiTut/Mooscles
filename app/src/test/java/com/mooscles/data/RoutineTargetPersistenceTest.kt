@@ -82,7 +82,8 @@ class RoutineTargetPersistenceTest {
         assertFalse(repo.finishWorkout(workout))
     }
 
-    @Test fun winningWeightAndRepsAreOneRealSetIncludingRepetitionImprovementAtTopWeight() = runBlocking {
+    // 2026-12-19 (save workout changes, D8): what was done wins, so a lighter session is the new target too.
+    @Test fun eachFinishWritesTheSetsDoneEvenBelowTheRecord() = runBlocking {
         val plan = plan(movement())
         finish(plan, 20.0 to 25, 18.0 to 30)
         finish(plan, 22.0 to 6, 18.0 to 40)
@@ -90,7 +91,7 @@ class RoutineTargetPersistenceTest {
         finish(plan, 22.0 to 9, 24.0 to 5)
         assertEquals(listOf(22.0 to 9, 24.0 to 5), targets(plan))
         finish(plan, 20.0 to 50, 22.0 to 20)
-        assertEquals(listOf(22.0 to 9, 24.0 to 5), targets(plan))
+        assertEquals(listOf(20.0 to 50, 22.0 to 20), targets(plan))
     }
 
     @Test fun bodyweightRecordsUpdateEachSetWithNullTargetAndZeroBlankWorkoutLoads() = runBlocking {
@@ -207,10 +208,11 @@ class RoutineTargetPersistenceTest {
         assertEquals(15, workoutSets(first).first().reps)
     }
 
-    @Test fun warmupsUnfinishedAssistanceAndDiscardedWorkoutsCannotUpdatePlans() = runBlocking {
+    // 2026-12-19 (D8): a completed warm-up now writes its row (and its warm-up flag); unfinished sets, an assisted
+    // load on a regular exercise and discarded workouts still cannot. An assisted exercise keeps its assistance load.
+    @Test fun unfinishedMismatchedAssistanceAndDiscardedWorkoutsCannotUpdatePlans() = runBlocking {
         val plan = plan(movement(), sets = 4)
         finish(plan, 20.0 to 7, 18.0 to 10, 16.0 to 12, 14.0 to 10)
-        val before = targets(plan)
         val workout = start(plan)
         val sets = workoutSets(workout)
         repo.updateSet(sets[0].copy(weightKg = 100.0, reps = 12, completed = true, warmup = true))
@@ -218,17 +220,19 @@ class RoutineTargetPersistenceTest {
         repo.updateSet(sets[2].copy(weightKg = 120.0, reps = 12, completed = true, assistance = true))
         complete(sets[3], 13.0, 12)
         repo.finishWorkout(workout)
-        assertEquals(before, targets(plan))
+        val after = listOf(100.0 to 12, 18.0 to 10, 16.0 to 12, 13.0 to 12)
+        assertEquals(after, targets(plan))
+        assertEquals(listOf(true, false, false, false), repo.snapshot().plannedSets(plan.id).map { it.warmup })
 
         val discarded = start(plan)
         complete(workoutSets(discarded).first(), 200.0, 12)
         repo.discardWorkout(discarded)
         repo.initialize()
-        assertEquals(before, targets(plan))
+        assertEquals(after, targets(plan))
 
         val assisted = plan(movement(LoadConvention.ASSISTANCE))
         finish(assisted, 60.0 to 20)
-        assertEquals(listOf(null to 0, null to 0), targets(assisted))
+        assertEquals(listOf(60.0 to 20, null to 0), targets(assisted))
     }
 
     @Test fun machineCableAndDumbbellVariationIdsNeverShareTargets() = runBlocking {
@@ -242,16 +246,19 @@ class RoutineTargetPersistenceTest {
         assertEquals(listOf(18.0 to 7, 13.0 to 12), targets(plans[2]))
     }
 
-    @Test fun customTargetsSurviveRepeatedInitializationAndNewerQualifyingRecords() = runBlocking {
+    // 2026-12-19 (D8): a typed target survives initialization and a finish that does not complete its set, but a
+    // completed set writes it, as it does every other row.
+    @Test fun typedTargetsSurviveInitializationUntilTheirSetIsCompleted() = runBlocking {
         val plan = plan(movement())
         finish(plan, 22.0 to 6, 18.0 to 10)
         val custom = repo.snapshot().plannedSets(plan.id).last()
         repo.updateRoutineSet(custom.id, 5, 17.0)
         repeat(2) { repo.initialize() }
-        finish(plan, 20.0 to 40, 22.0 to 6)
         assertEquals(listOf(22.0 to 6, 17.0 to 5), targets(plan))
+        finish(plan, 20.0 to 40)
+        assertEquals(listOf(20.0 to 40, 17.0 to 5), targets(plan))
         finish(plan, 22.0 to 7, 22.0 to 8)
-        assertEquals(listOf(22.0 to 7, 17.0 to 5), targets(plan))
+        assertEquals(listOf(22.0 to 7, 22.0 to 8), targets(plan))
         assertFalse(repo.snapshot().plannedSets(plan.id).last().inheritPr)
     }
 
@@ -412,9 +419,10 @@ class RoutineTargetPersistenceTest {
         complete(added, 100.0, 6)
         complete(repeatedRows.first(), 25.0, 20)
         assertTrue(repo.finishWorkout(workout))
+        // 2026-12-19 (D8): the set from the deleted originals[0] stays deleted; the set added in the workout is appended.
         val rows = repo.snapshot().plannedSets(first.id)
-        assertEquals(listOf(originals[2].id, originals[1].id, newPlanId), rows.map { it.id })
-        assertEquals(listOf(42.0 to 7, null to 0, null to 0), targets(first))
+        assertEquals(listOf(originals[2].id, originals[1].id, newPlanId), rows.take(3).map { it.id })
+        assertEquals(listOf(42.0 to 7, null to 0, null to 0, 100.0 to 6), targets(first))
         assertEquals(listOf(25.0 to 20, null to 0),
             repo.snapshot().plannedSets(repeat).map { it.targetWeightKg to it.targetReps })
     }
@@ -447,8 +455,8 @@ class RoutineTargetPersistenceTest {
         complete(workoutSets(quick).first(), 100.0, 11)
         assertTrue(repo.finishWorkout(quick, now = clock))
         finish(plan, 120.0 to 7, 100.0 to 9)
-        // Manual prescriptions are not rewritten by finishing; only the new workout's values change.
-        assertEquals(listOf(100.0 to 10, 100.0 to 9), targets(plan))
+        // 2026-12-19 (D8): finishing writes what was done into the typed rows too.
+        assertEquals(listOf(120.0 to 7, 100.0 to 9), targets(plan))
 
         val abandoned = start(plan)
         assertEquals(listOf(120.0 to 7, 100.0 to 9), workoutSets(abandoned).map { it.weightKg to it.reps })
@@ -459,24 +467,25 @@ class RoutineTargetPersistenceTest {
         assertEquals(listOf(120.0 to 7, 100.0 to 9), next.map { it.weightKg to it.reps })
         assertEquals(repo.snapshot().plannedSets(plan.id).map { it.id }, next.map { it.sourceRoutineSetId })
         assertTrue(next.none { it.completed })
-        assertEquals(listOf(100.0 to 10, 100.0 to 9), targets(plan))
+        assertEquals(listOf(120.0 to 7, 100.0 to 9), targets(plan))
     }
 
-    @Test fun setsWithoutPreviousKeepTargetsAndFollowTheRecordSetsCopyPrevious() = runBlocking {
+    // 2026-12-19 (D8): completed sets write their own rows; a set without Previous starts from its target.
+    @Test fun setsWithoutPreviousStartFromTargetsAndCompletedSetsWriteTheirOwnRow() = runBlocking {
         val plan = plan(movement(), sets = 3)
         val rows = repo.snapshot().plannedSets(plan.id)
         repo.updateRoutineSet(rows[1].id, 5, 25.0)
         repo.updateRoutineSet(rows[2].id, 6, 22.0)
         finish(plan, 30.0 to 5, 27.5 to 6)
-        assertEquals(listOf(30.0 to 5, 25.0 to 5, 22.0 to 6), targets(plan))
+        assertEquals(listOf(30.0 to 5, 27.5 to 6, 22.0 to 6), targets(plan))
         val first = start(plan)
         assertEquals(listOf(30.0 to 5, 27.5 to 6, 22.0 to 6), workoutSets(first).map { it.weightKg to it.reps })
         repo.discardWorkout(first)
 
-        // A lighter session keeps the record as the Follow target, but the next start copies Previous.
+        // A lighter session is the new target of the set it completed; the others keep theirs.
         finish(plan, 25.0 to 4)
-        assertEquals(listOf(30.0 to 5, 25.0 to 5, 22.0 to 6), targets(plan))
-        assertEquals(listOf(25.0 to 4, 25.0 to 5, 22.0 to 6), workoutSets(start(plan)).map { it.weightKg to it.reps })
+        assertEquals(listOf(25.0 to 4, 27.5 to 6, 22.0 to 6), targets(plan))
+        assertEquals(listOf(25.0 to 4, 27.5 to 6, 22.0 to 6), workoutSets(start(plan)).map { it.weightKg to it.reps })
     }
 
     @Test fun routinesWithoutAnyPreviousSessionStillStartAtTheirTargets() = runBlocking {
@@ -524,6 +533,10 @@ class RoutineTargetPersistenceTest {
         repo.addSet(entry)
         workoutSets(first).zip(listOf(60.0 to 8, 55.0 to 10, 50.0 to 12)).forEach { (set, value) -> complete(set, value.first, value.second) }
         assertTrue(repo.finishWorkout(first, now = clock))
+        // 2026-12-19 (D8): the completed extra set joined the plan; take it out so the next start adds it by hand.
+        val appended = repo.snapshot().plannedSets(plan.id)
+        assertEquals(listOf(60.0 to 8, 55.0 to 10, 50.0 to 12), appended.map { it.targetWeightKg to it.targetReps })
+        repo.removeRoutineSet(appended.last().id)
 
         val next = start(plan)
         val nextEntry = repo.snapshot().workoutItems(next).first().id

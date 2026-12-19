@@ -274,6 +274,7 @@ abstract class MoosclesViewModel(
         if (repo.finishWorkout(active.id)) services.timer.clear()
         services.updates.onTrainingChanged()
     }
+    override fun saveWorkoutToRoutine(workoutId: String) = act(workoutId) { repo.applyWorkoutExercisesToRoutine(workoutId) }
     override fun discardWorkout() {
         if (!discardingWorkout.compareAndSet(false, true)) return
         show(null)

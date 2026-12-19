@@ -173,7 +173,8 @@ class AppViewModelRecordsHostTest {
         assertEquals(20.0, duringSession.weightKg!!, 0.0)
         assertEquals(7, duringSession.reps)
         assertEquals(listOf(20.0, 18.5, 19.0), duringSession.setTargets.map { it.weightKg })
-        assertEquals(listOf(true, false, true), duringSession.setTargets.map { it.inherited })
+        // 2026-12-19 (save workout changes, D8): the prior finish wrote sets 1 and 3 as typed targets.
+        assertEquals(listOf(false, false, false), duringSession.setTargets.map { it.inherited })
 
         model.finishWorkout()
         awaitUi(model) {
@@ -185,7 +186,7 @@ class AppViewModelRecordsHostTest {
         assertEquals(105, savedPlan.restSeconds)
         assertEquals(listOf(22.0, 18.5, 19.0), savedPlan.setTargets.map { it.weightKg })
         assertEquals(listOf(6, 10, 8), savedPlan.setTargets.map { it.reps })
-        assertEquals(listOf(true, false, true), savedPlan.setTargets.map { it.inherited })
+        assertEquals(listOf(false, false, false), savedPlan.setTargets.map { it.inherited })
         val savedHistory = model.ui.value.history.single { it.id == active.id }
         assertEquals(22.0, savedHistory.exercises.single().sets.first().weightKg, 0.0)
         assertEquals(6, savedHistory.exercises.single().sets.first().reps)
