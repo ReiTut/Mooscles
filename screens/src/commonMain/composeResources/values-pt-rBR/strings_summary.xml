@@ -26,4 +26,7 @@
     <string name="summary_done">Concluir</string>
     <string name="summary_share">Compartilhar</string>
     <string name="summary_details">Ver detalhes</string>
+    <string name="summary_routine_changed">Você mudou os exercícios de %1$s.</string>
+    <string name="summary_save_to_routine">Salvar alterações na rotina</string>
+    <string name="summary_routine_saved">Rotina atualizada</string>
 </resources>

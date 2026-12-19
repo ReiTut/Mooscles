@@ -62,11 +62,11 @@ class RoutineSetPersistenceTest {
         repo.updateRoutineSet(rows[0].id, 99, 500.0)
         repo.inheritRoutineSet(rows[0].id)
         assertEquals(listOf(18.0 to 12, 21.0 to 7), repo.snapshot().plannedSets(entry).map { it.targetWeightKg to it.targetReps })
+        // 2026-12-19 (D8): the finish wrote the last row, so a new row copies it as a typed target.
         val added = repo.addRoutineSet(entry)
         val additional = repo.snapshot().plannedSets(entry).first { it.id == added }
-        assertNull(additional.targetWeightKg)
-        assertEquals(0, additional.targetReps)
-        assertTrue(additional.inheritPr)
+        assertEquals(21.0 to 7, additional.targetWeightKg to additional.targetReps)
+        assertFalse(additional.inheritPr)
     }
 
     @Test fun exampleRowsSaveIndependentlyDuplicateInOrderAndInitializeCorrespondingWorkoutSets() = runBlocking {
@@ -118,11 +118,12 @@ class RoutineSetPersistenceTest {
         assertEquals(before, repo.snapshot().exerciseSets(activeEntry.id))
         assertEquals(22.0 to 6, repo.snapshot().plannedSets(entry).first().let { it.targetWeightKg to it.targetReps })
         assertEquals(18.0 to 10, repo.snapshot().plannedSets(entry).last().let { it.targetWeightKg to it.targetReps })
+        // 2026-12-19 (D8): every completed set writes its row, typed or not, record or not.
         finish(entry, 22.0 to 8, 18.0 to 40)
         assertEquals(22.0 to 8, repo.snapshot().plannedSets(entry).first().let { it.targetWeightKg to it.targetReps })
-        assertEquals(18.0 to 10, repo.snapshot().plannedSets(entry).last().let { it.targetWeightKg to it.targetReps })
+        assertEquals(18.0 to 40, repo.snapshot().plannedSets(entry).last().let { it.targetWeightKg to it.targetReps })
         finish(entry, 20.0 to 50)
-        assertEquals(22.0 to 8, repo.snapshot().plannedSets(entry).first().let { it.targetWeightKg to it.targetReps })
+        assertEquals(20.0 to 50, repo.snapshot().plannedSets(entry).first().let { it.targetWeightKg to it.targetReps })
     }
 
     @Test fun editingOnlyRepsOrOnlyWeightMakesExactlyThatRowCustomEvenWhenBlank() = runBlocking {
@@ -137,10 +138,11 @@ class RoutineSetPersistenceTest {
         assertFalse(before[0].inheritPr)
         assertFalse(before[1].inheritPr)
         assertNull(before[1].targetWeightKg)
+        // 2026-12-19 (D8): the next finish writes all three rows with what was done.
         finish(entry, 27.0 to 5, 23.0 to 7, 25.0 to 4)
         val after = repo.snapshot().plannedSets(entry)
-        assertEquals(before.take(2), after.take(2))
-        assertEquals(25.0 to 4, after[2].let { it.targetWeightKg to it.targetReps })
+        assertEquals(listOf(27.0 to 5, 23.0 to 7, 25.0 to 4), after.map { it.targetWeightKg to it.targetReps })
+        assertTrue(after.none { it.inheritPr })
         repo.inheritRoutineSet(rows[1].id)
         val restored = repo.snapshot().plannedSets(entry)[1]
         assertTrue(restored.inheritPr)
@@ -152,12 +154,12 @@ class RoutineSetPersistenceTest {
         val entry = plan(exercise)
         val first = repo.snapshot().plannedSets(entry)[0]
         repo.updateRoutineSet(first.id, 7, null)
+        // 2026-12-19 (D8): both completed rows take what was done, with a blank (null) bodyweight load.
         finish(entry, 0.0 to 10, 0.0 to 12)
         val rows = repo.snapshot().plannedSets(entry)
-        assertEquals(null to 7, rows[0].targetWeightKg to rows[0].targetReps)
-        assertFalse(rows[0].inheritPr)
+        assertEquals(null to 10, rows[0].targetWeightKg to rows[0].targetReps)
         assertEquals(null to 12, rows[1].targetWeightKg to rows[1].targetReps)
-        assertTrue(rows[1].inheritPr)
+        assertTrue(rows.none { it.inheritPr })
     }
 
     @Test fun removalReindexesSurvivorsAndCascadesWithRoutineWithoutMutatingOtherRows() = runBlocking {
@@ -209,7 +211,8 @@ class RoutineSetPersistenceTest {
         val row = repo.snapshot().plannedSets(first).first()
         repo.updateRoutineSet(row.id, 8, kg)
         finish(first, WeightUnits.lbToKg(55.5) to 6)
-        assertEquals(kg, repo.snapshot().plannedSets(first).first().targetWeightKg!!, 0.0)
+        // 2026-12-19 (D8): the finish writes the done load, still converted to kg exactly once.
+        assertEquals(WeightUnits.lbToKg(55.5), repo.snapshot().plannedSets(first).first().targetWeightKg!!, 0.0)
         assertTrue(repo.snapshot().plannedSets(second).all { it.targetWeightKg == null && it.targetReps == 0 })
         val routine = repo.snapshot().routineExercises.single { it.id == first }.routineId
         val workout = repo.startRoutine(routine)
@@ -287,30 +290,34 @@ class RoutineSetPersistenceTest {
         assertTrue(replaced.all { it.inheritPr && it.targetWeightKg == null && it.targetReps == 0 })
     }
 
-    @Test fun genuineRecordBelowDeletedMaximumUpdatesItsOwnRowOnly() = runBlocking {
+    // 2026-12-19 (D8): this replaced genuineRecordBelowDeletedMaximumUpdatesItsOwnRowOnly. A completed set writes its
+    // row, so deleting the workout that wrote a target leaves the target, and each later finish writes its own sets.
+    @Test fun deletingTheWorkoutThatWroteATargetKeepsItAndLaterFinishesWriteTheirOwn() = runBlocking {
         val exercise = movement()
         val entry = plan(exercise)
         val initial = repo.snapshot().plannedSets(entry)
-        // The manual row comes first: a new row copies the last one (phase 4B), and only an inherited last row
-        // makes the new one inherit.
         repo.updateRoutineSet(initial[0].id, 10, 17.0)
         finish(entry, 17.0 to 10, 20.0 to 8)
         val removed = finish(entry, 17.0 to 10, 30.0 to 5)
         repo.deleteWorkout(removed)
+        assertEquals(listOf(17.0 to 10, 30.0 to 5), repo.snapshot().plannedSets(entry).map { it.targetWeightKg to it.targetReps })
+        // A new row copies the last one, now a typed target.
         val added = repo.addRoutineSet(entry)
-        assertEquals(null to 0, repo.snapshot().plannedSets(entry).single { it.id == added }.let { it.targetWeightKg to it.targetReps })
-        // 22 kg beats the surviving linked record of 20 kg for set 2.
+        assertEquals(30.0 to 5, repo.snapshot().plannedSets(entry).single { it.id == added }.let { it.targetWeightKg to it.targetReps })
         val next = finish(entry, 17.0 to 10, 22.0 to 6)
         val rows = repo.snapshot().plannedSets(entry)
-        assertEquals(listOf(17.0 to 10, 22.0 to 6, null to 0), rows.map { it.targetWeightKg to it.targetReps })
-        assertEquals(listOf(false, true, true), rows.map { it.inheritPr })
+        assertEquals(listOf(17.0 to 10, 22.0 to 6, 30.0 to 5), rows.map { it.targetWeightKg to it.targetReps })
+        assertTrue(rows.none { it.inheritPr })
         val completed = repo.snapshot().exerciseSets(repo.snapshot().workoutItems(next).single().id)
         finish(entry, 17.0 to 10, 18.0 to 50)
-        assertEquals(rows, repo.snapshot().plannedSets(entry))
+        assertEquals(listOf(17.0 to 10, 18.0 to 50, 30.0 to 5),
+            repo.snapshot().plannedSets(entry).map { it.targetWeightKg to it.targetReps })
         assertEquals(completed, repo.snapshot().exerciseSets(repo.snapshot().workoutItems(next).single().id))
     }
 
-    @Test fun correctedHistoricalMaximumRefreshesInheritedRowsWithoutChangingActiveSnapshots() = runBlocking {
+    // 2026-12-19 (D8): the finish wrote 30 kg × 5 as a typed target, so correcting that history later leaves it;
+    // the active snapshot stays as it was. (Was correctedHistoricalMaximumRefreshesInheritedRows….)
+    @Test fun correctedHistoryKeepsTheTargetTheFinishWroteAndTheActiveSnapshot() = runBlocking {
         val exercise = movement()
         val entry = plan(exercise)
         val custom = repo.snapshot().plannedSets(entry)[1]
@@ -325,7 +332,7 @@ class RoutineSetPersistenceTest {
         val before = repo.snapshot()
         repo.initialize()
         val after = repo.snapshot()
-        assertEquals(20.0 to 8, after.plannedSets(entry)[0].let { it.targetWeightKg to it.targetReps })
+        assertEquals(30.0 to 5, after.plannedSets(entry)[0].let { it.targetWeightKg to it.targetReps })
         assertEquals(17.5 to 9, after.plannedSets(entry)[1].let { it.targetWeightKg to it.targetReps })
         assertEquals(before.workouts, after.workouts)
         assertEquals(before.workoutExercises, after.workoutExercises)
@@ -349,7 +356,8 @@ class RoutineSetPersistenceTest {
         repo.initialize()
         val after = repo.snapshot()
         assertEquals(30.0 to 5, after.plannedSets(entry)[0].let { it.targetWeightKg to it.targetReps })
-        assertTrue(after.plannedSets(entry)[0].inheritPr)
+        // 2026-12-19 (D8): the finish made it a typed target.
+        assertFalse(after.plannedSets(entry)[0].inheritPr)
         assertEquals(before.plannedSets(entry)[1], after.plannedSets(entry)[1])
         assertEquals(before.workoutItems(active), after.workoutItems(active))
         assertEquals(before.sets, after.sets)

@@ -386,7 +386,9 @@ jobs:
           # Rolling pads (stability ball and ab wheel touch the body and the floor line): ExerciseFiguresTest +1 (rollingPadsTouchTheFloorAndTheBody). 1405 + 1 = 1406.
           # Updater gaps (unused UpdatePolicy.mayInstall/newer deleted, assertions only): InstallStatusReceiverHostTest +9,
           # UpdateWorkersHostTest +7. 1406 + 16 = 1422.
-          MIN_HOST_TESTS: 1422
+          # Save workout changes to routine (2026-12-19): WorkoutRoutineSyncTest +7 (:app), RoutineChangesTest +4
+          # (:screens commonTest); 23 older target tests rewritten for D8, none retired. 1422 + 11 = 1433.
+          MIN_HOST_TESTS: 1433
         run: |
           $files = @(
               'app/build/test-results/testDebugUnitTest',

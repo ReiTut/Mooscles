@@ -31,4 +31,9 @@
     <string name="summary_done">Done</string>
     <string name="summary_share">Share</string>
     <string name="summary_details">View details</string>
+    <!-- Shown when the workout's exercises or their order differ from its routine's: "You changed the exercises of Push day." -->
+    <string name="summary_routine_changed">You changed the exercises of %1$s.</string>
+    <string name="summary_save_to_routine">Save changes to routine</string>
+    <!-- The same button, disabled, once the routine holds the workout's exercises. -->
+    <string name="summary_routine_saved">Routine updated</string>
 </resources>

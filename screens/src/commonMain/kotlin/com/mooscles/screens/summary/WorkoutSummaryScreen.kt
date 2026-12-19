@@ -71,6 +71,9 @@ import com.mooscles.screens.resources.summary_prs
 import com.mooscles.screens.resources.summary_record_line
 import com.mooscles.screens.resources.summary_records
 import com.mooscles.screens.resources.summary_reps_record
+import com.mooscles.screens.resources.summary_routine_changed
+import com.mooscles.screens.resources.summary_routine_saved
+import com.mooscles.screens.resources.summary_save_to_routine
 import com.mooscles.screens.resources.summary_set
 import com.mooscles.screens.resources.summary_sets
 import com.mooscles.screens.resources.summary_share
@@ -83,6 +86,7 @@ import com.mooscles.ui.WorkoutExerciseUi
 import com.mooscles.ui.WorkoutUi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.TimeZone
@@ -137,6 +141,9 @@ fun WorkoutSummaryScreen(
     onShare: () -> Unit,
     onDetails: () -> Unit,
     modifier: Modifier = Modifier,
+    changedRoutineName: String? = null,
+    routineSaveFailures: Int = 0,
+    onSaveToRoutine: () -> Unit = {},
     nowMillis: Long = currentTimeMillis(),
     zone: TimeZone = TimeZone.currentSystemDefault(),
 ) {
@@ -195,11 +202,49 @@ fun WorkoutSummaryScreen(
 
         Column(verticalArrangement = Arrangement.spacedBy(space.s3)) {
             MButton(stringResource(Res.string.summary_done), onDone, Modifier.fillMaxWidth(), MButtonVariant.Primary, MButtonSize.L)
+            SaveToRoutine(workout.id, changedRoutineName, routineSaveFailures, onSaveToRoutine)
             MButton(stringResource(Res.string.summary_share), onShare, Modifier.fillMaxWidth(), MButtonVariant.Secondary, MButtonSize.L, icon = MIcons.Share2)
             MButton(stringResource(Res.string.summary_details), onDetails, Modifier.fillMaxWidth(), MButtonVariant.Text)
         }
     }
 }
+
+/**
+ * Spec 2026-12-19 D5/D6: offered once, when the summary first opens with [changedRoutineName] (kept across a
+ * recreation); enabled while the routine still differs, so once the save lands it turns disabled by itself. The wait
+ * for that echo ends with it, with a new failure counted about the workout, or after `timing.saveEchoWait`, and is
+ * never saved. The failure itself shows in the route's error toast.
+ */
+@Composable
+private fun SaveToRoutine(workoutId: String, changedRoutineName: String?, failures: Int, onSave: () -> Unit) {
+    // Saved as "" when nothing was offered: a routine name is never blank.
+    val offered = rememberSaveable(workoutId) { changedRoutineName.orEmpty() }.ifEmpty { return }
+    val saved = changedRoutineName == null
+    var sentAt by remember { mutableStateOf<Int?>(null) }
+    LaunchedEffect(sentAt, saved, failures) {
+        val sent = sentAt ?: return@LaunchedEffect
+        if (saved || failures > sent) sentAt = null
+    }
+    val echoWait = MTheme.timing.saveEchoWait
+    LaunchedEffect(sentAt) {
+        if (sentAt == null) return@LaunchedEffect
+        delay(echoWait)
+        sentAt = null
+    }
+    if (!saved) MText(stringResource(Res.string.summary_routine_changed, offered), MTheme.type.bodyMd, color = MTheme.colors.textSecondary)
+    MButton(
+        stringResource(if (saved) Res.string.summary_routine_saved else Res.string.summary_save_to_routine),
+        { sentAt = failures; onSave() },
+        Modifier.fillMaxWidth().testTag(SummarySaveRoutineTag),
+        MButtonVariant.Secondary, MButtonSize.L,
+        icon = if (saved) MIcons.Check else null,
+        enabled = !saved,
+        loading = sentAt != null,
+    )
+}
+
+/** Test tag of the button that saves the workout's exercises to its routine. */
+const val SummarySaveRoutineTag = "summary-save-routine"
 
 @Composable
 private fun Modifier.card(): Modifier {

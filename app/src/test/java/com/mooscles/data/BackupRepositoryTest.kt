@@ -308,9 +308,11 @@ class BackupRepositoryTest {
 
         val after = phone.snapshot()
         val followed = after.routineSets.single { it.id == inherited.id }
-        assertTrue(followed.inheritPr)
-        assertEquals(100.0, followed.targetWeightKg)
-        assertEquals(3, followed.targetReps)
+        // 2026-12-19 (save workout changes, D8): this phone's own finish wrote 60 × 8 as a typed target, and imported
+        // history (the other device's 100 × 3, the ad hoc 120 × 4) never rewrites a typed target.
+        assertFalse(followed.inheritPr)
+        assertEquals(60.0, followed.targetWeightKg)
+        assertEquals(8, followed.targetReps)
         assertEquals(fixedBefore, after.routineSets.single { it.id == fixed.id })
         assertEquals(inherited.id, after.sets.single { it.id == improved }.sourceRoutineSetId)
         val checkpoint = checkpoints(phoneDb).single { it.exerciseId == bench }
@@ -322,7 +324,7 @@ class BackupRepositoryTest {
         val nextSets = phone.snapshot().exerciseSets(nextItem.id)
         assertEquals(listOf(inherited.id, fixed.id), nextSets.map { it.sourceRoutineSetId })
         // Both sets start from Previous, the newest session (the ad hoc 120 × 4); the fixed set has no
-        // second Previous set and keeps its target. The Follow target above stays 100 × 3.
+        // second Previous set and keeps its target. The typed target above stays 60 × 8.
         assertEquals(listOf(120.0 to 4, 70.0 to 5), nextSets.map { it.weightKg to it.reps })
     }
 
