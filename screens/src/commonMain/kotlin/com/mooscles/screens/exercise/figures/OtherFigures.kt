@@ -73,16 +73,16 @@ internal object OtherFigures {
         figure("stability_ball_leg_curl") {
             // On the back, heels on a stability ball, hips up and the body straight; then the ball curled in with the heels, hips still up.
             start {
-                hip(43.3f, 80.1f); trunk(-105.1f, -90f)
+                hip(42.8f, 78.3f); trunk(-110.7f, -90f)
                 arms(90f, 90f)
-                legs(74.9f, 74.9f, 0f)
+                legs(69.3f, 69.3f, 0f)
                 floor(85f, SHOULDER, HAND_NEAR, HAND_FAR)
                 stabilityBall(ANKLE_NEAR)
             }
             end {
                 hip(40.6f, 74.1f); trunk(-125f, -90f)
                 arms(90f, 90f)
-                legs(26.2f, 134.7f, -20f)
+                legs(17.1f, 120.8f, -20f)
                 floor(85f, SHOULDER, HAND_NEAR, HAND_FAR)
                 stabilityBall(ANKLE_NEAR)
             }
@@ -90,15 +90,15 @@ internal object OtherFigures {
         figure("ab_wheel_rollout_kneeling") {
             // Kneeling, the wheel on the floor under the shoulders; then rolled far forward, the body long and the lower back held.
             start {
-                place(KNEE_NEAR, 34f, 85f); trunk(30f, 22f)
-                arms(161.7f, 179.4f)
+                place(KNEE_NEAR, 34f, 85f); trunk(51f, 43f)
+                arms(174f, 174f)
                 legs(175f, 270f, 270f)
                 floor(85f, KNEE_NEAR, KNEE_FAR, ANKLE_NEAR, ANKLE_FAR, TOE_NEAR, TOE_FAR)
                 abWheel(HAND_NEAR)
             }
             end {
                 place(KNEE_NEAR, 34f, 85f); trunk(78f, 70f)
-                arms(85.2f, 135.1f)
+                arms(117.2f, 126.5f)
                 legs(220f, 270f, 270f)
                 floor(85f, KNEE_NEAR, KNEE_FAR, ANKLE_NEAR, ANKLE_FAR, TOE_NEAR, TOE_FAR)
                 abWheel(HAND_NEAR)
