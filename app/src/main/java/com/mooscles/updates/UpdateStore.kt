@@ -85,8 +85,6 @@ object UpdatePolicy {
             if (manual) MANUAL_INTERVAL else FOREGROUND_INTERVAL)
 
     fun retryDelay(failures: Int): Long = (60_000L * (1L shl failures.coerceIn(0, 8))).coerceAtMost(6 * 60 * 60_000L)
-    fun mayInstall(hasActiveWorkout: Boolean, hasRestTimer: Boolean) = !hasActiveWorkout && !hasRestTimer
     fun restTimerBusy(timer: com.mooscles.timer.RestTimerState, now: Long): Boolean =
         timer.paused || timer.running && timer.remaining(now) > 0
-    fun newer(candidate: Long, installed: Long) = candidate > installed
 }

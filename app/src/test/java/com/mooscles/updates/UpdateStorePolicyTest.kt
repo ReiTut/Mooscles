@@ -157,18 +157,11 @@ class UpdateStorePolicyTest {
         assertTrue(UpdatePolicy.canCheck(UpdateSnapshot(), false, now))
     }
 
-    @Test fun retryBackoffGrowsAndRemainsBoundedAndInstallGuardCoversBothTrainingStates() {
+    @Test fun retryBackoffGrowsAndRemainsBounded() {
         assertEquals(60_000L, UpdatePolicy.retryDelay(0))
         assertEquals(120_000L, UpdatePolicy.retryDelay(1))
         assertTrue(UpdatePolicy.retryDelay(100) <= 6 * 60 * 60_000L)
         assertEquals(UpdatePolicy.retryDelay(100), UpdatePolicy.retryDelay(101))
-        assertTrue(UpdatePolicy.mayInstall(false, false))
-        assertFalse(UpdatePolicy.mayInstall(true, false))
-        assertFalse(UpdatePolicy.mayInstall(false, true))
-        assertFalse(UpdatePolicy.mayInstall(true, true))
-        assertTrue(UpdatePolicy.newer(6, 5))
-        assertFalse(UpdatePolicy.newer(5, 5))
-        assertFalse(UpdatePolicy.newer(4, 5))
     }
 
     @Test fun managerPersistsAvailableUpdateAndCacheWithoutDownloadingWhenAutomaticIsDisabled() = runBlocking {
