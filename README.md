@@ -19,7 +19,7 @@ Captured on an Android 15 emulator using sample workout data. Select an image to
 ## Features
 
 - **Routines:** organize routines in folders, reorder exercises by dragging, and plan each set's weight and reps, warm-ups, rest time, or **Follow the record**.
-- **Workouts:** every set starts from your previous session, so logging is usually one tap. Adjust with a stepper or the keyboard, swipe to complete or remove (with Undo), and rest with a timer that also runs in the notification.
+- **Workouts:** every set starts from your previous session, so logging is usually one tap. Adjust with a stepper or the keyboard, swipe to complete or remove (with Undo), and rest with a timer that also runs in the notification. When a routine workout ends, the sets you completed become the routine's new targets, and a changed exercise list or order can be saved to the routine.
 - **Exercise library:** 440 exercises with bilingual search, muscle and equipment filters, a body map, execution cues, and your own custom exercises with photos.
 - **Records:** load and reps records per exercise. Reps records count at your heaviest load, and an exercise's first session counts as one record.
 - **History and progress:** a calendar with filters, editable saved workouts, charts for load, estimated 1RM, volume and reps, and weekly sets by muscle.
@@ -56,6 +56,4 @@ On macOS and Linux, run the scripts with PowerShell 7 (`pwsh ./build.ps1`). Rele
 ## Documentation
 
 - [Release notes](https://github.com/ReiTut/Mooscles/releases) for every release
-- [VERIFICATION.md](VERIFICATION.md): what each release was tested on, and what was not
 - [UPDATES.md](UPDATES.md): the update channel and the release procedure
-- [PERFORMANCE.md](PERFORMANCE.md): workout responsiveness measurements

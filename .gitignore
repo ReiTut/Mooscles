@@ -51,5 +51,9 @@ SHARING.md
 .claude/
 docs/superpowers/
 
+# Release verification and performance records stay local (owner, 2026-12-19)
+PERFORMANCE.md
+VERIFICATION.md
+
 # 1Password vault or private items
 docs/private
