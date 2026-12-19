@@ -384,7 +384,9 @@ jobs:
           # Catalog expansion L2 (pt-BR names and gym terms of the bodyweight lot): ExerciseSearchIndexTest +1. 1402 + 1 = 1403.
           # Catalog expansion L3 (pt-BR names and gym terms of the equipment lot): ExerciseSearchIndexTest +1, ExerciseFiguresTest +1 (otherFamilyIsComplete). 1403 + 2 = 1405.
           # Rolling pads (stability ball and ab wheel touch the body and the floor line): ExerciseFiguresTest +1 (rollingPadsTouchTheFloorAndTheBody). 1405 + 1 = 1406.
-          MIN_HOST_TESTS: 1406
+          # Updater gaps (unused UpdatePolicy.mayInstall/newer deleted, assertions only): InstallStatusReceiverHostTest +9,
+          # UpdateWorkersHostTest +7. 1406 + 16 = 1422.
+          MIN_HOST_TESTS: 1422
         run: |
           $files = @(
               'app/build/test-results/testDebugUnitTest',

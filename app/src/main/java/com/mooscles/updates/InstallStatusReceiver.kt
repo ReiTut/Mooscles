@@ -11,7 +11,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /** An explicit, non-exported target; it records results without opening any installation UI. */
-class InstallStatusReceiver : BroadcastReceiver() {
+class InstallStatusReceiver(
+    // Test seam: Android builds the receiver by its no-argument constructor, which keeps this default.
+    private val record: suspend (app: MoosclesApplication, sessionId: Int, status: Int, message: String?, approvalUri: String?) -> Unit =
+        { app, sessionId, status, message, approvalUri -> app.updates.onInstallerResult(sessionId, status, message, approvalUri) },
+) : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != UpdateInstaller.ACTION_INSTALL_RESULT) return
         val routedSession = intent.data?.takeIf { it.scheme == "mooscles-update" && it.host == "install" }
@@ -27,7 +31,7 @@ class InstallStatusReceiver : BroadcastReceiver() {
         val pending = goAsync()
         app.appScope.launch(Dispatchers.IO) {
             try {
-                app.updates.onInstallerResult(sessionId, status, message, approvalUri)
+                record(app, sessionId, status, message, approvalUri)
             } catch (error: Exception) {
                 // A storage failure must not terminate an otherwise usable offline workout app.
                 // The manager reconciles persisted sessions against Android on its next foreground.
