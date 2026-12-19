@@ -1,5 +1,22 @@
 # Verification — 2026-10-25
 
+## Release 1.6.1 / Build 45
+
+This release fixes two exercise figures (#49). The stability ball now sits under the heels with its outline just touching them, instead of crossing them, and the ab wheel is centred on the hands that hold its axle. Both poses were re-solved so each pad rests on the floor line, and the kneeling rollout now starts with straight, vertical arms over the wheel. `ExerciseFiguresTest.rollingPadsTouchTheFloorAndTheBody` checks the contact in both frames. Room schema 7, the backup format, the DataStore keys, the update store, `applicationId` and the signing key are unchanged from 1.6.0. `compat-reviewer` found the version bump safe.
+
+The Windows workstation ran `build.ps1` end to end:
+- **Host tests:** 1,406 Android host tests across the four modules, 0 failures, with the 22 known Windows skips. `:app` (603) ran fresh. `:screens` (348), `:shared` (329) and `:designsystem` (126) reused passing results from runs on the same final content.
+- **Lint and builds:** lint, and the debug, release and androidTest builds.
+- **`prepare-release`:** it accepted `Mooscles-v1.6.1.apk`: versionCode 45, the trusted signer, 3,665,742 bytes, the same size as 1.6.0.
+- **APK budget:** `tools/check-apk-budget.ps1` passed: 53,424 bytes over the base (limit 524,288), fonts 612,863 bytes compressed (limit 921,600), fonts and icons 891,912 bytes (limit 1,048,576).
+
+PR CI passed on the head of #49, including the release-script jobs on Linux and Windows. On an Android 15 emulator (`Medium_Phone`, API 35), `PilotSheetCaptureTest` captured the two fixed figures with their pt-BR names in both themes, and the owner approved the sheet.
+
+Not verified:
+- the 1.6.1 APK updating from Build 44 with the in-app updater, which needs the published release;
+- the instrumented suites other than the figure sheet capture;
+- a real phone: release checks ran on the emulator and the host only, at the owner's request.
+
 ## Release 1.6.0 / Build 44
 
 This release adds 52 equipment exercises to the catalog (#46): 15 dumbbell, 4 kettlebell, 8 cable, 6 Smith machine, 5 selectorized machine, 2 plate-loaded machine and 12 other. Each has anatomy, a pt-BR name and four execution tips in each language. 49 have a two-frame figure: two new figure tables, `DumbbellExpansionFigures.kt` and `OtherFigures.kt`, and additions to the kettlebell, cable, Smith, machine and barbell tables. The horizontal internal rotation, the hand gripper and the wrist roller have none, because the movement points at the viewer or happens in the fingers or wrists, which the figure does not draw. The figure DSL gains medicine ball, stability ball, ab wheel and weight plate props. Search gains eight English gym terms and pt-BR aliases. The Smith machine landmine press is logged as total load, because it is a two-hand press. The new exercises are added with new ids only. Room schema 7, the backup format, the DataStore keys, the update store, `applicationId` and the signing key are unchanged from 1.5.20. `compat-reviewer` found the catalog change safe. A custom exercise with the same name as a new one appears twice in the library, each with its own history.
