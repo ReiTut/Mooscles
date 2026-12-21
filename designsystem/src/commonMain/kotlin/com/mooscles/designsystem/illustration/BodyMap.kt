@@ -190,10 +190,11 @@ fun BodyMap(primary: Set<BodyRegion>, secondary: Set<BodyRegion>, modifier: Modi
 
 /**
  * The legend of a [BodyMap]: a swatch and "Primary", a swatch and "Secondary", in the map's own
- * colors and outline. The two items wrap onto two lines when the text is large.
+ * colors and outline. The two items wrap onto two lines when the text is large. A map with no
+ * secondary region passes [showSecondary] false, so the legend explains only what is drawn.
  */
 @Composable
-fun BodyMapLegend(modifier: Modifier = Modifier, primaryLabel: String? = null, secondaryLabel: String? = null) {
+fun BodyMapLegend(modifier: Modifier = Modifier, primaryLabel: String? = null, secondaryLabel: String? = null, showSecondary: Boolean = true) {
     val palette = bodyMapPalette(MTheme.colors)
     val space = MTheme.space
     FlowRow(
@@ -202,7 +203,7 @@ fun BodyMapLegend(modifier: Modifier = Modifier, primaryLabel: String? = null, s
         verticalArrangement = Arrangement.spacedBy(space.s2),
     ) {
         LegendItem(palette.primary, palette.outline, primaryLabel ?: stringResource(Res.string.ds_body_map_primary))
-        LegendItem(palette.secondary, palette.outline, secondaryLabel ?: stringResource(Res.string.ds_body_map_secondary))
+        if (showSecondary) LegendItem(palette.secondary, palette.outline, secondaryLabel ?: stringResource(Res.string.ds_body_map_secondary))
     }
 }
 

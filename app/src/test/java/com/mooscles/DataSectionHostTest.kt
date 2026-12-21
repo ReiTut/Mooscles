@@ -19,7 +19,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.mooscles.backup.ImportSummary
+import com.mooscles.designsystem.i18n.ProvideAppLocale
+import com.mooscles.ui.BackupNotice
 import com.mooscles.ui.BackupUi
+import com.mooscles.ui.BackupWork
 import com.mooscles.ui.DataActions
 import com.mooscles.ui.DataSection
 import org.junit.Assert.assertEquals
@@ -99,7 +102,7 @@ class DataSectionHostTest {
     @Test
     fun messageIsShownUntilCleared() {
         val actions = CapturedDataActions()
-        val state = mutableStateOf(BackupUi(message = "Exported 2 workouts, 1 routine and 0 custom exercises"))
+        val state = mutableStateOf(BackupUi(notice = BackupNotice.Exported(2, 1, 0)))
         compose.setContent { MoosclesTheme("light") { Column(Modifier.verticalScroll(rememberScrollState())) { DataSection(state.value, false, actions) } } }
         compose.onNodeWithText("Exported 2 workouts, 1 routine and 0 custom exercises").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("data-message-dismiss").performScrollTo().performClick()
@@ -128,7 +131,7 @@ class DataSectionHostTest {
 
     @Test
     fun dialogIsGoneWhileImportRuns() {
-        show(BackupUi(busy = true, working = "Importing…", pendingImport = ImportSummary(1, 0, 0, 0, 0, false, nothingToAdd = false)))
+        show(BackupUi(busy = true, working = BackupWork.IMPORT, pendingImport = ImportSummary(1, 0, 0, 0, 0, false, nothingToAdd = false)))
         compose.onNodeWithText("Import backup?").assertDoesNotExist()
         compose.onNodeWithText("Importing…").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("data-progress").performScrollTo().assertIsDisplayed()
@@ -136,10 +139,12 @@ class DataSectionHostTest {
 
     @Test
     fun progressLabelNamesEachOperation() {
-        val state = mutableStateOf(BackupUi(busy = true, working = "Exporting…"))
+        val state = mutableStateOf(BackupUi(busy = true, working = BackupWork.EXPORT))
         compose.setContent { MoosclesTheme("light") { Column(Modifier.verticalScroll(rememberScrollState())) { DataSection(state.value, false, CapturedDataActions()) } } }
-        listOf("Exporting…", "Checking backup…", "Importing…").forEach { label ->
-            compose.runOnIdle { state.value = BackupUi(busy = true, working = label) }
+        mapOf(
+            BackupWork.EXPORT to "Exporting…", BackupWork.CHECK to "Checking backup…", BackupWork.IMPORT to "Importing…",
+        ).forEach { (work, label) ->
+            compose.runOnIdle { state.value = BackupUi(busy = true, working = work) }
             compose.onNodeWithText(label).performScrollTo().assertIsDisplayed()
         }
     }
@@ -163,16 +168,31 @@ class DataSectionHostTest {
 
     @Test
     fun errorAndSuccessMessagesAreDistinguishedByIcon() {
-        show(BackupUi(message = "This file is not a Mooscles backup.", messageIsError = true))
+        show(BackupUi(notice = BackupNotice.NotABackup))
         compose.onNodeWithTag("data-message-error", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("data-message-success", useUnmergedTree = true).assertDoesNotExist()
     }
 
     @Test
     fun successMessageShowsCheck() {
-        show(BackupUi(message = "Exported 1 workout, 0 routines and 0 custom exercises"))
+        show(BackupUi(notice = BackupNotice.Exported(1, 0, 0)))
         compose.onNodeWithTag("data-message-success", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("data-message-error", useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun noticesAndProgressFollowTheAppLanguage() {
+        val state = mutableStateOf(BackupUi(notice = BackupNotice.Exported(2, 1, 0)))
+        compose.setContent {
+            ProvideAppLocale("pt-BR") {
+                MoosclesTheme("light") { Column(Modifier.verticalScroll(rememberScrollState())) { DataSection(state.value, false, CapturedDataActions()) } }
+            }
+        }
+        compose.onNodeWithText("Exportado: 2 treinos, 1 rotina e 0 exercícios personalizados").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle { state.value = BackupUi(notice = BackupNotice.NotABackup) }
+        compose.onNodeWithText("Este arquivo não é um backup do Mooscles.", substring = true).performScrollTo().assertIsDisplayed()
+        compose.runOnIdle { state.value = BackupUi(busy = true, working = BackupWork.CHECK) }
+        compose.onNodeWithText("Verificando backup…").performScrollTo().assertIsDisplayed()
     }
 
     @Test

@@ -17,13 +17,13 @@ class UpdateNotifications(private val context: Context) {
     private val manager = context.getSystemService(NotificationManager::class.java)
     fun ready(version: String) {
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
-        manager.createNotificationChannel(NotificationChannel("updates", "App updates", NotificationManager.IMPORTANCE_LOW))
+        manager.createNotificationChannel(NotificationChannel("updates", context.getString(R.string.update_channel_name), NotificationManager.IMPORTANCE_LOW))
         val open = PendingIntent.getActivity(context, 2,
             Intent(context, MainActivity::class.java).setAction(OPEN_UPDATES).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         manager.notify(2, NotificationCompat.Builder(context, "updates").setSmallIcon(R.drawable.ic_rest_notification)
-            .setContentTitle("Mooscles update ready")
-            .setContentText("Version $version is ready. Open Settings when you have finished training.")
+            .setContentTitle(context.getString(R.string.update_ready_title))
+            .setContentText(context.getString(R.string.update_ready_text, version))
             .setContentIntent(open).setAutoCancel(true).setOnlyAlertOnce(true).build())
     }
     fun clear() { manager.cancel(2) }

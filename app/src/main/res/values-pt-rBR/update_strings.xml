@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_channel_name">Atualizações do app</string>
+    <string name="update_ready_title">Atualização do Mooscles pronta</string>
+    <string name="update_ready_text">A versão %1$s está pronta. Abra as Configurações quando terminar o treino.</string>
+</resources>

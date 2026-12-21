@@ -519,7 +519,7 @@ private fun InfoMuscles(anatomy: Anatomy?) {
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             BodyMap(primary, secondary, Modifier.widthIn(max = MTheme.sizes.mediaDetailMax).fillMaxWidth())
         }
-        BodyMapLegend()
+        if (primary.isNotEmpty() || secondary.isNotEmpty()) BodyMapLegend(showSecondary = secondary.isNotEmpty())
         MText(
             anatomySentence(anatomy),
             MTheme.type.bodyLg,

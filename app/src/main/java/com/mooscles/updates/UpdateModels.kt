@@ -20,9 +20,15 @@ data class AvailableUpdate(
     val releaseUrl: String,
     val releaseNotes: String,
     val prerelease: Boolean,
+    /** Found while GitHub limited its API, which is where the notes come from: [releaseNotes] is empty. */
+    val notesUnavailable: Boolean = false,
 )
 
 object UpdateJson {
+    /** What builds up to 46 saved as the notes instead of a flag. */
+    private const val LEGACY_NOTES_UNAVAILABLE =
+        "GitHub limited update checks, so the release notes could not be loaded. They are on the release page."
+
     fun encodeMetadata(metadata: UpdateMetadata): String = metadataObject(metadata).toString()
 
     fun decodeMetadata(json: String): UpdateMetadata? = runCatching { metadata(JSONObject(json)) }.getOrNull()
@@ -33,6 +39,7 @@ object UpdateJson {
         .put("releaseUrl", update.releaseUrl)
         .put("releaseNotes", update.releaseNotes)
         .put("prerelease", update.prerelease)
+        .apply { if (update.notesUnavailable) put("notesUnavailable", true) }
         .toString()
 
     fun decodeAvailable(json: String): AvailableUpdate? = runCatching {
@@ -42,8 +49,10 @@ object UpdateJson {
         val releaseUrl = value.requiredString("releaseUrl")
         require(ReleaseUrls.isApkAsset(apkUrl))
         require(ReleaseUrls.isRelease(releaseUrl))
-        AvailableUpdate(details, apkUrl, releaseUrl, value.requiredString("releaseNotes", allowEmpty = true),
-            value.get("prerelease") as Boolean)
+        val notes = value.requiredString("releaseNotes", allowEmpty = true)
+        val legacy = notes == LEGACY_NOTES_UNAVAILABLE
+        AvailableUpdate(details, apkUrl, releaseUrl, if (legacy) "" else notes, value.get("prerelease") as Boolean,
+            notesUnavailable = legacy || value.optBoolean("notesUnavailable"))
     }.getOrNull()
 
     private fun metadataObject(value: UpdateMetadata): JSONObject = JSONObject()

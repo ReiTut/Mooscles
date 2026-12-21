@@ -2,6 +2,7 @@ package com.mooscles.ui
 
 import com.mooscles.backup.ImportSummary
 import com.mooscles.domain.RestDuration
+import com.mooscles.timer.RestTimerState
 
 /** Presentation snapshots use kg internally; only text entry and display use the selected unit. */
 data class ExerciseUi(
@@ -84,7 +85,7 @@ data class WorkoutUi(
     val volumeKg get() = exercises.filter { it.exercise.convention != "Assistance" }.sumOf { e -> e.sets.filter { it.completed && !it.assistance }.sumOf { it.weightKg * it.reps } }
 }
 data class TimerUi(
-    val exerciseName: String = "Rest timer", val remainingSeconds: Int = 0,
+    val exerciseName: String = RestTimerState.DEFAULT_NAME, val remainingSeconds: Int = 0,
     val durationSeconds: Int = RestDuration.DEFAULT_SECONDS, val running: Boolean = false, val paused: Boolean = false,
     val finished: Boolean = false,
     val progress: Float = if (finished || durationSeconds <= 0) 0f
@@ -131,13 +132,35 @@ enum class UiError {
     SET_LIMIT, INVALID_VALUE, NEEDS_COMPLETED_SET, SET_NOT_RESTORED, GENERIC,
 }
 
+/** The backup operation running while [BackupUi.busy]. */
+enum class BackupWork { EXPORT, CHECK, IMPORT }
+
+/** The last outcome of an export or import. The screen has the words; a raw failure text only goes to the log. */
+sealed interface BackupNotice {
+    val isError: Boolean get() = false
+
+    data class Exported(val workouts: Int, val routines: Int, val customExercises: Int) : BackupNotice
+    /** What the import added, not what the file holds. */
+    data class Imported(val workouts: Int, val routines: Int, val customExercises: Int) : BackupNotice
+
+    sealed interface Failure : BackupNotice { override val isError get() = true }
+    data object ExportFileFailed : Failure
+    data object ImportFileFailed : Failure
+    data object NotABackup : Failure
+    data object NewerVersion : Failure
+    data object Damaged : Failure
+    data object InvalidData : Failure
+    /** Anything that is about neither the file nor its contents. */
+    data class Failed(val error: UiError) : Failure
+}
+
 /**
- * [pendingImport] is the summary of a read file waiting for confirmation; [message] reports the last outcome
- * ([messageIsError] tells failures from successes); [working] names the running operation while [busy].
+ * [pendingImport] is the summary of a read file waiting for confirmation; [notice] reports the last outcome;
+ * [working] names the running operation while [busy].
  */
 data class BackupUi(
-    val busy: Boolean = false, val pendingImport: ImportSummary? = null, val message: String? = null,
-    val messageIsError: Boolean = false, val working: String? = null,
+    val busy: Boolean = false, val pendingImport: ImportSummary? = null, val notice: BackupNotice? = null,
+    val working: BackupWork? = null,
 )
 
 /** Document URIs travel as strings so this contract stays free of Android types. */

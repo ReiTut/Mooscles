@@ -8,7 +8,9 @@ import android.net.NetworkCapabilities
 import android.os.Build
 import androidx.work.*
 import com.mooscles.BuildConfig
+import com.mooscles.ui.UpdateNotice
 import com.mooscles.ui.UpdatePhase
+import com.mooscles.ui.UpdateProblem
 import com.mooscles.ui.UpdateUi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -49,10 +51,13 @@ class UpdateManager(
 
     override val ui = store.flow.map { s ->
         val installed = installedVersion(context)
-        UpdateUi(installed.second, installed.first, s.checkedAt.takeIf { it > 0 },
-            s.automatic, s.wifiOnly, s.prereleases, s.phase,
-            s.available?.metadata?.versionName, s.available?.metadata?.versionCode,
-            s.available?.releaseNotes.orEmpty(), s.downloadedBytes, s.available?.metadata?.apkSize ?: 0, s.message,
+        UpdateUi(
+            installedVersionName = installed.second, installedVersionCode = installed.first,
+            lastCheckedAt = s.checkedAt.takeIf { it > 0 },
+            automaticUpdates = s.automatic, wifiOnly = s.wifiOnly, includePrereleases = s.prereleases, phase = s.phase,
+            availableVersionName = s.available?.metadata?.versionName, availableVersionCode = s.available?.metadata?.versionCode,
+            releaseNotes = s.available?.releaseNotes.orEmpty(), releaseNotesUnavailable = s.available?.notesUnavailable ?: false,
+            downloadedBytes = s.downloadedBytes, totalBytes = s.available?.metadata?.apkSize ?: 0, notice = s.notice,
             verifiedApkReady = s.available?.metadata?.let { apkFile(it.versionCode).let { file -> file.isFile && file.length() == it.apkSize } } ?: false)
     }.flowOn(Dispatchers.IO)
 
@@ -66,7 +71,7 @@ class UpdateManager(
                 store.change { it.copy(sourcePermissionPending = false) }
                 if (installer.canRequestInstalls()) attemptInstall(userInitiated = true)
                 else store.change { it.copy(phase = UpdatePhase.PERMISSION_REQUIRED,
-                    message = "Install permission was not enabled. You can keep training and allow it later.") }
+                    notice = UpdateNotice.PermissionNotEnabled) }
             } else if (state.phase in setOf(UpdatePhase.READY, UpdatePhase.DEFERRED)) {
                 onTrainingChanged()
             }
@@ -82,7 +87,7 @@ class UpdateManager(
         if (state.phase == UpdatePhase.DEFERRED && !trainingBusy()) {
             store.change { if (it.phase == UpdatePhase.DEFERRED) it.copy(
                 phase = if (it.pendingActionUri != null) UpdatePhase.APPROVAL_REQUIRED else UpdatePhase.READY,
-                message = if (it.pendingActionUri != null) "Update ready. Android needs your installation approval." else "Update ready. Your workout is saved.") else it }
+                notice = if (it.pendingActionUri != null) UpdateNotice.ReadyForApproval else UpdateNotice.ReadyWorkoutSaved) else it }
         }
         if (store.snapshot().phase in setOf(UpdatePhase.READY, UpdatePhase.DEFERRED)) attemptInstall(false)
     }
@@ -102,9 +107,7 @@ class UpdateManager(
         if (!enabled) return
         val s = store.snapshot()
         if (!UpdatePolicy.canCheck(s, manual, now())) {
-            if (manual) store.change { it.copy(message = if (now() < it.retryAt)
-                "GitHub checks are paused until ${java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(it.retryAt))}. Please retry afterward."
-                else "An update check just ran. Please wait a moment before checking again.") }
+            if (manual) store.change { it.copy(notice = if (now() < it.retryAt) UpdateNotice.ChecksPaused(it.retryAt) else UpdateNotice.CheckJustRan) }
             return
         }
         val request = OneTimeWorkRequestBuilder<UpdateCheckWorker>()
@@ -112,7 +115,7 @@ class UpdateManager(
             .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 1, TimeUnit.MINUTES).build()
         work.enqueueUniqueWork(CHECK_WORK, ExistingWorkPolicy.KEEP, request)
-        if (manual) store.change { it.copy(message = "Update check queued. A connection is required; your workouts remain available offline.") }
+        if (manual) store.change { it.copy(notice = UpdateNotice.CheckQueued) }
     }
 
     /** Foreground, periodic and manual work share one gate and the persisted throttle. */
@@ -122,7 +125,7 @@ class UpdateManager(
         try {
             val old = store.snapshot()
             if (!UpdatePolicy.canCheck(old, manual, now())) return@withContext now() < old.retryAt
-            store.change { it.copy(attemptedAt = now(), phase = if (it.available == null) UpdatePhase.CHECKING else it.phase, message = "Checking GitHub Releases…") }
+            store.change { it.copy(attemptedAt = now(), phase = if (it.available == null) UpdatePhase.CHECKING else it.phase, notice = UpdateNotice.Checking) }
             val installed = installedVersion(context).first
             val result = client.check(context.packageName, installed, Build.VERSION.SDK_INT, old.prereleases, old.cache)
             val current = store.snapshot()
@@ -139,11 +142,11 @@ class UpdateManager(
                     phase = if (protected || !changed && s.available != null) s.phase else if (candidate != null) UpdatePhase.AVAILABLE else UpdatePhase.IDLE,
                     generation = if (changed && !protected) s.generation + 1 else s.generation,
                     downloadedBytes = if (changed && !protected) 0 else s.downloadedBytes,
-                    message = when {
-                        protected -> s.message
-                        candidate != null -> if (!changed && s.phase == UpdatePhase.CANCELLED) s.message else "${candidate.metadata.versionName} is available."
-                        result.diagnostics.isNotEmpty() -> "No compatible update found. Some releases lack valid update.json metadata."
-                        else -> "You have the latest compatible version in this channel."
+                    notice = when {
+                        protected -> s.notice
+                        candidate != null -> if (!changed && s.phase == UpdatePhase.CANCELLED) s.notice else UpdateNotice.Available(candidate.metadata.versionName)
+                        result.diagnostics.isNotEmpty() -> UpdateNotice.NoCompatibleUpdate
+                        else -> UpdateNotice.UpToDate
                     })
             }
             if (saved.automatic && saved.available != null && saved.cancelledVersion != saved.available.metadata.versionCode &&
@@ -151,12 +154,13 @@ class UpdateManager(
             false
         } catch (e: Exception) {
             if (e is CancellationException) throw e
+            val problem = problemOf("The update check failed", e, network = true)
             store.change { s ->
                 val failures = s.checkFailures + 1
                 s.copy(checkFailures = failures,
                     retryAt = maxOf((e as? ReleaseCheckException)?.retryAtMillis ?: 0L, now() + UpdatePolicy.retryDelay(failures - 1)),
                     phase = if (s.available == null) UpdatePhase.FAILED else s.phase,
-                    message = "Update check could not finish: ${e.message ?: "connection unavailable"}. Training remains available offline.")
+                    notice = UpdateNotice.CheckFailed(problem))
             }
             true
         } finally { checkGate.unlock() }
@@ -201,8 +205,8 @@ class UpdateManager(
             s.copy(phase = if (s.phase in setOf(UpdatePhase.DOWNLOADING, UpdatePhase.VERIFYING)) s.phase
                 else if (s.wifiOnly) UpdatePhase.WAITING_FOR_WIFI else UpdatePhase.DOWNLOADING,
                 cancelledVersion = if (manual) 0 else s.cancelledVersion,
-                message = if (s.phase in setOf(UpdatePhase.DOWNLOADING, UpdatePhase.VERIFYING)) s.message
-                    else if (s.wifiOnly) "Waiting for unmetered Wi-Fi to download the update." else "Download queued.")
+                notice = if (s.phase in setOf(UpdatePhase.DOWNLOADING, UpdatePhase.VERIFYING)) s.notice
+                    else if (s.wifiOnly) UpdateNotice.WaitingForWifi else UpdateNotice.DownloadQueued)
         }
         val request = OneTimeWorkRequestBuilder<UpdateDownloadWorker>()
             .setInputData(workDataOf("generation" to updated.generation))
@@ -228,21 +232,21 @@ class UpdateManager(
             val destination = apkFile(candidate.metadata.versionCode)
             fun stillCurrent(s: UpdateSnapshot) = s.generation == generation && s.available == candidate && s.cancelledVersion != candidate.metadata.versionCode
             try {
-                store.change { if (stillCurrent(it)) it.copy(phase = UpdatePhase.DOWNLOADING, downloadedBytes = 0, message = "Downloading update…") else it }
+                store.change { if (stillCurrent(it)) it.copy(phase = UpdatePhase.DOWNLOADING, downloadedBytes = 0, notice = UpdateNotice.Downloading) else it }
                 ApkDownload().download(candidate, partial) { bytes ->
                     if (!stillCurrent(store.snapshot())) throw CancellationException("Update was cancelled or changed")
                     store.change { if (stillCurrent(it)) it.copy(downloadedBytes = bytes) else it }
                 }
                 currentCoroutineContext().ensureActive()
                 if (!stillCurrent(store.snapshot())) throw CancellationException("Update selection changed")
-                store.change { if (stillCurrent(it)) it.copy(phase = UpdatePhase.VERIFYING, message = "Verifying APK integrity and signing identity…") else it }
+                store.change { if (stillCurrent(it)) it.copy(phase = UpdatePhase.VERIFYING, notice = UpdateNotice.Verifying) else it }
                 ApkVerifier(context).verify(partial, candidate.metadata)
                 currentCoroutineContext().ensureActive()
                 if (!stillCurrent(store.snapshot())) throw CancellationException("Update selection changed")
-                if (destination.exists() && !destination.delete()) throw IOException("Cannot replace the old update file.")
-                if (!partial.renameTo(destination)) throw IOException("Cannot save the verified update.")
+                if (destination.exists() && !destination.delete()) throw ApkDownloadException(UpdateProblem.NOT_ENOUGH_STORAGE, "Cannot replace the old update file.")
+                if (!partial.renameTo(destination)) throw ApkDownloadException(UpdateProblem.NOT_ENOUGH_STORAGE, "Cannot save the verified update.")
                 val ready = store.change { if (stillCurrent(it)) it.copy(phase = UpdatePhase.READY, downloadedBytes = candidate.metadata.apkSize,
-                    message = "Update verified and ready to install.") else it }
+                    notice = UpdateNotice.Verified) else it }
                 if (stillCurrent(ready) && ready.phase == UpdatePhase.READY) {
                     notifications.ready(candidate.metadata.versionName)
                     attemptInstall(false)
@@ -251,8 +255,9 @@ class UpdateManager(
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
                 val retry = e is IOException && runAttempt < 4
+                val problem = problemOf("The update download failed", e, network = true)
                 store.change { if (stillCurrent(it)) it.copy(phase = if (retry) UpdatePhase.DOWNLOADING else UpdatePhase.FAILED,
-                    message = if (retry) "Download paused after a connection problem. It will retry with backoff." else "Update could not be downloaded or verified: ${e.message}") else it }
+                    notice = if (retry) UpdateNotice.DownloadRetrying else UpdateNotice.DownloadFailed(problem)) else it }
                 retry
             } finally { partial.delete() }
         }
@@ -269,7 +274,7 @@ class UpdateManager(
             cancelledVersion = if (markCancelled) it.available?.metadata?.versionCode ?: 0 else 0,
             sessionId = -1, pendingActionUri = null, sourcePermissionPending = false,
             installAttemptedVersion = if (markCancelled) it.available?.metadata?.versionCode ?: 0 else it.installAttemptedVersion,
-            message = if (markCancelled) "Update cancelled. It will wait for you to retry." else "Automatic download paused.") }
+            notice = if (markCancelled) UpdateNotice.Cancelled else UpdateNotice.AutoDownloadPaused) }
         notifications.clear()
     }
 
@@ -282,7 +287,7 @@ class UpdateManager(
             if (s.available == null || s.phase == UpdatePhase.INSTALLING || s.sourcePermissionPending) return@withContext null
             if (!installer.canRequestInstalls()) {
                 store.change { it.copy(phase = UpdatePhase.PERMISSION_REQUIRED, sourcePermissionPending = true,
-                    message = "Allow Mooscles to install its updates, then return here. Android may still ask you to confirm each update.") }
+                    notice = UpdateNotice.AllowInstalls) }
                 return@withContext installer.sourcePermissionIntent()
             }
             if (s.pendingActionUri != null) {
@@ -290,7 +295,7 @@ class UpdateManager(
                 if (intent != null) {
                     trainingGate.withLock {
                         if (trainingBusy()) { defer(); return@withContext null }
-                        store.change { it.copy(phase = UpdatePhase.INSTALLING, message = "Waiting for Android's installation confirmation.") }
+                        store.change { it.copy(phase = UpdatePhase.INSTALLING, notice = UpdateNotice.WaitingForConfirmation) }
                     }
                     return@withContext intent
                 }
@@ -306,13 +311,13 @@ class UpdateManager(
         val s = store.snapshot()
         if (cancelled && s.phase == UpdatePhase.INSTALLING && s.pendingActionUri != null) {
             store.change { it.copy(phase = UpdatePhase.APPROVAL_REQUIRED,
-                message = "Installation confirmation was closed. Tap Install when you are ready.") }
+                notice = UpdateNotice.ConfirmationClosed) }
         }
         onForeground()
     }
 
     private suspend fun defer() = store.change { it.copy(phase = UpdatePhase.DEFERRED,
-        message = "Update ready. Installation will wait until your workout is saved and your rest timer has stopped.") }
+        notice = UpdateNotice.Deferred) }
 
     private suspend fun attemptInstall(userInitiated: Boolean) = withContext(Dispatchers.IO) {
         if (!enabled) return@withContext
@@ -328,26 +333,27 @@ class UpdateManager(
                 if (trainingBusy()) { defer(); return@withLock }
                 val file = apkFile(candidate.metadata.versionCode)
                 if (!file.exists()) {
-                    store.change { it.copy(phase = UpdatePhase.FAILED, message = "The verified APK is missing. Download the update again.") }
+                    store.change { it.copy(phase = UpdatePhase.FAILED, notice = UpdateNotice.ApkMissing) }
                     return@withLock
                 }
                 if (!installer.canRequestInstalls()) {
                     store.change { it.copy(phase = UpdatePhase.PERMISSION_REQUIRED,
-                        message = "Update ready. Tap Install to allow updates from Mooscles when Android asks.") }
+                        notice = UpdateNotice.ReadyAllowWhenAsked) }
                     notifications.ready(candidate.metadata.versionName)
                     return@withLock
                 }
                 store.change { it.copy(phase = UpdatePhase.INSTALLING, installAttemptedVersion = candidate.metadata.versionCode,
-                    message = "Installing the verified update…") }
+                    notice = UpdateNotice.Installing) }
                 val session = installer.prepare(file, candidate.metadata)
                 preparedSession = session
                 store.change { it.copy(sessionId = session) }
                 installer.commit(session)
             }
         } catch (e: Exception) {
+            val problem = problemOf("The installation could not start", e, network = false)
             withContext(NonCancellable) {
                 val s = store.snapshot(); installer.abandon(preparedSession); installer.abandon(s.sessionId)
-                store.change { it.copy(phase = UpdatePhase.FAILED, sessionId = -1, message = "Installation could not start: ${e.message}. Retry when ready.") }
+                store.change { it.copy(phase = UpdatePhase.FAILED, sessionId = -1, notice = UpdateNotice.InstallStartFailed(problem)) }
             }
             if (e is CancellationException) throw e
         } finally { installGate.unlock() }
@@ -357,23 +363,26 @@ class UpdateManager(
         installGate.withLock {
         val current = store.snapshot()
         if (sessionId != current.sessionId) return
-        when (val outcome = InstallOutcomePolicy.fromStatus(status, message, pendingIntentUri)) {
+        when (val outcome = InstallOutcomePolicy.fromStatus(status, pendingIntentUri)) {
             is InstallOutcome.ApprovalRequired -> {
                 val busy = trainingBusy()
                 store.change { it.copy(phase = if (busy) UpdatePhase.DEFERRED else UpdatePhase.APPROVAL_REQUIRED,
                     pendingActionUri = outcome.intentUri,
-                    message = if (busy) "Update ready. Finish your workout before approving installation." else "Update ready. Android needs your installation approval.") }
+                    notice = if (busy) UpdateNotice.ReadyFinishWorkout else UpdateNotice.ReadyForApproval) }
                 notifications.ready(current.available?.metadata?.versionName.orEmpty())
             }
             InstallOutcome.Succeeded -> {
                 store.change { it.copy(phase = UpdatePhase.SUCCEEDED, pendingActionUri = null, sessionId = -1,
-                    sourcePermissionPending = false, message = "Update installed successfully.") }
+                    sourcePermissionPending = false, notice = UpdateNotice.Installed) }
             }
             InstallOutcome.Cancelled -> store.change { it.copy(phase = UpdatePhase.CANCELLED,
                 cancelledVersion = it.available?.metadata?.versionCode ?: 0,
-                sessionId = -1, pendingActionUri = null, message = "Installation cancelled. Your data is unchanged; retry when ready.") }
-            is InstallOutcome.Failed -> store.change { it.copy(phase = UpdatePhase.FAILED,
-                sessionId = -1, pendingActionUri = null, message = outcome.message) }
+                sessionId = -1, pendingActionUri = null, notice = UpdateNotice.InstallCancelled) }
+            is InstallOutcome.Failed -> {
+                android.util.Log.w(TAG, "The installation failed with status $status: $message")
+                store.change { it.copy(phase = UpdatePhase.FAILED,
+                    sessionId = -1, pendingActionUri = null, notice = UpdateNotice.InstallFailed(outcome.problem)) }
+            }
         }
         }
         if (status == PackageInstaller.STATUS_SUCCESS) reconcile()
@@ -391,7 +400,7 @@ class UpdateManager(
             store.change { it.copy(phase = UpdatePhase.SUCCEEDED, available = null, downloadedBytes = 0,
                 sessionId = -1, pendingActionUri = null, sourcePermissionPending = false, installAttemptedVersion = 0,
                 cancelledVersion = 0, lastInstalledVersion = installed, generation = it.generation + 1,
-                message = "Updated to ${installedVersion(context).second}. Your workout data is preserved.") }
+                notice = UpdateNotice.UpdatedTo(installedVersion(context).second)) }
             directory.listFiles()?.forEach { it.delete() }
             notifications.clear()
         } else {
@@ -400,7 +409,7 @@ class UpdateManager(
             if (s.phase == UpdatePhase.INSTALLING && s.sessionId < 0 || s.sessionId >= 0 && installer.sessionSealed(s.sessionId) != true) {
                 installer.abandon(s.sessionId)
                 store.change { it.copy(sessionId = -1, pendingActionUri = null, phase = UpdatePhase.FAILED,
-                    message = "The previous installation did not complete. Tap Install to retry.") }
+                    notice = UpdateNotice.PreviousInstallIncomplete) }
             }
             val keep = s.available?.metadata?.versionCode
             directory.listFiles()?.filter { it.name != "update-$keep.apk" && !it.name.startsWith("update-$keep-") }?.forEach { it.delete() }
@@ -413,15 +422,24 @@ class UpdateManager(
         return capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
     }
 
+    /** The screen only gets the reason, so the raw text goes to the log, once per failure. */
+    private fun problemOf(what: String, error: Exception, network: Boolean): UpdateProblem {
+        // The message goes in the line too: Log drops the trace of an unknown host.
+        android.util.Log.w(TAG, "$what: ${error.message}", error)
+        return UpdateProblems.from(error, network)
+    }
+
     private suspend fun report(error: Exception) {
-        try { store.change { it.copy(message = "Updater: ${error.message}. Your workouts are unaffected.") } }
+        val problem = problemOf("The updater failed on returning to the app", error, network = false)
+        try { store.change { it.copy(notice = UpdateNotice.UpdaterFailed(problem)) } }
         catch (failure: Exception) {
             if (failure is CancellationException) throw failure
-            android.util.Log.w("MoosclesUpdater", "Update storage is unavailable", failure)
+            android.util.Log.w(TAG, "Update storage is unavailable", failure)
         }
     }
 
     companion object {
+        private const val TAG = "MoosclesUpdater"
         const val PERIODIC_WORK = "mooscles-update-periodic"
         const val CHECK_WORK = "mooscles-update-check"
         const val DOWNLOAD_WORK = "mooscles-update-download"

@@ -9,27 +9,28 @@ import android.content.pm.PackageInstaller
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import com.mooscles.ui.UpdateProblem
 import java.io.File
 
 sealed interface InstallOutcome {
     data class ApprovalRequired(val intentUri: String) : InstallOutcome
     data object Succeeded : InstallOutcome
     data object Cancelled : InstallOutcome
-    data class Failed(val message: String) : InstallOutcome
+    data class Failed(val problem: UpdateProblem) : InstallOutcome
 }
 
 object InstallOutcomePolicy {
-    fun fromStatus(status: Int, message: String?, approvalUri: String?): InstallOutcome = when (status) {
+    fun fromStatus(status: Int, approvalUri: String?): InstallOutcome = when (status) {
         PackageInstaller.STATUS_PENDING_USER_ACTION -> if (approvalUri != null) InstallOutcome.ApprovalRequired(approvalUri)
-            else InstallOutcome.Failed("Android requested approval without a usable installation confirmation. Retry the update.")
+            else InstallOutcome.Failed(UpdateProblem.ANDROID_REFUSED)
         PackageInstaller.STATUS_SUCCESS -> InstallOutcome.Succeeded
         PackageInstaller.STATUS_FAILURE_ABORTED -> InstallOutcome.Cancelled
-        PackageInstaller.STATUS_FAILURE_BLOCKED -> InstallOutcome.Failed("Android blocked this update. Check the install permission or device policy, then retry.")
-        PackageInstaller.STATUS_FAILURE_CONFLICT -> InstallOutcome.Failed("The installed app conflicts with this APK. A compatible signing key is required.")
-        PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> InstallOutcome.Failed("This APK is incompatible with this device.")
-        PackageInstaller.STATUS_FAILURE_INVALID -> InstallOutcome.Failed("Android could not verify this APK. Download the update again.")
-        PackageInstaller.STATUS_FAILURE_STORAGE -> InstallOutcome.Failed("There is not enough storage to install the update.")
-        else -> InstallOutcome.Failed(message?.take(500)?.takeIf(String::isNotBlank) ?: "Android could not install this update. You can retry it in Settings.")
+        PackageInstaller.STATUS_FAILURE_BLOCKED -> InstallOutcome.Failed(UpdateProblem.ANDROID_REFUSED)
+        PackageInstaller.STATUS_FAILURE_CONFLICT -> InstallOutcome.Failed(UpdateProblem.SIGNING_MISMATCH)
+        PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> InstallOutcome.Failed(UpdateProblem.NEEDS_NEWER_ANDROID)
+        PackageInstaller.STATUS_FAILURE_INVALID -> InstallOutcome.Failed(UpdateProblem.ANDROID_REFUSED)
+        PackageInstaller.STATUS_FAILURE_STORAGE -> InstallOutcome.Failed(UpdateProblem.NOT_ENOUGH_STORAGE)
+        else -> InstallOutcome.Failed(UpdateProblem.UNKNOWN)
     }
 }
 
@@ -75,7 +76,7 @@ class UpdateInstaller(context: Context) {
     }
 
     fun commit(sessionId: Int) {
-        require(sessionExists(sessionId)) { "The update installation session no longer exists. Please retry." }
+        if (!sessionExists(sessionId)) throw ApkVerificationException(UpdateProblem.ANDROID_REFUSED, "The update installation session no longer exists. Please retry.")
         val result = Intent(context, InstallStatusReceiver::class.java).apply {
             action = ACTION_INSTALL_RESULT
             // A unique, immutable routing key is distinct from PackageInstaller's fill-in extras.

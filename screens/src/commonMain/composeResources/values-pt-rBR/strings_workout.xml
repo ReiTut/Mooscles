@@ -98,6 +98,7 @@
     <!-- The rest timer of the workout: the dock's name, the expanded timer's title and what comes next. -->
     <string name="workout_timer_title">Descanso · %1$s · série %2$d de %3$d</string>
     <string name="workout_timer_title_short">Descanso · %1$s</string>
+    <string name="workout_timer_default_name">Timer de descanso</string>
     <string name="workout_up_next_value">série %1$d · %2$s × %3$d</string>
     <string name="workout_up_next_reps">série %1$d · %2$s</string>
     <string name="workout_up_next_set">série %1$d</string>

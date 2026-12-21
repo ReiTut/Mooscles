@@ -423,6 +423,28 @@ class ShellNavigationHostTest {
         compose.runOnIdle { assertEquals(2, calls.count { it == "clearError:" }) }
     }
 
+    /** The Settings route still uses the global snackbar: a failed change there speaks the app language too. */
+    @Test @Config(qualifiers = "+pt-rBR")
+    fun aFailedSettingShowsTheLocalizedErrorInTheSnackbar() {
+        show(UiState(loading = false))
+        compose.onNodeWithContentDescription("Configurações").performClick()
+        compose.runOnIdle { state.value = state.value.copy(error = "Unable to save this change.", errorCode = UiError.SAVE_FAILED) }
+        compose.onNodeWithText("Não foi possível salvar a última mudança. Seus dados continuam no aparelho.").assertIsDisplayed()
+        compose.onNodeWithText("Unable to save this change.").assertDoesNotExist()
+        // Without a code, still never the English text.
+        compose.runOnIdle { state.value = state.value.copy(error = null, errorCode = null) }
+        compose.runOnIdle { state.value = state.value.copy(error = "Raw failure") }
+        compose.onNodeWithText("Raw failure").assertDoesNotExist()
+    }
+
+    @Test @Config(qualifiers = "+pt-rBR")
+    fun aRestWithoutAnExerciseIsNamedInTheAppLanguage() {
+        show(activeState().copy(timer = TimerUi(remainingSeconds = 90, durationSeconds = 120, running = true)))
+        openFromTheBar()
+        compose.onNodeWithText("Timer de descanso", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("Rest timer", useUnmergedTree = true).assertDoesNotExist()
+    }
+
     @Test fun workoutRequestOpensTheWorkoutOnce() {
         state = mutableStateOf(activeState())
         val request = mutableLongStateOf(0L)

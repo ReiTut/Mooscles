@@ -16,4 +16,8 @@
     <string name="rest_finished_title">Rest is over</string>
     <!-- %1$s: exercise name; %2$d: number of the next pending set of that exercise. -->
     <string name="rest_finished_text">Next: %1$s, set %2$d</string>
+    <!-- A rest that belongs to no exercise. -->
+    <string name="rest_default_name">Rest timer</string>
+    <!-- The language of the catalog's exercise names in this file: "en" or "pt-BR", as :screens' catalog_names_language. -->
+    <string name="rest_catalog_language">en</string>
 </resources>

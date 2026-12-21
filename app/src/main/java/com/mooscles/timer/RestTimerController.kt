@@ -12,6 +12,7 @@ import androidx.core.content.ContextCompat
 import com.mooscles.MainActivity
 import com.mooscles.MoosclesApplication
 import com.mooscles.R
+import com.mooscles.data.WorkoutExercise
 import com.mooscles.moosclesStore
 import com.mooscles.ui.TimerUi
 import kotlinx.coroutines.*
@@ -33,6 +34,10 @@ class RestTimerController(
     /** The number of the next pending set of a workout exercise, for the notifications' text. */
     private val pendingSet: suspend (workoutExerciseId: String) -> Int? = { id ->
         (context.applicationContext as MoosclesApplication).repository.pendingSetNumber(id)
+    },
+    /** The timer's exercise in the workout, for its name in the notifications' language. */
+    private val workoutExercise: suspend (workoutExerciseId: String) -> WorkoutExercise? = { id ->
+        (context.applicationContext as MoosclesApplication).repository.workoutExercise(id)
     },
 ) : RestTimer {
     private val mutex = Mutex()
@@ -131,11 +136,14 @@ class RestTimerController(
     private fun showsProgress(s: RestTimerState) = s.paused || (s.running && s.remaining(now()) > 0)
     private fun mayNotify() = Build.VERSION.SDK_INT < 33 ||
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
-    private suspend fun nextSet(s: RestTimerState): Int? {
+    // Without the pending set the text names the exercise alone; without the exercise it uses the saved name.
+    private suspend fun nextSet(s: RestTimerState): Int? = lookup(s, pendingSet)
+    private suspend fun exerciseName(s: RestTimerState) = texts.exerciseName(lookup(s, workoutExercise), s.exerciseName)
+    private suspend fun <T> lookup(s: RestTimerState, read: suspend (String) -> T?): T? {
         val id = s.workoutExerciseId ?: return null
-        return try { pendingSet(id) } catch (failure: Exception) {
+        return try { read(id) } catch (failure: Exception) {
             if (failure is CancellationException) throw failure
-            null // The text then names the exercise alone.
+            null
         }
     }
     /** Opens the workout; both rest notifications use it (decision 25). */
@@ -152,12 +160,13 @@ class RestTimerController(
     private suspend fun postProgress(s: RestTimerState) {
         if (!mayNotify()) return
         val next = nextSet(s)
-        // The Activity may have come to the front while the set was read.
+        val name = exerciseName(s)
+        // The Activity may have come to the front while these were read.
         if (inFront.value) return
         val builder = NotificationCompat.Builder(context, RestNotifications.PROGRESS_CHANNEL)
             .setSmallIcon(R.drawable.ic_rest_notification)
             .setContentTitle(texts.progressTitle)
-            .setContentText(texts.progressText(s.exerciseName, next))
+            .setContentText(texts.progressText(name, next))
             .setContentIntent(openWorkout())
             .setOngoing(true).setOnlyAlertOnce(true).setSilent(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
@@ -230,7 +239,7 @@ class RestTimerController(
                 }
             } else if (mayNotify()) {
                 val notification = NotificationCompat.Builder(context, RestNotifications.CHANNEL).setSmallIcon(R.drawable.ic_rest_notification)
-                    .setContentTitle(texts.finishedTitle).setContentText(texts.finishedText(s.exerciseName, nextSet(s)))
+                    .setContentTitle(texts.finishedTitle).setContentText(texts.finishedText(exerciseName(s), nextSet(s)))
                     .setContentIntent(openWorkout()).setAutoCancel(true).setPriority(NotificationCompat.PRIORITY_HIGH).build()
                 notifications.notify(RestNotifications.FINISHED_ID, notification)
             }

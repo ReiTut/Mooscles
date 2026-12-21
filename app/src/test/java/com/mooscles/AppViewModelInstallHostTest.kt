@@ -125,7 +125,7 @@ class AppViewModelInstallHostTest {
             }
 
             val state = updateState()
-            assertFalse("attempt $attempt: the pending permission was consumed (${state.message})", state.sourcePermissionPending)
+            assertFalse("attempt $attempt: the pending permission was consumed (${state.notice})", state.sourcePermissionPending)
             assertEquals("attempt $attempt: the install continued instead of waiting for a second tap",
                 UpdatePhase.FAILED, state.phase)
         }

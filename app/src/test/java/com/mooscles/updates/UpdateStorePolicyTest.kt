@@ -11,9 +11,12 @@ import androidx.room.Room
 import androidx.sqlite.driver.AndroidSQLiteDriver
 import androidx.test.core.app.ApplicationProvider
 import com.mooscles.AppPreferences
+import com.mooscles.UpdateNoticeSamples
 import com.mooscles.data.WorkoutDatabase
 import com.mooscles.data.WorkoutRepository
+import com.mooscles.ui.UpdateNotice
 import com.mooscles.ui.UpdatePhase
+import com.mooscles.ui.UpdateProblem
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -126,7 +129,7 @@ class UpdateStorePolicyTest {
             sessionId = 42, pendingActionUri = "intent:#Intent;action=android.content.pm.action.CONFIRM_INSTALL;end",
             sourcePermissionPending = true, installAttemptedVersion = candidate.metadata.versionCode,
             cancelledVersion = candidate.metadata.versionCode, checkFailures = 3, retryAt = 9_000_000,
-            lastInstalledVersion = candidate.metadata.versionCode - 1, message = "Wait for approval") }
+            lastInstalledVersion = candidate.metadata.versionCode - 1, notice = UpdateNotice.ReadyForApproval) }
         reopen()
         assertEquals(saved, store.snapshot())
     }
@@ -140,9 +143,55 @@ class UpdateStorePolicyTest {
     @Test fun corruptedSavedUpdateStateRecoversWithoutTouchingTrainingState() {
         val failed = UpdateStore.decode("{corrupted")
         assertEquals(UpdatePhase.FAILED, failed.phase)
-        assertTrue(failed.message!!.contains("workout data"))
+        assertEquals(UpdateNotice.StateUnreadable, failed.notice)
         assertTrue(failed.automatic)
         assertNull(failed.available)
+    }
+
+    @Test fun everyNoticeSurvivesARestart() {
+        for (notice in UpdateNoticeSamples.all) {
+            assertEquals(notice, UpdateStore.decode(UpdateStore.encode(UpdateSnapshot(notice = notice))).notice)
+        }
+        assertNull(UpdateStore.decode(UpdateStore.encode(UpdateSnapshot())).notice)
+    }
+
+    /** What is on a phone that updates from Build 46: an English "message" and no "notice". */
+    @Test fun stateSavedByOlderBuildsKeepsEverythingButTheEnglishMessage() {
+        val saved = UpdateSnapshot(automatic = false, wifiOnly = false, prereleases = true, phase = UpdatePhase.READY,
+            available = available(), checkedAt = 5, attemptedAt = 4, retryAt = 3, checkFailures = 2,
+            cache = ReleaseCache(mapOf(ReleaseUrls.API_URL to CachedResponse("etag", "[]"))), downloadedBytes = 2000,
+            generation = 7, cancelledVersion = 1, sessionId = 42, pendingActionUri = "system-approval",
+            sourcePermissionPending = true, installAttemptedVersion = 8, lastInstalledVersion = 46)
+        val legacy = JSONObject(UpdateStore.encode(saved)).put("message", "Update verified and ready to install.").toString()
+        assertEquals(saved, UpdateStore.decode(legacy))
+        // The English text does not stay on disk either.
+        assertFalse(JSONObject(UpdateStore.encode(UpdateStore.decode(legacy))).has("message"))
+    }
+
+    @Test fun aNoticeThisBuildCannotReadIsDroppedAndTheRestStays() {
+        fun decoded(notice: JSONObject): UpdateSnapshot {
+            val json = JSONObject(UpdateStore.encode(UpdateSnapshot(phase = UpdatePhase.FAILED, generation = 7)))
+            return UpdateStore.decode(json.put("notice", notice).toString())
+        }
+        for (unreadable in listOf(JSONObject(), JSONObject().put("code", "FROM_THE_FUTURE"),
+            JSONObject().put("code", "AVAILABLE"), JSONObject().put("code", "UPDATED_TO").put("version", " "),
+            JSONObject().put("code", "CHECKS_PAUSED"), JSONObject().put("code", "CHECK_FAILED"))) {
+            assertEquals("$unreadable", UpdateSnapshot(phase = UpdatePhase.FAILED, generation = 7), decoded(unreadable))
+        }
+        assertEquals(UpdateNotice.CheckFailed(UpdateProblem.UNKNOWN),
+            decoded(JSONObject().put("code", "CHECK_FAILED").put("problem", "FROM_THE_FUTURE")).notice)
+    }
+
+    @Test fun unavailableNotesAreAFlagAlsoForTheSentenceOlderBuildsSaved() {
+        val plain = available()
+        val flagged = plain.copy(releaseNotes = "", notesUnavailable = true)
+        assertEquals(flagged, UpdateJson.decodeAvailable(UpdateJson.encodeAvailable(flagged)))
+        // Without the flag the JSON is the one Build 46 wrote.
+        assertFalse(JSONObject(UpdateJson.encodeAvailable(plain)).has("notesUnavailable"))
+        assertEquals(plain, UpdateJson.decodeAvailable(UpdateJson.encodeAvailable(plain)))
+        val legacy = plain.copy(releaseNotes =
+            "GitHub limited update checks, so the release notes could not be loaded. They are on the release page.")
+        assertEquals(flagged, UpdateJson.decodeAvailable(UpdateJson.encodeAvailable(legacy)))
     }
 
     @Test fun foregroundAndManualThrottleHaveDifferentIntervalsAndBothHonorRateLimit() {
@@ -207,6 +256,7 @@ class UpdateStorePolicyTest {
         val failed = store.snapshot()
         assertEquals(UpdatePhase.FAILED, failed.phase)
         assertEquals(1, failed.checkFailures)
+        assertEquals(UpdateNotice.CheckFailed(UpdateProblem.CONNECTION), failed.notice)
         assertEquals(now + 60_000, failed.retryAt)
         reopen()
         assertTrue(manager(offline).check(true))
@@ -228,6 +278,7 @@ class UpdateStorePolicyTest {
             if (limited) HttpResponse(429, mapOf("Retry-After" to "300")) else HttpResponse(200, body = "[]")
         }
         assertTrue(manager(transport).check(false))
+        assertEquals(UpdateNotice.CheckFailed(UpdateProblem.RATE_LIMITED), store.snapshot().notice)
         assertEquals(now + 300_000, store.snapshot().retryAt)
         reopen()
         now += 299_000
@@ -268,7 +319,7 @@ class UpdateStorePolicyTest {
         updater.onInstallerResult(42, PackageInstaller.STATUS_PENDING_USER_ACTION, null, "system-approval")
         assertEquals(UpdatePhase.DEFERRED, store.snapshot().phase)
         assertEquals("system-approval", store.snapshot().pendingActionUri)
-        assertTrue(store.snapshot().message!!.contains("Finish your workout"))
+        assertEquals(UpdateNotice.ReadyFinishWorkout, store.snapshot().notice)
     }
 
     @Test fun deferredManualUpdateBecomesReadyWhenTrainingFinishesWithAutomaticUpdatesDisabled() = runBlocking {
@@ -286,7 +337,7 @@ class UpdateStorePolicyTest {
         assertEquals(UpdatePhase.READY, ready.phase)
         assertEquals(candidate, ready.available)
         assertEquals(-1, ready.sessionId)
-        assertTrue(ready.message!!.contains("workout is saved"))
+        assertEquals(UpdateNotice.ReadyWorkoutSaved, ready.notice)
         reopen()
         assertEquals(UpdatePhase.READY, store.snapshot().phase)
     }
@@ -305,7 +356,7 @@ class UpdateStorePolicyTest {
         assertEquals(UpdatePhase.APPROVAL_REQUIRED, approval.phase)
         assertEquals("pending-system-approval", approval.pendingActionUri)
         assertEquals(42, approval.sessionId)
-        assertTrue(approval.message!!.contains("installation approval"))
+        assertEquals(UpdateNotice.ReadyForApproval, approval.notice)
         reopen()
         assertEquals(approval, store.snapshot())
     }
@@ -325,7 +376,7 @@ class UpdateStorePolicyTest {
         assertEquals(UpdatePhase.FAILED, failed.phase)
         assertEquals(candidate, failed.available)
         assertEquals(-1, failed.sessionId)
-        assertTrue(failed.message!!.contains("storage"))
+        assertEquals(UpdateNotice.InstallFailed(UpdateProblem.NOT_ENOUGH_STORAGE), failed.notice)
     }
 
     @Test fun installedVersionCleanupDeletesOnlyUpdaterFilesAndPreservesRealWorkoutDatabaseAndPreferences() = runBlocking {

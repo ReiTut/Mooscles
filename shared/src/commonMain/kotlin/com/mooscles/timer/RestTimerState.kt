@@ -4,7 +4,7 @@ import com.mooscles.domain.RestDuration
 
 /** Wall-clock deadline survives process death and includes time spent outside the app. */
 data class RestTimerState(
-    val token: Long = 0, val exerciseName: String = "Rest timer",
+    val token: Long = 0, val exerciseName: String = DEFAULT_NAME,
     val durationMillis: Long = RestDuration.DEFAULT_SECONDS * 1000L,
     val deadline: Long = 0, val pausedMillis: Long = 0, val finished: Boolean = false,
     val workoutId: String? = null,
@@ -53,5 +53,9 @@ data class RestTimerState(
             intervalMillis = adjustedInterval)
     }
 
-    companion object { const val MAX_MILLIS = RestDuration.MAX_SECONDS * 1000L }
+    companion object {
+        const val MAX_MILLIS = RestDuration.MAX_SECONDS * 1000L
+        /** What is saved for a rest without an exercise. Screens and notifications show their own words for it. */
+        const val DEFAULT_NAME = "Rest timer"
+    }
 }

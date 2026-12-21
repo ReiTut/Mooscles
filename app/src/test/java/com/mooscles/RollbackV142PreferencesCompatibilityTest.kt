@@ -163,7 +163,7 @@ class RollbackV142PreferencesCompatibilityTest {
         assertEquals(12L, snapshot.lastInstalledVersion)
         assertTrue(snapshot.sourcePermissionPending)
         assertTrue(snapshot.pendingActionUri!!.contains("CONFIRM_INSTALL"))
-        assertEquals("Await Android installation confirmation", snapshot.message)
+        assertNull(snapshot.notice) // The English "message" of old builds is not read.
         assertEquals(1, snapshot.cache.responses.size)
         updaterReader.cancelAndJoin()
         val (again, _) = store(updaterFile)

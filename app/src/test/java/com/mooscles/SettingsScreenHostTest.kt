@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import com.mooscles.backup.ImportSummary
 import com.mooscles.designsystem.i18n.LocalAppLocale
 import com.mooscles.designsystem.i18n.ProvideAppLocale
+import com.mooscles.ui.BackupNotice
 import com.mooscles.ui.BackupUi
 import com.mooscles.ui.DeveloperGallery
 import com.mooscles.ui.MoosclesActions
@@ -58,7 +59,9 @@ import com.mooscles.ui.SETTINGS_TOP_BAR_TAG
 import com.mooscles.ui.PreferencesUi
 import com.mooscles.ui.SettingsScreen
 import com.mooscles.ui.UiState
+import com.mooscles.ui.UpdateNotice
 import com.mooscles.ui.UpdatePhase
+import com.mooscles.ui.UpdateProblem
 import com.mooscles.ui.UpdateUi
 import java.lang.reflect.Proxy
 import org.junit.After
@@ -127,7 +130,7 @@ class SettingsScreenHostTest {
         phase("update-download", offered.copy(phase = UpdatePhase.CANCELLED))
         phase("update-cancel", offered.copy(phase = UpdatePhase.WAITING_FOR_WIFI))
 
-        compose.runOnIdle { state.value = state.value.copy(backup = BackupUi(message = "Exported 1 workout, 0 routines and 0 custom exercises")) }
+        compose.runOnIdle { state.value = state.value.copy(backup = BackupUi(notice = BackupNotice.Exported(1, 0, 0))) }
         reach(hasTestTag("data-message-dismiss")).performClick()
         fun dialog(summary: ImportSummary, button: String) {
             compose.runOnIdle { state.value = state.value.copy(backup = BackupUi(pendingImport = summary)) }
@@ -233,9 +236,9 @@ class SettingsScreenHostTest {
         repeat(DeveloperGallery.TAPS - 1) { DeveloperGallery.registerVersionTap(100L * (it + 1)) }
         val notes = "Melhorias no registro de treino. ".repeat(20)
         val offered = installed.copy(availableVersionName = "1.5.0", availableVersionCode = 17, releaseNotes = notes,
-            message = "The download will resume when the connection returns.", lastCheckedAt = 1_798_000_000_000L)
+            notice = UpdateNotice.InstallStartFailed(UpdateProblem.ANDROID_REFUSED), lastCheckedAt = 1_798_000_000_000L)
         val state = mutableStateOf(UiState(loading = false, updates = offered.copy(phase = UpdatePhase.DEFERRED),
-            backup = BackupUi(message = "This file is not a Mooscles backup.", messageIsError = true)))
+            backup = BackupUi(notice = BackupNotice.NotABackup)))
         compose.setContent {
             ProvideAppLocale("pt-BR") {
                 val density = LocalDensity.current

@@ -16,7 +16,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.mooscles.ui.UpdateActions
+import com.mooscles.designsystem.i18n.ProvideAppLocale
+import com.mooscles.ui.UpdateNotice
 import com.mooscles.ui.UpdatePhase
+import com.mooscles.ui.UpdateProblem
 import com.mooscles.ui.UpdateSection
 import com.mooscles.ui.UpdateUi
 import org.junit.Assert.assertEquals
@@ -58,7 +61,7 @@ class UpdateSectionHostTest {
         compose.onNodeWithTag("update-progress").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("update-cancel").performScrollTo().performClick()
         compose.onNodeWithTag("update-check").performScrollTo().assertIsNotEnabled()
-        compose.runOnIdle { state.value = state.value.copy(phase = UpdatePhase.FAILED, message = "Download interrupted. Try again when connected.") }
+        compose.runOnIdle { state.value = state.value.copy(phase = UpdatePhase.FAILED, notice = UpdateNotice.DownloadFailed(UpdateProblem.CONNECTION)) }
         compose.onNodeWithTag("update-retry").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(listOf("cancel", "download"), actions.calls) }
     }
@@ -97,6 +100,28 @@ class UpdateSectionHostTest {
         compose.runOnIdle { state.value = state.value.copy(verifiedApkReady = false) }
         compose.onNodeWithText("Download again").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(listOf("install", "install", "download"), actions.calls) }
+    }
+
+    @Test
+    fun noticesAndMissingNotesFollowTheAppLanguage() {
+        val state = mutableStateOf(UpdateUi(
+            installedVersionName = "1.6.2", installedVersionCode = 46, availableVersionName = "1.6.3", availableVersionCode = 47,
+            phase = UpdatePhase.AVAILABLE, notice = UpdateNotice.Available("1.6.3"), releaseNotesUnavailable = true,
+        ))
+        compose.setContent {
+            ProvideAppLocale("pt-BR") {
+                MoosclesTheme("light") { Column(Modifier.verticalScroll(rememberScrollState())) { UpdateSection(state.value, CapturedUpdateActions()) } }
+            }
+        }
+        compose.onNodeWithText("A versão 1.6.3 está disponível.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("O GitHub limitou as buscas, e as notas da versão não foram carregadas. Elas estão na página da versão.")
+            .performScrollTo().assertIsDisplayed()
+        compose.runOnIdle { state.value = state.value.copy(phase = UpdatePhase.FAILED, notice = UpdateNotice.CheckFailed(UpdateProblem.CONNECTION)) }
+        compose.onNodeWithText("A busca não terminou. Não foi possível acessar o GitHub. Verifique sua conexão. " +
+            "Seus treinos continuam disponíveis offline.").performScrollTo().assertIsDisplayed()
+        // Notes that did load are shown as written.
+        compose.runOnIdle { state.value = state.value.copy(releaseNotes = "Better figures.", releaseNotesUnavailable = false) }
+        compose.onNodeWithText("Better figures.").performScrollTo().assertIsDisplayed()
     }
 
     private fun show(state: UpdateUi, actions: UpdateActions) {

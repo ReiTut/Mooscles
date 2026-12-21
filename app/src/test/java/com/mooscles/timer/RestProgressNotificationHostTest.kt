@@ -16,6 +16,7 @@ import com.mooscles.MoosclesApplication
 import com.mooscles.data.Equipment
 import com.mooscles.data.LoadConvention
 import com.mooscles.data.MuscleGroup
+import com.mooscles.data.WorkoutExercise
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
@@ -23,6 +24,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.test.TestScope
@@ -58,6 +60,7 @@ class RestProgressNotificationHostTest {
     private val manager = app.getSystemService(NotificationManager::class.java)
     private var now = System.currentTimeMillis()
     private val pending = mutableMapOf("entry" to 2)
+    private val exercises = mutableMapOf<String, WorkoutExercise>()
 
     @Before fun grant() { shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS) }
 
@@ -66,7 +69,7 @@ class RestProgressNotificationHostTest {
         controllerIn(backgroundScope, persistence, foreground)
     private fun controllerIn(scope: CoroutineScope, persistence: RestTimerPersistence, foreground: Boolean) =
         RestTimerController(app, scope, persistence, activeWorkoutId = { "active" }, sessionChanges = flowOf("active"),
-            now = { now }, pendingSet = { pending[it] }).also { it.foreground = foreground }
+            now = { now }, pendingSet = { pending[it] }, workoutExercise = { exercises[it] }).also { it.foreground = foreground }
 
     private fun progress(): Notification? = shadowOf(manager).getNotification(RestNotifications.PROGRESS_ID)
     private fun finished(): Notification? = shadowOf(manager).getNotification(1)
@@ -233,6 +236,57 @@ class RestProgressNotificationHostTest {
         settle()
         assertEquals("Descanso acabou", finished()!!.title())
         assertEquals("Próxima: Supino reto, série 5", finished()!!.text())
+    }
+
+    private fun entry(exerciseId: String, name: String) = WorkoutExercise("entry", "active", exerciseId, name,
+        MuscleGroup.CHEST, Equipment.BARBELL, LoadConvention.TOTAL_LOAD)
+
+    /** The texts of the progress and the finished notification of one rest saved as [savedName]. */
+    private fun TestScope.restTexts(timer: RestTimerController, savedName: String, entryId: String? = "entry"): List<String?> {
+        backgroundScope.launch { timer.start(savedName, 30, entryId) }
+        settle()
+        val running = progress()!!.text()
+        now += 30_000
+        settle()
+        return listOf(running, finished()!!.text())
+    }
+
+    @Test @Config(qualifiers = "pt-rBR")
+    fun aCatalogExerciseIsNamedInTheAppLanguage() = runTest {
+        // The history keeps the name written when the set was logged; here an old one.
+        exercises["entry"] = entry("catalog_barbell_bench_flat", "Barbell bench")
+        val timer = controller(persistence())
+        runCurrent()
+        assertEquals(listOf("Supino reto com barra · a seguir série 2", "Próxima: Supino reto com barra, série 2"),
+            restTexts(timer, "Barbell bench press"))
+        // The saved timer keeps what it was started with.
+        assertEquals("Barbell bench press", timer.state.value.exerciseName)
+    }
+
+    @Test @Config(qualifiers = "pt-rBR")
+    fun aCustomExerciseKeepsItsName() = runTest {
+        exercises["entry"] = entry("custom-1", "Bench press")
+        val timer = controller(persistence())
+        runCurrent()
+        assertEquals(listOf("Bench press · a seguir série 2", "Próxima: Bench press, série 2"), restTexts(timer, "Old name"))
+    }
+
+    @Test @Config(qualifiers = "pt-rBR")
+    fun withoutTheExerciseTheSavedNameStays() = runTest {
+        pending.clear()
+        val timer = controller(persistence())
+        runCurrent()
+        assertEquals(listOf("Barbell bench press", "Barbell bench press"), restTexts(timer, "Barbell bench press"))
+        // The default name is not an exercise: it follows the language.
+        assertEquals(listOf("Timer de descanso", "Timer de descanso"), restTexts(timer, "Rest timer", entryId = null))
+        assertEquals(listOf("Timer de descanso", "Timer de descanso"), restTexts(timer, "", entryId = null))
+    }
+
+    @Test fun aFailedExerciseReadStillPostsTheSavedName() = runTest {
+        val timer = RestTimerController(app, backgroundScope, persistence(), activeWorkoutId = { "active" },
+            sessionChanges = flowOf("active"), now = { now }, pendingSet = { pending[it] }, workoutExercise = { error("closed") })
+        runCurrent()
+        assertEquals(listOf("Bench press · next set 2", "Next: Bench press, set 2"), restTexts(timer, "Bench press"))
     }
 
     @Test fun restChannelKeepsItsIdAndImportance() = runTest {

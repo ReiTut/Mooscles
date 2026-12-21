@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The "update ready" notification. Android resources, not the design system's: it is built outside Compose. -->
+<resources>
+    <string name="update_channel_name">App updates</string>
+    <string name="update_ready_title">Mooscles update ready</string>
+    <!-- %1$s: the version name, such as 1.6.2. -->
+    <string name="update_ready_text">Version %1$s is ready. Open Settings when you have finished training.</string>
+</resources>

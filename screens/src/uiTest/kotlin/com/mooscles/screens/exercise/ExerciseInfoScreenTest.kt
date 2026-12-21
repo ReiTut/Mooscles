@@ -97,8 +97,9 @@ class ExerciseInfoScreenTest {
     private val squat = catalog("barbell_back_squat_high_bar")
     private val curl = catalog("dumbbell_curl_standing")
     private val frontSquat = catalog("barbell_front_squat")
+    private val gripper = catalog("hand_gripper")
     private val mine = ExerciseUi("custom-ze", "Supino articulado do Zé", "Chest", "Plate-loaded machine", custom = true)
-    private val exercises = listOf(bench, squat, curl, frontSquat, mine)
+    private val exercises = listOf(bench, squat, curl, frontSquat, gripper, mine)
 
     private fun catalog(stableId: String): ExerciseUi {
         val entry = ExerciseCatalog.exercises.single { it.id == "catalog_$stableId" }
@@ -364,6 +365,16 @@ class ExerciseInfoScreenTest {
         assertTrue(map.width <= 360.dp + 0.5.dp, "map $map")
         onNode(hasText("Músculos") and hasAnyAncestor(hasTestTag(ExerciseInfoTags.MUSCLES)), useUnmergedTree = true)
             .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+    }
+
+    /** The hand gripper trains the forearms only: no "Secundários" in the legend. */
+    @Test
+    fun legendHidesSecondaryWithoutSecondaryMuscles() = runComposeUiTest {
+        show(gripper)
+        onNodeWithTag(ExerciseInfoTags.MUSCLE_TEXT).performScrollTo()
+        val inLegend = hasAnyAncestor(hasTestTag(BodyMapLegendTag))
+        onNode(hasText("Principais") and inLegend, useUnmergedTree = true).assertIsDisplayed()
+        onNode(hasText("Secundários") and inLegend, useUnmergedTree = true).assertDoesNotExist()
     }
 
     @Test
