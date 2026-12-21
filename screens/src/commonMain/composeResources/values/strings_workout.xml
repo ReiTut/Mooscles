@@ -99,6 +99,8 @@
     <!-- %1$s is the exercise ("Bench press"); %2$d its completed sets, %3$d all its sets. -->
     <string name="workout_timer_title">Rest · %1$s · set %2$d of %3$d</string>
     <string name="workout_timer_title_short">Rest · %1$s</string>
+    <!-- In place of the exercise, for a rest that belongs to none. -->
+    <string name="workout_timer_default_name">Rest timer</string>
     <!-- Under the expanded timer's "Up next": %1$d the set, %2$s its load without the unit, %3$d its reps. -->
     <string name="workout_up_next_value">set %1$d · %2$s × %3$d</string>
     <!-- The same without a load (0, left blank in the row): %1$d the set, %2$s its reps ("12 reps"); without reps, the set alone. -->

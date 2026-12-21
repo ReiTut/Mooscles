@@ -17,6 +17,7 @@ class LegacyStringsHostTest {
             for (i in 0 until nodes.length) {
                 val node = nodes.item(i)
                 val name = node.attributes?.getNamedItem("name")?.nodeValue ?: continue
+                if (node.attributes.getNamedItem("translatable")?.nodeValue == "false") continue
                 put(name, node.textContent)
             }
         }
@@ -35,5 +36,7 @@ class LegacyStringsHostTest {
     }
 
     @Test fun existingScreenLabelsHaveMatchingPortugueseKeysAndArguments() = parity("legacy_strings")
+    @Test fun updateNotificationHasMatchingPortugueseKeysAndArguments() = parity("update_strings")
+    @Test fun restNotificationsHaveMatchingPortugueseKeysAndArguments() = parity("rest_strings")
     @Test fun existingSharePreviewHasMatchingPortugueseKeysAndArguments() = parity("strings_share_preview", shared = true)
 }

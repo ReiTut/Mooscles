@@ -1,5 +1,6 @@
 package com.mooscles.updates
 
+import com.mooscles.ui.UpdateProblem
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
@@ -45,6 +46,7 @@ data class ReleaseCheckResult(
 
 class ReleaseCheckException(
     message: String,
+    val problem: UpdateProblem,
     val retryAtMillis: Long? = null,
     cause: Throwable? = null,
     /** GitHub's API refused the request (403/429): other github.com downloads still work. */
@@ -134,7 +136,7 @@ class ReleaseClient(
             return ReleaseCheckResult(latest.update, ReleaseCache(responses.filterKeys { it in usedUrls }))
         }
         val releases = try { JSONArray(listBody) } catch (error: Exception) {
-            throw ReleaseCheckException("GitHub returned an invalid release list", nowMillis() + 15 * 60_000, error)
+            throw ReleaseCheckException("GitHub returned an invalid release list", UpdateProblem.INVALID_RELEASE_DATA, nowMillis() + 15 * 60_000, error)
         }
         val candidates = mutableListOf<AvailableUpdate>()
         for (index in 0 until minOf(releases.length(), 100)) {
@@ -215,8 +217,7 @@ class ReleaseClient(
         val releaseUrl = "${ReleaseUrls.REPOSITORY_URL}/releases/tag/$tag"
         if (!ReleaseUrls.isApkAsset(apkUrl) || !ReleaseUrls.isRelease(releaseUrl)) return null
         if (metadata.minSdk > sdkInt || metadata.versionCode <= installedVersionCode) return LatestStable(null)
-        return LatestStable(AvailableUpdate(metadata, apkUrl, releaseUrl,
-            "GitHub limited update checks, so the release notes could not be loaded. They are on the release page.", false))
+        return LatestStable(AvailableUpdate(metadata, apkUrl, releaseUrl, releaseNotes = "", prerelease = false, notesUnavailable = true))
     }
 
     private fun fetch(url: String, cache: MutableMap<String, CachedResponse>, usedUrls: MutableSet<String>): String {
@@ -229,14 +230,14 @@ class ReleaseClient(
         )
         previous?.etag?.let { headers["If-None-Match"] = it }
         val response = try { transport.execute(url, headers) } catch (error: IOException) {
-            throw ReleaseCheckException("Cannot reach GitHub. Your workouts remain available offline.", nowMillis() + 60_000, error)
+            throw ReleaseCheckException("Cannot reach GitHub. Your workouts remain available offline.", UpdateProblem.CONNECTION, nowMillis() + 60_000, error)
         }
         if (response.status == 304) return previous?.body
-            ?: throw ReleaseCheckException("GitHub returned an empty update cache", nowMillis() + 60_000)
+            ?: throw ReleaseCheckException("GitHub returned an empty update cache", UpdateProblem.GITHUB_UNAVAILABLE, nowMillis() + 60_000)
         if (response.status == 200) {
             val limit = if (url == ReleaseUrls.API_URL) 2 * 1024 * 1024 else 64 * 1024
             if (response.body.toByteArray(Charsets.UTF_8).size > limit) {
-                throw ReleaseCheckException("GitHub returned update details that are too large")
+                throw ReleaseCheckException("GitHub returned update details that are too large", UpdateProblem.INVALID_RELEASE_DATA)
             }
             cache[url] = CachedResponse(response.header("ETag"), response.body)
             return response.body
@@ -249,15 +250,15 @@ class ReleaseClient(
             }
             val reset = if (response.header("X-RateLimit-Remaining") == "0")
                 response.header("X-RateLimit-Reset")?.toLongOrNull()?.takeIf { it in 0..Long.MAX_VALUE / 1000 }?.times(1000) else null
-            throw ReleaseCheckException("GitHub has limited update requests. The app will retry later.",
+            throw ReleaseCheckException("GitHub has limited update requests. The app will retry later.", UpdateProblem.RATE_LIMITED,
                 maxOf(now + 60_000, retryAfter ?: 0, reset ?: 0), rateLimited = url == ReleaseUrls.API_URL)
         }
         if (response.status in 500..599 || response.status == 408) {
-            throw ReleaseCheckException("GitHub is temporarily unavailable. The app will retry later.", now + 60_000)
+            throw ReleaseCheckException("GitHub is temporarily unavailable. The app will retry later.", UpdateProblem.GITHUB_UNAVAILABLE, now + 60_000)
         }
         if (url == ReleaseUrls.API_URL && response.status == 404) {
-            throw ReleaseCheckException("Public GitHub releases are unavailable for this repository.", now + 6 * 60 * 60_000)
+            throw ReleaseCheckException("Public GitHub releases are unavailable for this repository.", UpdateProblem.RELEASES_UNAVAILABLE, now + 6 * 60 * 60_000)
         }
-        throw ReleaseCheckException("GitHub update request failed (HTTP ${response.status})")
+        throw ReleaseCheckException("GitHub update request failed (HTTP ${response.status})", UpdateProblem.INVALID_RELEASE_DATA)
     }
 }

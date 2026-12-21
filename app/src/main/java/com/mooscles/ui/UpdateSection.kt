@@ -49,6 +49,7 @@ import com.mooscles.designsystem.resources.settings_updates_install
 import com.mooscles.designsystem.resources.settings_updates_installed
 import com.mooscles.designsystem.resources.settings_updates_last_checked
 import com.mooscles.designsystem.resources.settings_updates_not_checked
+import com.mooscles.designsystem.resources.settings_updates_notes_unavailable
 import com.mooscles.designsystem.resources.settings_updates_permission_note
 import com.mooscles.designsystem.resources.settings_updates_prereleases
 import com.mooscles.designsystem.resources.settings_updates_prereleases_desc
@@ -111,6 +112,7 @@ fun UpdateSection(state: UpdateUi, actions: UpdateActions, modifier: Modifier = 
         )
         UpdateStatus(state, actions, Modifier.padding(horizontal = space.s4))
         if (state.releaseNotes.isNotBlank()) ReleaseNotes(state.releaseNotes)
+        else if (state.releaseNotesUnavailable) ReleaseNotes(stringResource(Res.string.settings_updates_notes_unavailable))
         // The label and its value stay together; the button gets its own space below them.
         Column(
             Modifier.fillMaxWidth().padding(horizontal = space.s4, vertical = space.s2),
@@ -181,8 +183,7 @@ private fun UpdateStatus(state: UpdateUi, actions: UpdateActions, modifier: Modi
                 MTheme.type.bodyMd,
             )
         }
-        // The updater's message comes ready in English (plan decision 11).
-        state.message?.takeIf { it.isNotBlank() }?.let { MText(it, MTheme.type.bodyMd) }
+        state.notice?.let { MText(updateNoticeText(it), MTheme.type.bodyMd) }
         if (busy) MProgressBar(progress = null)
         if (state.phase == UpdatePhase.DOWNLOADING) {
             val progress = if (state.totalBytes > 0) (state.downloadedBytes.toFloat() / state.totalBytes).coerceIn(0f, 1f) else 0f

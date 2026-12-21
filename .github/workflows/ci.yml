@@ -388,7 +388,11 @@ jobs:
           # UpdateWorkersHostTest +7. 1406 + 16 = 1422.
           # Save workout changes to routine (2026-12-19): WorkoutRoutineSyncTest +7 (:app), RoutineChangesTest +4
           # (:screens commonTest); 23 older target tests rewritten for D8, none retired. 1422 + 11 = 1433.
-          MIN_HOST_TESTS: 1433
+          # Phase 6 texts from resources (2026-12-21): (:app) AppViewModelBackupHostTest +2, DataSectionHostTest +1, LegacyStringsHostTest +2,
+          # SettingsTextsHostTest +5, ShellNavigationHostTest +2, UpdateSectionHostTest +1, RestProgressNotificationHostTest +4,
+          # UpdateStorePolicyTest +4, UpdateNotificationsHostTest 1, UpdateProblemsTest 5 = 27. (:shared commonTest) BackupTextsTest -8:
+          # the English sentences it checked left :shared; SettingsTextsHostTest checks their replacements. 1433 + 27 - 8 = 1452.
+          MIN_HOST_TESTS: 1452
         run: |
           $files = @(
               'app/build/test-results/testDebugUnitTest',

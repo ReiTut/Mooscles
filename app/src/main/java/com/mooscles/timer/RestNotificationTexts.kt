@@ -2,6 +2,8 @@ package com.mooscles.timer
 
 import android.content.Context
 import com.mooscles.R
+import com.mooscles.data.ExerciseNames
+import com.mooscles.data.WorkoutExercise
 import com.mooscles.data.WorkoutRepository
 import java.util.Locale
 import kotlin.math.ceil
@@ -37,6 +39,18 @@ internal class RestNotificationTexts(private val context: Context) {
     val plus get() = context.getString(R.string.rest_action_plus)
     val skip get() = context.getString(R.string.rest_action_skip)
     val finishedTitle get() = context.getString(R.string.rest_finished_title)
+
+    /**
+     * A catalog [exercise] in the app language, as the workout screen names it, and a custom one as stored. Without it,
+     * the [saved] name, or this file's words when that is only the default.
+     */
+    fun exerciseName(exercise: WorkoutExercise?, saved: String): String = when {
+        // The row does not say whether the exercise is custom; a custom id is never one of the catalog's.
+        exercise != null -> ExerciseNames.display(exercise.exerciseId, exercise.name, custom = false,
+            portuguese = context.getString(R.string.rest_catalog_language) == "pt-BR")
+        saved.isBlank() || saved == RestTimerState.DEFAULT_NAME -> context.getString(R.string.rest_default_name)
+        else -> saved
+    }
 
     /** "Bench press · next set 5"; without a pending set, the name alone. */
     fun progressText(name: String, nextSet: Int?) =

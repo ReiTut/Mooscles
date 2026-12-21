@@ -6,7 +6,6 @@ import androidx.lifecycle.viewModelScope
 import com.mooscles.backup.BackupException
 import com.mooscles.backup.BackupCodec
 import com.mooscles.backup.BackupFile
-import com.mooscles.backup.BackupTexts
 import com.mooscles.backup.ImportPlanner
 import com.mooscles.data.*
 import com.mooscles.domain.currentIsoInstant
@@ -131,15 +130,26 @@ abstract class MoosclesViewModel(
     /** How long a command waits for saved data to reach the screen; host tests shorten it. */
     @VisibleForTesting var screenWaitMillis = 30_000L
     /** Backup failures belong to the backup section, not the global error, and always release [BackupUi.busy]. */
-    private fun backupAct(fileFailure: String, working: String, block: suspend () -> Unit) = act { backupWork(fileFailure, working, block) }
-    /** [fileFailure] replaces the raw message of file-access errors (IOException, SecurityException...). */
-    private suspend fun backupWork(fileFailure: String?, working: String, block: suspend () -> Unit) {
-        backup.update { it.copy(busy = true, working = working, message = null, messageIsError = false) }
+    private fun backupAct(work: BackupWork, fileFailure: BackupNotice, block: suspend () -> Unit) = act { backupWork(work, fileFailure, block) }
+    /** [fileFailure] is the notice for file-access errors (IOException, SecurityException...); null when no file is touched. */
+    private suspend fun backupWork(work: BackupWork, fileFailure: BackupNotice?, block: suspend () -> Unit) {
+        backup.update { it.copy(busy = true, working = work, notice = null) }
         try { block() } catch (e: CancellationException) { throw e }
         catch (e: Exception) {
-            // Only file-access failures get the friendly copy; a database error must not read as "try another location".
-            val fileAccess = services.documents.isFileAccessFailure(e)
-            backup.update { it.copy(message = if (fileAccess && fileFailure != null) fileFailure else e.message ?: SAVE_FAILED, messageIsError = true) }
+            // The notice never carries the raw text, so the cause is only in the log.
+            platform.logFailure("MoosclesBackup", e)
+            val notice = when {
+                // Only file-access failures get the friendly copy; a database error must not read as "try another location".
+                fileFailure != null && services.documents.isFileAccessFailure(e) -> fileFailure
+                e is BackupException -> when (e) {
+                    BackupException.NotABackup -> BackupNotice.NotABackup
+                    is BackupException.NewerVersion -> BackupNotice.NewerVersion
+                    is BackupException.Corrupted -> BackupNotice.Damaged
+                    is BackupException.Invalid -> BackupNotice.InvalidData
+                }
+                else -> BackupNotice.Failed(UiErrors.from(e))
+            }
+            backup.update { it.copy(notice = notice) }
         }
         finally { backup.update { it.copy(busy = false, working = null) } }
     }
@@ -316,7 +326,7 @@ abstract class MoosclesViewModel(
     override fun downloadUpdate() = act { services.updates.enqueueDownload(manual = true) }
     override fun cancelUpdate() = act { services.updates.cancelDownload() }
     override fun installUpdate() = act { install() }
-    override fun exportData(uri: String) = backupAct(BackupTexts.EXPORT_FILE_FAILED, BackupTexts.WORKING_EXPORT) {
+    override fun exportData(uri: String) = backupAct(BackupWork.EXPORT, BackupNotice.ExportFileFailed) {
         val preferences = services.preferences.snapshot().toBackup()
         val about = services.about
         val file = try {
@@ -330,10 +340,10 @@ abstract class MoosclesViewModel(
             throw e
         }
         val data = file.data
-        backup.update { it.copy(message = BackupTexts.exported(data.workouts.size, data.routines.size, data.exercises.count { e -> e.custom })) }
+        backup.update { it.copy(notice = BackupNotice.Exported(data.workouts.size, data.routines.size, data.exercises.count { e -> e.custom })) }
     }
     /** Reads and plans only; nothing is written until [confirmImport]. */
-    override fun prepareImport(uri: String) = backupAct(BackupTexts.IMPORT_FILE_FAILED, BackupTexts.WORKING_CHECK) {
+    override fun prepareImport(uri: String) = backupAct(BackupWork.CHECK, BackupNotice.ImportFileFailed) {
         pendingImportFile = null
         backup.update { it.copy(pendingImport = null) }
         val text = services.documents.read(uri)
@@ -347,7 +357,7 @@ abstract class MoosclesViewModel(
     override fun confirmImport() = act {
         // A repeated confirm finds nothing pending and must leave the previous outcome on screen.
         val file = pendingImportFile ?: return@act
-        backupWork(null, BackupTexts.WORKING_IMPORT) {
+        backupWork(BackupWork.IMPORT, fileFailure = null) {
             // Close the dialog now; the private file stays until the import ran so the work below still has it.
             backup.update { it.copy(pendingImport = null) }
             try {
@@ -359,7 +369,8 @@ abstract class MoosclesViewModel(
                     services.updates.assertTrainingMayStart()
                     repo.importBackup(file) { plan -> plan.preferences?.let { services.preferences.restore(it) } }
                 }
-                backup.update { it.copy(message = BackupTexts.imported(plan.summary)) }
+                val added = plan.summary
+                backup.update { it.copy(notice = BackupNotice.Imported(added.workoutsAdded, added.routinesAdded, added.customExercisesAdded)) }
             } finally {
                 pendingImportFile = null
                 backup.update { it.copy(pendingImport = null) }
@@ -370,7 +381,7 @@ abstract class MoosclesViewModel(
         pendingImportFile = null
         backup.update { it.copy(pendingImport = null) }
     }
-    override fun clearBackupMessage() = act { backup.update { it.copy(message = null) } }
+    override fun clearBackupMessage() = act { backup.update { it.copy(notice = null) } }
     /** Starts the platform installer for a verified update; runs inside a command, from [installUpdate]. */
     protected abstract suspend fun install()
 

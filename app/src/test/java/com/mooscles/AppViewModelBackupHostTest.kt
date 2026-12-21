@@ -16,7 +16,6 @@ import com.mooscles.backup.BackupApp
 import com.mooscles.backup.BackupCodec
 import com.mooscles.backup.BackupDocuments
 import com.mooscles.backup.BackupPreferences
-import com.mooscles.backup.BackupTexts
 import com.mooscles.backup.ImportSummary
 import com.mooscles.data.AppData
 import com.mooscles.data.Equipment
@@ -25,8 +24,12 @@ import com.mooscles.data.MuscleGroup
 import com.mooscles.data.RoutineFolder
 import com.mooscles.data.WorkoutDatabase
 import com.mooscles.data.WorkoutRepository
+import com.mooscles.ui.BackupNotice
 import com.mooscles.ui.PreferencesUi
+import com.mooscles.ui.UiError
+import com.mooscles.ui.UpdatePhase
 import com.mooscles.ui.UiState
+import com.mooscles.updates.UpdateSnapshot
 import java.io.File
 import java.io.FileNotFoundException
 import kotlinx.coroutines.Dispatchers
@@ -61,10 +64,11 @@ class AppViewModelBackupHostTest {
         app = ApplicationProvider.getApplicationContext()
         app.deleteDatabase("mooscles.db")
         shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
-        runBlocking(Dispatchers.IO) { app.preferences.restore(defaults) }
+        runBlocking(Dispatchers.IO) { app.preferences.restore(defaults); app.updates.store.change { UpdateSnapshot() } }
     }
 
     @After fun close() {
+        runBlocking(Dispatchers.IO) { app.updates.store.change { UpdateSnapshot() } }
         models.forEach { it.viewModelScope.cancel() }
         app.appScope.cancel()
         shadowOf(Looper.getMainLooper()).idle()
@@ -86,8 +90,8 @@ class AppViewModelBackupHostTest {
 
         model.exportData(uri(target))
 
-        awaitUi(model) { !it.backup.busy && it.backup.message != null }
-        assertEquals("Exported 2 workouts, 1 routine and 1 custom exercise", model.contentUi.value.backup.message)
+        awaitUi(model) { !it.backup.busy && it.backup.notice != null }
+        assertEquals(BackupNotice.Exported(workouts = 2, routines = 1, customExercises = 1), model.contentUi.value.backup.notice)
         val exported = BackupCodec.decode(target.readText())
         assertEquals(BackupApp(BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, "android"), exported.app)
         assertEquals(defaults, exported.preferences)
@@ -97,7 +101,7 @@ class AppViewModelBackupHostTest {
         assertTrue(exported.exportedAt.endsWith("Z"))
 
         model.clearBackupMessage()
-        awaitUi(model) { it.backup.message == null }
+        awaitUi(model) { it.backup.notice == null }
     }
 
     @Test fun exportToUnopenableDocumentReportsFailureInBackupSection() {
@@ -109,10 +113,9 @@ class AppViewModelBackupHostTest {
 
         model.exportData(target)
 
-        awaitUi(model) { !it.backup.busy && it.backup.message != null }
-        assertEquals(BackupTexts.EXPORT_FILE_FAILED, model.contentUi.value.backup.message)
-        assertTrue(model.contentUi.value.backup.messageIsError)
-        assertEquals("Couldn't save the backup. Try another location.", BackupTexts.EXPORT_FILE_FAILED)
+        awaitUi(model) { !it.backup.busy && it.backup.notice != null }
+        assertEquals(BackupNotice.ExportFileFailed, model.contentUi.value.backup.notice)
+        assertTrue(model.contentUi.value.backup.notice!!.isError)
         assertNull(model.contentUi.value.error)
         assertFalse(File(folder.root, "missing-dir").exists())
     }
@@ -124,8 +127,8 @@ class AppViewModelBackupHostTest {
 
         model.exportData("content://com.mooscles.test.unwritable/document/export.json")
 
-        awaitUi(model) { !it.backup.busy && it.backup.message != null }
-        assertEquals(BackupTexts.EXPORT_FILE_FAILED, model.contentUi.value.backup.message)
+        awaitUi(model) { !it.backup.busy && it.backup.notice != null }
+        assertEquals(BackupNotice.ExportFileFailed, model.contentUi.value.backup.notice)
         // DocumentsContract.deleteDocument reaches the provider as this (hidden) call method.
         assertEquals(listOf("android:deleteDocument"), provider.calls)
     }
@@ -139,8 +142,8 @@ class AppViewModelBackupHostTest {
 
         model.prepareImport(target)
 
-        awaitUi(model) { !it.backup.busy && it.backup.message != null }
-        assertEquals("Couldn't open the file. Try again or pick another file.", model.contentUi.value.backup.message)
+        awaitUi(model) { !it.backup.busy && it.backup.notice != null }
+        assertEquals(BackupNotice.ImportFileFailed, model.contentUi.value.backup.notice)
         assertNull(model.contentUi.value.backup.pendingImport)
         assertNull(model.contentUi.value.error)
     }
@@ -155,7 +158,7 @@ class AppViewModelBackupHostTest {
 
         awaitUi(model) { !it.backup.busy && it.backup.pendingImport != null }
         assertEquals(ImportSummary(1, 0, 1, 0, 1, restoresPreferences = true, nothingToAdd = false), model.contentUi.value.backup.pendingImport)
-        assertNull(model.contentUi.value.backup.message)
+        assertNull(model.contentUi.value.backup.notice)
         assertEquals(before, snapshot())
         assertEquals(defaults, preferences())
     }
@@ -169,10 +172,10 @@ class AppViewModelBackupHostTest {
 
         model.confirmImport()
 
-        awaitUi(model) { !it.backup.busy && it.backup.message != null }
+        awaitUi(model) { !it.backup.busy && it.backup.notice != null }
         val state = model.contentUi.value
-        assertEquals("Imported 1 workout, 1 routine and 1 custom exercise", state.backup.message)
-        assertFalse(state.backup.messageIsError)
+        assertEquals(BackupNotice.Imported(workouts = 1, routines = 1, customExercises = 1), state.backup.notice)
+        assertFalse(state.backup.notice!!.isError)
         assertNull(state.backup.working)
         assertNull(state.backup.pendingImport)
         assertNull(state.error)
@@ -196,12 +199,12 @@ class AppViewModelBackupHostTest {
         model.setDefaultRest(95)
 
         awaitUi(model) { it.preferences.defaultRestSeconds == 95 && !it.backup.busy }
-        assertEquals("Imported 1 workout, 1 routine and 1 custom exercise", model.contentUi.value.backup.message)
+        assertEquals(BackupNotice.Imported(workouts = 1, routines = 1, customExercises = 1), model.contentUi.value.backup.notice)
         assertNull(model.contentUi.value.backup.pendingImport)
         assertEquals(1, snapshot().workouts.size)
     }
 
-    @Test fun confirmImportTwiceKeepsDoneMessage() {
+    @Test fun confirmImportTwiceKeepsDoneNotice() {
         val source = otherInstallBackup()
         val model = newModel()
         awaitUi(model) { !it.loading }
@@ -214,7 +217,7 @@ class AppViewModelBackupHostTest {
         model.setDefaultRest(95)
 
         awaitUi(model) { it.preferences.defaultRestSeconds == 95 && !it.backup.busy }
-        assertEquals("Imported 1 workout, 1 routine and 1 custom exercise", model.contentUi.value.backup.message)
+        assertEquals(BackupNotice.Imported(workouts = 1, routines = 1, customExercises = 1), model.contentUi.value.backup.notice)
         assertEquals(1, snapshot().workouts.size)
     }
 
@@ -230,14 +233,43 @@ class AppViewModelBackupHostTest {
 
         model.confirmImport()
 
-        awaitUi(model) { !it.backup.busy && it.backup.message != null }
+        awaitUi(model) { !it.backup.busy && it.backup.notice != null }
         val state = model.contentUi.value
-        assertEquals("Finish or discard the active workout to import", state.backup.message)
+        assertEquals(BackupNotice.Failed(UiError.GENERIC), state.backup.notice)
         assertNull(state.backup.pendingImport)
         assertNull(state.error)
         assertEquals(before, snapshot())
         assertTrue(snapshot().routines.none { it.name == "Imported push" })
         assertEquals(defaults, preferences())
+    }
+
+    /** A raw SQLite message is a log line, never copy: the notice only says the action failed. */
+    @Test fun databaseFailureIsAGenericNoticeNotAFileProblem() {
+        val model = newModel()
+        awaitUi(model) { !it.loading }
+        val target = File(folder.root, "export.json")
+        app.openOrCreateDatabase("mooscles.db", 0, null).use { it.execSQL("ALTER TABLE routine_sets RENAME TO broken_sets") }
+
+        model.exportData(uri(target))
+
+        awaitUi(model) { !it.backup.busy && it.backup.notice != null }
+        assertEquals(BackupNotice.Failed(UiError.GENERIC), model.contentUi.value.backup.notice)
+    }
+
+    @Test fun importDuringAnInstallIsBlockedByTheUpdate() {
+        val source = otherInstallBackup()
+        val model = newModel()
+        awaitUi(model) { !it.loading }
+        model.prepareImport(source)
+        awaitUi(model) { it.backup.pendingImport != null }
+        runBlocking(Dispatchers.IO) { app.updates.store.change { it.copy(phase = UpdatePhase.INSTALLING) } }
+        val before = snapshot()
+
+        model.confirmImport()
+
+        awaitUi(model) { !it.backup.busy && it.backup.notice != null }
+        assertEquals(BackupNotice.Failed(UiError.BLOCKED_BY_UPDATE), model.contentUi.value.backup.notice)
+        assertEquals(before, snapshot())
     }
 
     @Test fun invalidFileShowsReasonAndKeepsData() {
@@ -251,17 +283,17 @@ class AppViewModelBackupHostTest {
         val before = snapshot()
 
         model.prepareImport(uri(notBackup))
-        awaitUi(model) { !it.backup.busy && it.backup.message != null }
-        assertEquals("This file is not a Mooscles backup.", model.contentUi.value.backup.message)
+        awaitUi(model) { !it.backup.busy && it.backup.notice != null }
+        assertEquals(BackupNotice.NotABackup, model.contentUi.value.backup.notice)
         assertNull(model.contentUi.value.backup.pendingImport)
 
         // Commands are queued: until the clear is published, the previous message is still on screen
         // with busy false, so waiting for "a message" could match it before the second import runs.
         model.clearBackupMessage()
-        awaitUi(model) { it.backup.message == null }
+        awaitUi(model) { it.backup.notice == null }
         model.prepareImport(uri(badPreferences))
-        awaitUi(model) { !it.backup.busy && it.backup.message != null }
-        assertTrue(model.contentUi.value.backup.message!!.startsWith("This backup contains invalid data:"))
+        awaitUi(model) { !it.backup.busy && it.backup.notice != null }
+        assertEquals(BackupNotice.InvalidData, model.contentUi.value.backup.notice)
         assertNull(model.contentUi.value.backup.pendingImport)
         assertNull(model.contentUi.value.error)
 
@@ -328,9 +360,9 @@ class AppViewModelBackupHostTest {
     /** Commands run in order: once a marker command has run, everything queued before it has too. */
     private fun idleCommands(model: AppViewModel) {
         model.prepareImport(uri(File(folder.root, "marker.json").apply { writeText("{}") }))
-        awaitUi(model) { !it.backup.busy && it.backup.message == "This file is not a Mooscles backup." }
+        awaitUi(model) { !it.backup.busy && it.backup.notice == BackupNotice.NotABackup }
         model.clearBackupMessage()
-        awaitUi(model) { it.backup.message == null }
+        awaitUi(model) { it.backup.notice == null }
     }
 
     private fun awaitUi(model: AppViewModel, predicate: (UiState) -> Boolean) {

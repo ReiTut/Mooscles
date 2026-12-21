@@ -27,7 +27,7 @@ import com.mooscles.screens.resources.catalog_muscle_full_body
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** The name of [region] in lowercase, as it sits inside a sentence: "quadriceps", "posteriores da coxa". */
+/** The name of [region] in lowercase, as it sits inside a sentence: "quadriceps", "posteriores de coxa". */
 @Composable
 fun regionName(region: MuscleRegion): String = stringResource(region.text())
 

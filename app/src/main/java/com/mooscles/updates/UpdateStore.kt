@@ -6,7 +6,9 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.mooscles.ui.UpdateNotice
 import com.mooscles.ui.UpdatePhase
+import com.mooscles.ui.UpdateProblem
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -23,14 +25,14 @@ data class UpdateSnapshot(
     val downloadedBytes: Long = 0, val generation: Long = 0, val cancelledVersion: Long = 0,
     val sessionId: Int = -1, val pendingActionUri: String? = null,
     val sourcePermissionPending: Boolean = false, val installAttemptedVersion: Long = 0,
-    val lastInstalledVersion: Long = 0, val message: String? = null,
+    val lastInstalledVersion: Long = 0, val notice: UpdateNotice? = null,
 )
 
 class UpdateStore(private val store: DataStore<Preferences>) {
     private val key = stringPreferencesKey("state_v1")
     val flow = store.data.map { decode(it[key]) }.catch {
         emit(UpdateSnapshot(phase = UpdatePhase.FAILED,
-            message = "Update settings could not be read. Your workout data is unaffected."))
+            notice = UpdateNotice.SettingsUnreadable))
     }
     suspend fun snapshot() = flow.first()
     suspend fun change(transform: (UpdateSnapshot) -> UpdateSnapshot): UpdateSnapshot {
@@ -49,7 +51,7 @@ class UpdateStore(private val store: DataStore<Preferences>) {
             put("cancelledVersion", s.cancelledVersion); put("sessionId", s.sessionId)
             put("pendingActionUri", s.pendingActionUri); put("sourcePermissionPending", s.sourcePermissionPending)
             put("installAttemptedVersion", s.installAttemptedVersion); put("lastInstalledVersion", s.lastInstalledVersion)
-            put("message", s.message)
+            put("notice", s.notice?.let(::encodeNotice))
         }.toString()
 
         fun decode(text: String?): UpdateSnapshot {
@@ -68,10 +70,79 @@ class UpdateStore(private val store: DataStore<Preferences>) {
                     pendingActionUri = j.optString("pendingActionUri").takeIf { it.isNotBlank() },
                     sourcePermissionPending = j.optBoolean("sourcePermissionPending"),
                     installAttemptedVersion = j.optLong("installAttemptedVersion"), lastInstalledVersion = j.optLong("lastInstalledVersion"),
-                    message = j.optString("message").takeIf { it.isNotBlank() },
+                    // Builds up to 46 saved an English "message" instead; it is not read.
+                    notice = decodeNotice(j.optJSONObject("notice")),
                 )
             } catch (_: Exception) {
-                UpdateSnapshot(phase = UpdatePhase.FAILED, message = "Saved update state was unreadable. Check again to recover; workout data is preserved.")
+                UpdateSnapshot(phase = UpdatePhase.FAILED, notice = UpdateNotice.StateUnreadable)
+            }
+        }
+
+        /** The codes on disk for the notices without arguments. Saved data: add to them, never rename one. */
+        private val PLAIN_NOTICES: Map<String, UpdateNotice> = mapOf(
+            "PERMISSION_NOT_ENABLED" to UpdateNotice.PermissionNotEnabled,
+            "READY_FOR_APPROVAL" to UpdateNotice.ReadyForApproval,
+            "READY_WORKOUT_SAVED" to UpdateNotice.ReadyWorkoutSaved,
+            "CHECK_JUST_RAN" to UpdateNotice.CheckJustRan,
+            "CHECK_QUEUED" to UpdateNotice.CheckQueued,
+            "CHECKING" to UpdateNotice.Checking,
+            "NO_COMPATIBLE_UPDATE" to UpdateNotice.NoCompatibleUpdate,
+            "UP_TO_DATE" to UpdateNotice.UpToDate,
+            "WAITING_FOR_WIFI" to UpdateNotice.WaitingForWifi,
+            "DOWNLOAD_QUEUED" to UpdateNotice.DownloadQueued,
+            "DOWNLOADING" to UpdateNotice.Downloading,
+            "VERIFYING" to UpdateNotice.Verifying,
+            "VERIFIED" to UpdateNotice.Verified,
+            "DOWNLOAD_RETRYING" to UpdateNotice.DownloadRetrying,
+            "CANCELLED" to UpdateNotice.Cancelled,
+            "AUTO_DOWNLOAD_PAUSED" to UpdateNotice.AutoDownloadPaused,
+            "ALLOW_INSTALLS" to UpdateNotice.AllowInstalls,
+            "WAITING_FOR_CONFIRMATION" to UpdateNotice.WaitingForConfirmation,
+            "CONFIRMATION_CLOSED" to UpdateNotice.ConfirmationClosed,
+            "DEFERRED" to UpdateNotice.Deferred,
+            "APK_MISSING" to UpdateNotice.ApkMissing,
+            "READY_ALLOW_WHEN_ASKED" to UpdateNotice.ReadyAllowWhenAsked,
+            "INSTALLING" to UpdateNotice.Installing,
+            "READY_FINISH_WORKOUT" to UpdateNotice.ReadyFinishWorkout,
+            "INSTALLED" to UpdateNotice.Installed,
+            "INSTALL_CANCELLED" to UpdateNotice.InstallCancelled,
+            "PREVIOUS_INSTALL_INCOMPLETE" to UpdateNotice.PreviousInstallIncomplete,
+            "SETTINGS_UNREADABLE" to UpdateNotice.SettingsUnreadable,
+            "STATE_UNREADABLE" to UpdateNotice.StateUnreadable,
+        )
+        private val PLAIN_CODES = PLAIN_NOTICES.entries.associate { (code, notice) -> notice to code }
+
+        private fun encodeNotice(notice: UpdateNotice): JSONObject = when (notice) {
+            is UpdateNotice.ChecksPaused -> coded("CHECKS_PAUSED").put("until", notice.untilMillis)
+            is UpdateNotice.Available -> coded("AVAILABLE").put("version", notice.versionName)
+            is UpdateNotice.UpdatedTo -> coded("UPDATED_TO").put("version", notice.versionName)
+            is UpdateNotice.CheckFailed -> coded("CHECK_FAILED").put("problem", notice.problem.name)
+            is UpdateNotice.DownloadFailed -> coded("DOWNLOAD_FAILED").put("problem", notice.problem.name)
+            is UpdateNotice.InstallStartFailed -> coded("INSTALL_START_FAILED").put("problem", notice.problem.name)
+            is UpdateNotice.InstallFailed -> coded("INSTALL_FAILED").put("problem", notice.problem.name)
+            is UpdateNotice.UpdaterFailed -> coded("UPDATER_FAILED").put("problem", notice.problem.name)
+            else -> coded(PLAIN_CODES[notice])
+        }
+
+        private fun coded(code: String?) = JSONObject().put("code", code)
+
+        /** Null for a code this build does not know or a notice whose argument is missing; the rest of the state stays. */
+        private fun decodeNotice(json: JSONObject?): UpdateNotice? {
+            if (json == null) return null
+            val until = json.optLong("until").takeIf { it > 0 }
+            val version = json.optString("version").takeIf { it.isNotBlank() }
+            val problem = json.optString("problem").takeIf { it.isNotBlank() }
+                ?.let { name -> UpdateProblem.entries.firstOrNull { it.name == name } ?: UpdateProblem.UNKNOWN }
+            return when (val code = json.optString("code")) {
+                "CHECKS_PAUSED" -> until?.let(UpdateNotice::ChecksPaused)
+                "AVAILABLE" -> version?.let(UpdateNotice::Available)
+                "UPDATED_TO" -> version?.let(UpdateNotice::UpdatedTo)
+                "CHECK_FAILED" -> problem?.let(UpdateNotice::CheckFailed)
+                "DOWNLOAD_FAILED" -> problem?.let(UpdateNotice::DownloadFailed)
+                "INSTALL_START_FAILED" -> problem?.let(UpdateNotice::InstallStartFailed)
+                "INSTALL_FAILED" -> problem?.let(UpdateNotice::InstallFailed)
+                "UPDATER_FAILED" -> problem?.let(UpdateNotice::UpdaterFailed)
+                else -> PLAIN_NOTICES[code]
             }
         }
     }

@@ -3,9 +3,10 @@ package com.mooscles
 import android.os.Build
 import android.os.Looper
 import android.os.Trace
+import android.util.Log
 import java.util.concurrent.atomic.AtomicInteger
 
-/** System trace sections around the view model's work, and the presentation probes the host tests read. */
+/** System trace sections and log lines around the view model's work, and the presentation probes the host tests read. */
 class AndroidViewModelPlatform : ViewModelPlatform {
     /** Presentations finished, and how many of them ran on the main thread. */
     val presentedCount = AtomicInteger()
@@ -28,4 +29,6 @@ class AndroidViewModelPlatform : ViewModelPlatform {
             if (Build.VERSION.SDK_INT >= 29) Trace.endAsyncSection("Mooscles:startSession", traceCookie)
         }
     }
+
+    override fun logFailure(tag: String, error: Throwable) { Log.w(tag, error) }
 }

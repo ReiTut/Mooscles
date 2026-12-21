@@ -30,7 +30,7 @@ class RestTimerPersistence(
     private fun decode(p: Preferences): RestTimerState {
         val duration = p[durationKey] ?: RestDuration.DEFAULT_SECONDS * 1000L
         return RestTimerState(
-            p[tokenKey] ?: 0, p[nameKey] ?: "Rest timer", duration,
+            p[tokenKey] ?: 0, p[nameKey] ?: RestTimerState.DEFAULT_NAME, duration,
             p[deadlineKey] ?: 0, p[pausedKey] ?: 0, p[finishedKey] ?: false, p[workoutKey],
             // Previous versions persisted only the reset duration. bounded() also handles
             // an older countdown that was extended beyond that duration.

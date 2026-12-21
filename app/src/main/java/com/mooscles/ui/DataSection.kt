@@ -95,15 +95,15 @@ fun DataSection(state: BackupUi, workoutActive: Boolean, actions: DataActions, m
             }
             if (state.busy) {
                 Column(verticalArrangement = Arrangement.spacedBy(space.s2)) {
-                    // The operation name comes ready from the ViewModel, in English (plan decision 11).
-                    state.working?.let { MText(it, MTheme.type.bodyMd, modifier = Modifier.testTag("data-working")) }
+                    state.working?.let { MText(backupWorkText(it), MTheme.type.bodyMd, modifier = Modifier.testTag("data-working")) }
                     // The text above already names the operation; the bar is read as "Loading".
                     MProgressBar(progress = null, modifier = Modifier.testTag("data-progress"))
                 }
             }
-            state.message?.let { message ->
+            state.notice?.let { notice ->
+                val message = backupNoticeText(notice)
                 Column(Modifier.fillMaxWidth()) {
-                    if (state.messageIsError) {
+                    if (notice.isError) {
                         ErrorBanner(message, Modifier.testTag("data-message-error"))
                     } else {
                         Row(

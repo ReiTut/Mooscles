@@ -40,6 +40,7 @@ import com.mooscles.screens.workout.ActiveWorkoutRoute
 import com.mooscles.screens.workout.ActiveWorkoutScreenState
 import com.mooscles.screens.workout.ScreenErrorToast
 import com.mooscles.screens.workout.rememberActiveWorkoutScreenState
+import com.mooscles.screens.workout.uiErrorText
 import com.mooscles.screens.workoutdetail.WorkoutDetailRoute
 import com.mooscles.screens.workoutdetail.rememberWorkoutDetailScreenState
 
@@ -333,8 +334,9 @@ internal fun MoosclesApp(
         // exercise detail, the Records tab or the exercise progress is left.
         val snack = remember { SnackbarHostState() }
         val newScreen = shown.newScreen
+        val errorText = uiErrorText(state.errorCode ?: UiError.GENERIC)
         LaunchedEffect(state.error, newScreen) {
-            if (!newScreen) state.error?.let { snack.showSnackbar(it); actions.clearError() }
+            if (!newScreen) state.error?.let { snack.showSnackbar(errorText); actions.clearError() }
         }
         Scaffold(
             containerColor = if (newScreen) MTheme.colors.bgBase else MaterialTheme.colorScheme.background,

@@ -43,7 +43,7 @@ class AnatomyTextsTest {
     fun sentenceSamplesFromTheSpec() {
         assertEquals("Primary: quadriceps. Secondary: glutes, hamstrings.", inLanguage("en") { anatomySentence(squat) })
         assertEquals(
-            "Principais: quadríceps. Secundários: glúteos, posteriores da coxa.",
+            "Principais: quadríceps. Secundários: glúteos, posteriores de coxa.",
             inLanguage("pt-BR") { anatomySentence(squat) },
         )
         // Every region has its own lowercase name, in both languages.
@@ -55,7 +55,7 @@ class AnatomyTextsTest {
         )
         val portuguese = inLanguage("pt-BR") { allRegions() }
         assertEquals(
-            "abdominais, abdutores, adutores, bíceps, panturrilhas, peito, antebraços, glúteos, posteriores da coxa, " +
+            "abdominais, abdutores, adutores, bíceps, panturrilhas, peito, antebraços, glúteos, posteriores de coxa, " +
                 "dorsais, lombar, meio das costas, pescoço, quadríceps, ombros, trapézio, tríceps",
             portuguese,
         )

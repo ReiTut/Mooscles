@@ -121,6 +121,16 @@ class BodyMapTest {
         }
     }
 
+    /** Without secondary muscles on the map the legend explains only the primary color. */
+    @Test
+    fun legendLeavesTheSecondaryItemOut() = runComposeUiTest {
+        withTheme { BodyMapLegend(showSecondary = false) }
+        waitForIdle()
+        assertEquals(1, onAllNodesWithTag(BodyMapSwatchTag, useUnmergedTree = true).fetchSemanticsNodes().size)
+        onNodeWithText("Primary").assertExists()
+        onNodeWithText("Secondary").assertDoesNotExist()
+    }
+
     private fun near(a: Color, b: Color) =
         abs(a.red - b.red) <= 2f / 255f && abs(a.green - b.green) <= 2f / 255f && abs(a.blue - b.blue) <= 2f / 255f
 

@@ -13,7 +13,9 @@ import com.mooscles.data.*
 import com.mooscles.domain.WorkoutCalculations
 import com.mooscles.moosclesStore
 import com.mooscles.timer.RestTimerPersistence
+import com.mooscles.ui.UpdateNotice
 import com.mooscles.ui.UpdatePhase
+import com.mooscles.ui.UpdateProblem
 import java.io.File
 import java.nio.file.Files
 import java.util.UUID
@@ -123,6 +125,7 @@ class UpdateDataPreservationTest {
 
         val updated = state.snapshot()
         assertEquals(UpdatePhase.SUCCEEDED, updated.phase)
+        assertEquals(UpdateNotice.UpdatedTo(next.metadata.versionName), updated.notice)
         assertNull(updated.available)
         assertEquals(-1, updated.sessionId)
         assertNull(updated.pendingActionUri)
@@ -197,7 +200,7 @@ class UpdateDataPreservationTest {
         manager.onInstallerResult(43, PackageInstaller.STATUS_FAILURE_STORAGE, null, null)
         assertEquals(UpdatePhase.FAILED, state.snapshot().phase)
         assertEquals(-1, state.snapshot().sessionId)
-        assertTrue(state.snapshot().message.orEmpty().contains("storage"))
+        assertEquals(UpdateNotice.InstallFailed(UpdateProblem.NOT_ENOUGH_STORAGE), state.snapshot().notice)
     }
 
     @Test fun interruptedPreparationCannotLeaveTrainingBlockedAfterRestart() = runBlocking {

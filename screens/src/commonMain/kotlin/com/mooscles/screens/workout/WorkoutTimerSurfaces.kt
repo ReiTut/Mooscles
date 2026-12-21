@@ -61,12 +61,14 @@ import com.mooscles.designsystem.theme.MTheme
 import com.mooscles.domain.RestDuration
 import com.mooscles.screens.format.exerciseName
 import com.mooscles.screens.resources.Res
+import com.mooscles.screens.resources.workout_timer_default_name
 import com.mooscles.screens.resources.workout_timer_title
 import com.mooscles.screens.resources.workout_timer_title_short
 import com.mooscles.screens.resources.workout_up_next_reps
 import com.mooscles.screens.resources.workout_up_next_set
 import com.mooscles.screens.resources.workout_up_next_value
 import com.mooscles.screens.shell.rememberBarRestPhase
+import com.mooscles.timer.RestTimerState
 import com.mooscles.ui.MoosclesActions
 import com.mooscles.ui.TimerUi
 import com.mooscles.ui.WorkoutExerciseUi
@@ -150,7 +152,7 @@ internal fun WorkoutTimerLayer(
     // with no "Rest ·": its ring and timer icon already say it is a rest, so the name gets the room, and a
     // screen reader hears "Open rest timer" first. The expanded timer's title keeps "Rest ·".
     val timerEntry = remember(workout, current.workoutExerciseId) { timerEntryOf(workout, current) }
-    val label = timerEntry?.let { exerciseName(it.exercise) } ?: current.exerciseName
+    val label = timerEntry?.let { exerciseName(it.exercise) } ?: savedTimerName(current)
     val visual = phase?.let {
         RestTimerVisual(if (it == TimerPhase.Done) 0 else current.remainingSeconds.coerceAtLeast(0), current.durationSeconds, it, label)
     }
@@ -281,7 +283,7 @@ private fun ExpandedRest(
     } else if (entry != null) {
         stringResource(Res.string.workout_timer_title_short, exerciseName(entry.exercise))
     } else {
-        stringResource(Res.string.workout_timer_title_short, timer.exerciseName)
+        stringResource(Res.string.workout_timer_title_short, savedTimerName(timer))
     }
     val next = remember(workout, timer.workoutExerciseId) { RestUpNext.of(workout, timer.workoutExerciseId) }
     val upNext = next?.let { upNextText(it, pounds) }
@@ -341,3 +343,12 @@ internal fun upNextText(next: UpNext, pounds: Boolean): String = when (next.part
     UpNextParts.Reps -> stringResource(Res.string.workout_up_next_reps, next.setNumber, pluralCount(DsRes.plurals.ds_reps_count, next.reps))
     UpNextParts.SetOnly -> stringResource(Res.string.workout_up_next_set, next.setNumber)
 }
+
+/** The name saved with a rest whose exercise is not in the workout; the default one in the screen's language. */
+@Composable
+private fun savedTimerName(timer: TimerUi): String =
+    if (timer.exerciseName.isBlank() || timer.exerciseName == RestTimerState.DEFAULT_NAME) {
+        stringResource(Res.string.workout_timer_default_name)
+    } else {
+        timer.exerciseName
+    }

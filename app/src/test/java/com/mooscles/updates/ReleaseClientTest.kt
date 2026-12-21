@@ -208,7 +208,8 @@ class ReleaseClientTest {
         assertEquals("https://github.com/ReiTut/Mooscles/releases/download/v1.7/Mooscles-7.apk", update.apkUrl)
         assertEquals("https://github.com/ReiTut/Mooscles/releases/tag/v1.7", update.releaseUrl)
         assertFalse(update.prerelease)
-        assertTrue(update.releaseNotes.isNotBlank())
+        assertEquals("", update.releaseNotes)
+        assertTrue(update.notesUnavailable)
         // Stored exactly like an API result, so the store and older builds accept it.
         assertEquals(update, UpdateJson.decodeAvailable(UpdateJson.encodeAvailable(update)))
         assertTrue(ReleaseUrls.isAllowedConnection(ReleaseUrls.LATEST_METADATA_URL))

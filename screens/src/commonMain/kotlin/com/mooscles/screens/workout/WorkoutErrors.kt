@@ -28,12 +28,12 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * What the new screens say for [error], in the app's language. The screens never show
+ * What the app says for [error], in the app's language. The screens never show
  * `UiState.error`, which is the raw English message; a failure without a code of its own
  * ([UiError.GENERIC]) reads like a failed save.
  */
 @Composable
-internal fun uiErrorText(error: UiError): String = stringResource(
+fun uiErrorText(error: UiError): String = stringResource(
     when (error) {
         UiError.SAVE_FAILED, UiError.GENERIC -> Res.string.error_save_failed
         UiError.TIMER_STORAGE -> Res.string.error_timer_storage
