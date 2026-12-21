@@ -269,7 +269,7 @@ class ActiveWorkoutFlowTest {
             assertEquals(2, harness.repository.snapshot().workouts.size)
             assertNotNull(harness.repository.workout(seeded.pastWorkoutId))
             val targets = vm.contentUi.value.routines.single().exercises.first().setTargets
-            assertEquals(listOf(85.0 to 6, 86.0 to 6, null to 0), targets.map { it.weightKg to it.reps })
+            assertEquals(listOf(85.0 to 6, 86.0 to 6, 86.0 to 6), targets.map { it.weightKg to it.reps })
             vm.startWorkout(seeded.routineId)
             await("the next workout starts") { vm.contentUi.value.active != null }
             // Every set opens at its Previous set, the workout just finished (RoutineStartValues).
