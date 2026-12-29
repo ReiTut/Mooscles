@@ -30,7 +30,7 @@ const val TimerCompactRingTag = "timer-compact-ring"
  * (`sizes.ringBar`; the pause icon and a `text.tertiary` arc while paused), the time in `num.dock`
  * (tabular, one line, never cut) and skip (56 dp), without ±15 s, which stay in the expanded timer.
  * It stands in for the dock above the keyboard and at large text. With [onOpen], tapping the ring
- * and time opens the expanded timer. Same phases, `RestFinished` haptic and polite live region as
+ * and time opens the expanded timer. Same phases and polite live region as
  * [RestTimerDock]; presentational too.
  */
 @Composable
@@ -47,7 +47,6 @@ fun RestTimerCompact(
     val announcement = rememberTimerAnnouncement(visual)
     val done = visual.phase == TimerPhase.Done
     val paused = visual.phase == TimerPhase.Paused
-    RestFinishedHaptic(done)
     val shape = RoundedCornerShape(MTheme.radius.lg)
 
     Box(modifier.testTag(TimerCompactTag)) {

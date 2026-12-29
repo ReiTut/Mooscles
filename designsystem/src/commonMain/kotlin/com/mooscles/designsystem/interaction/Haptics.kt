@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 
 /** The moments the app gives haptic feedback for (spec "Háptico"). */
 enum class HapticEvent {
-    SetCompleted, PersonalRecord, RestFinished, StepperStep, SetUnchecked,
+    SetCompleted, PersonalRecord, StepperStep, SetUnchecked,
     Rejected, LongPress, ToggleOn, ToggleOff,
 }
 

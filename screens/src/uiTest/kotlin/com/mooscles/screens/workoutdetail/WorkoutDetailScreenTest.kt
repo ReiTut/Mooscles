@@ -220,7 +220,7 @@ class WorkoutDetailScreenTest {
         assertTrue(state.value.history.single().exercises.first().sets.first().completed)
         assertTrue(actions.calls.filter { it.startsWith("updateSet:") }.all { it.startsWith("updateSet:s1,6,22.0,") })
         assertTrue(actions.calls.none { it.startsWith("startTimer:") })
-        assertTrue(haptics.events.none { it == HapticEvent.PersonalRecord || it == HapticEvent.RestFinished })
+        assertTrue(haptics.events.none { it == HapticEvent.PersonalRecord })
     }
 
     @Test fun editingOnlyRepsInPoundsKeepsExactKilogramsAndBlankFieldsStayBlank() = runComposeUiTest {

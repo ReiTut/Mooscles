@@ -4,9 +4,12 @@ import android.Manifest
 import android.app.*
 import android.content.*
 import android.content.pm.PackageManager
+import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.mooscles.MainActivity
@@ -134,8 +137,8 @@ class RestTimerController(
         } else alarm.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, s.deadline, pending)
     }
     private fun showsProgress(s: RestTimerState) = s.paused || (s.running && s.remaining(now()) > 0)
-    private fun mayNotify() = Build.VERSION.SDK_INT < 33 ||
-        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+    private fun mayNotify() = notifications.areNotificationsEnabled() && (Build.VERSION.SDK_INT < 33 ||
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)
     // Without the pending set the text names the exercise alone; without the exercise it uses the saved name.
     private suspend fun nextSet(s: RestTimerState): Int? = lookup(s, pendingSet)
     private suspend fun exerciseName(s: RestTimerState) = texts.exerciseName(lookup(s, workoutExercise), s.exerciseName)
@@ -187,6 +190,11 @@ class RestTimerController(
         activeTone?.let { tone -> runCatching { tone.stopTone(); tone.release() } }
         activeTone = null
     }
+    /** As a notification, not a touch haptic: it may run in the background and has the notifications' vibration settings. */
+    @Suppress("DEPRECATION") // The VibrationAttributes overload needs API 33.
+    private fun vibrate() = context.getSystemService(Vibrator::class.java).vibrate(
+        VibrationEffect.createWaveform(longArrayOf(0, 400, 200, 400), -1),
+        AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build())
     private suspend fun mutate(command: suspend RestTimerPersistence.() -> RestTimerState) = safely {
         mutex.withLock {
             val workoutId = activeWorkoutId()
@@ -227,6 +235,8 @@ class RestTimerController(
             val s = persistence.claimCompletion(token) ?: return@withLock
             schedule(persistence.snapshot())
             notifications.cancel(RestNotifications.PROGRESS_ID)
+            // The end notification's channel already vibrates.
+            if (foreground || !mayNotify()) runCatching { vibrate() }
             if (foreground) {
                 runCatching {
                     val tone = ToneGenerator(AudioManager.STREAM_NOTIFICATION, 85)

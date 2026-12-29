@@ -135,7 +135,6 @@ fun RestTimerExpanded(
     }
     val done = visual.phase == TimerPhase.Done
     val paused = visual.phase == TimerPhase.Paused
-    RestFinishedHaptic(done)
     val minusLabel = stringResource(Res.string.ds_timer_minus15)
     val plusLabel = stringResource(Res.string.ds_timer_plus15)
     val minusShort = stringResource(Res.string.ds_timer_minus15_short)
