@@ -10,7 +10,7 @@ data class HapticStep(val kind: AndroidHaptic, val delayBeforeMs: Long)
 
 /** The Android column of the spec's haptics table. */
 fun androidHapticPlan(event: HapticEvent): List<HapticStep> = when (event) {
-    HapticEvent.SetCompleted, HapticEvent.RestFinished -> single(AndroidHaptic.Confirm)
+    HapticEvent.SetCompleted -> single(AndroidHaptic.Confirm)
     HapticEvent.PersonalRecord -> listOf(
         HapticStep(AndroidHaptic.Confirm, 0),
         HapticStep(AndroidHaptic.Confirm, MoosclesTiming().hapticDoubleGap),

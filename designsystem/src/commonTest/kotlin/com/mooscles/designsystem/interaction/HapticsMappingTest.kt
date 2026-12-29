@@ -10,7 +10,6 @@ class HapticsMappingTest {
     fun androidPlanMatchesTheSpecTable() {
         val expected = mapOf(
             HapticEvent.SetCompleted to one(AndroidHaptic.Confirm),
-            HapticEvent.RestFinished to one(AndroidHaptic.Confirm),
             HapticEvent.StepperStep to one(AndroidHaptic.SegmentTick),
             HapticEvent.SetUnchecked to one(AndroidHaptic.SegmentFrequentTick),
             HapticEvent.Rejected to one(AndroidHaptic.Reject),

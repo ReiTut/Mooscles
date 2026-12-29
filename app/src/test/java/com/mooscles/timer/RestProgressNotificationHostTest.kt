@@ -7,6 +7,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Intent
+import android.os.Vibrator
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
@@ -311,6 +312,42 @@ class RestProgressNotificationHostTest {
         assertEquals("Rest is over", posted.title())
         assertEquals("Next: Bench press, set 2", posted.text())
         assertEquals(1, shadowOf(manager).allNotifications.size)
+    }
+
+    /** Runs a rest to its end and says whether the app itself vibrated, apart from the notification's channel. */
+    private suspend fun TestScope.vibratesAtTheEnd(foreground: Boolean): Boolean {
+        val vibrator = shadowOf(app.getSystemService(Vibrator::class.java))
+        val timer = controller(persistence(), foreground)
+        runCurrent()
+        timer.start("Bench press", 30, "entry")
+        settle()
+        assertFalse("vibrated before the end", vibrator.isVibrating)
+        now += 30_000
+        settle()
+        assertTrue(timer.ui.value.finished)
+        return vibrator.isVibrating
+    }
+
+    @Test fun theEndVibratesWithTheAppOpen() = runTest {
+        assertTrue(vibratesAtTheEnd(foreground = true))
+        assertNull(finished())
+    }
+
+    @Test fun theEndVibratesInTheBackgroundWithoutTheNotificationPermission() = runTest {
+        shadowOf(app).denyPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        assertTrue(vibratesAtTheEnd(foreground = false))
+        assertNull(finished())
+    }
+
+    @Test fun theEndVibratesInTheBackgroundWithTheAppsNotificationsOff() = runTest {
+        shadowOf(manager).setNotificationsEnabled(false)
+        assertTrue(vibratesAtTheEnd(foreground = false))
+        assertNull(finished())
+    }
+
+    @Test fun theEndNotificationIsTheOnlyVibrationInTheBackground() = runTest {
+        assertFalse(vibratesAtTheEnd(foreground = false))
+        assertNotNull(finished())
     }
 
     @Test fun recreatedWhenTheProcessReturnsInTheBackground() = runTest {

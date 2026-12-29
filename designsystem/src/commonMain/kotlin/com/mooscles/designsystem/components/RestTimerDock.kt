@@ -20,7 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -193,21 +192,6 @@ internal val TimerAdjustPadding: Dp
     @Composable get() = MTheme.space.s2
 
 /**
- * Gives the `RestFinished` haptic when [done] turns true while this timer view is shown, not when
- * the view enters the composition already done (switching between the dock and the expanded timer,
- * or coming back to a screen, during `timing.timerDoneHold`).
- */
-@Composable
-internal fun RestFinishedHaptic(done: Boolean) {
-    val haptics = MTheme.haptics
-    var wasDone by remember { mutableStateOf(done) }
-    LaunchedEffect(done) {
-        if (done && !wasDone) haptics.perform(HapticEvent.RestFinished)
-        wasDone = done
-    }
-}
-
-/**
  * The ±15 s button, 56 dp at least (a disc of `timer.disc` in the expanded timer). [description] is
  * its label. Not [enabled] (+15 s at the 5:00 ceiling), it draws like a disabled `MButton`.
  */
@@ -275,9 +259,9 @@ internal fun Modifier.timerOpener(visual: RestTimerVisual, onOpen: (() -> Unit)?
  * in `text.secondary` and with a pause icon and a `text.tertiary` arc while paused,
  * tabular, one line, never cut), then -15, +15 and skip, each 56 dp. The buttons stack under the
  * time from a font scale of 1.5, or sooner when the measured width of the widest time plus the
- * buttons does not fit the dock. When the phase turns [TimerPhase.Done] it gives the `RestFinished`
- * haptic once and says "Rest complete"; how long that stays up is the caller's (3 s,
- * `timing.timerDoneHold`). A hidden polite live region speaks the start, each adjustment and the
+ * buttons does not fit the dock. When the phase turns [TimerPhase.Done] it says
+ * "Rest complete" (the platform timer vibrates, not this view); how long that stays up is the
+ * caller's (3 s, `timing.timerDoneHold`). A hidden polite live region speaks the start, each adjustment and the
  * end, not every second. The component is presentational and owns no clock: the caller passes a new
  * [visual] each second, which recomposes the dock (the ring sweep is read while drawing).
  * With [onOpen], tapping the body (ring and time, one button) or the name opens the expanded timer; without [canAdd]
@@ -301,7 +285,6 @@ fun RestTimerDock(
     val status = timerStatus(visual)
     val done = visual.phase == TimerPhase.Done
     val paused = visual.phase == TimerPhase.Paused
-    RestFinishedHaptic(done)
     val minus = { haptics.perform(HapticEvent.StepperStep); onMinus15() }
     val plus = { haptics.perform(HapticEvent.StepperStep); onPlus15() }
     val minusLabel = stringResource(Res.string.ds_timer_minus15)
