@@ -242,12 +242,12 @@ class ActiveWorkoutFlowTest {
             await("the exercise is swapped") { active(vm).exercises.firstOrNull { it.id == added.id }?.exercise?.id == SHRUG }
             assertEquals(listOf(BENCH, ROW, PRESS, SHRUG), active(vm).exercises.map { it.exercise.id })
 
-            // 7. Finish: the header's button, then the dialog's confirmation.
+            // 7. Finish: the header's button, then "Save and finish", offered for the added exercise.
             onNodeWithTag(WorkoutHeaderTags.FINISH).performClick()
             waitForIdle()
-            await("the finish dialog opens") { exists(hasClickAction() and hasText("Finish") and hasAnyAncestor(hasTestTag(DIALOG))) }
+            await("the finish dialog opens") { exists(hasClickAction() and hasText("Save and finish") and hasAnyAncestor(hasTestTag(DIALOG))) }
             sweep(name, "finish")
-            onNode(hasClickAction() and hasText("Finish") and hasAnyAncestor(hasTestTag(DIALOG))).performClick()
+            onNode(hasClickAction() and hasText("Save and finish") and hasAnyAncestor(hasTestTag(DIALOG))).performClick()
             val workoutId = started.id
             await("the workout is saved finished") { vm.contentUi.value.active == null && vm.contentUi.value.history.any { it.id == workoutId } }
             await("the summary opens") { exists(hasTestTag(SummaryStatsTag)) }
@@ -270,6 +270,7 @@ class ActiveWorkoutFlowTest {
             assertNotNull(harness.repository.workout(seeded.pastWorkoutId))
             val targets = vm.contentUi.value.routines.single().exercises.first().setTargets
             assertEquals(listOf(85.0 to 6, 86.0 to 6, 86.0 to 6), targets.map { it.weightKg to it.reps })
+            assertEquals(listOf(BENCH, ROW, PRESS, SHRUG), vm.contentUi.value.routines.single().exercises.map { it.exercise.id })
             vm.startWorkout(seeded.routineId)
             await("the next workout starts") { vm.contentUi.value.active != null }
             // Every set opens at its Previous set, the workout just finished (RoutineStartValues).

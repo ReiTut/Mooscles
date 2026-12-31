@@ -91,7 +91,8 @@ private const val PICK_TO_ADD = ""
  * Finishing without a done set vibrates `Rejected` and shows "Complete at least one set to
  * finish." on [host], with no dialog; with one, it asks ([FinishDialog]), and the confirmation
  * closes the undo toast, ends the edit and calls [onConfirmFinish] (the route then waits for the
- * summary). Discarding asks ([DiscardDialog]), closes the undo toast and calls `discardWorkout`.
+ * summary); with [changedRoutineName] it also says whether that routine takes the exercises.
+ * Discarding asks ([DiscardDialog]), closes the undo toast and calls `discardWorkout`.
  * Beside the list: the card advance, the set type sheet, the rest sheet, the exercise picker
  * (adding, or swapping from a card's menu), "How to log" and the rename sheet. The sheets that
  * look an entry up are put only once [loaded]: before, an empty list would close them. While
@@ -117,7 +118,8 @@ internal fun ActiveWorkoutScreen(
     host: MToastHostState,
     actions: MoosclesActions,
     finishing: Boolean,
-    onConfirmFinish: () -> Unit,
+    changedRoutineName: String?,
+    onConfirmFinish: (saveToRoutine: Boolean) -> Unit,
     onMinimize: () -> Unit,
     onExerciseHistory: (exerciseId: String) -> Unit,
     imeInsets: WindowInsets,
@@ -274,11 +276,12 @@ internal fun ActiveWorkoutScreen(
             workout = workout,
             counts = WorkoutCounts.of(workout, screen),
             nowMillis = nowMillis,
-            onConfirm = {
+            changedRoutineName = changedRoutineName,
+            onConfirm = { saveToRoutine ->
                 finishDialog = false
                 screen.closeUndo()
                 screen.editing = null
-                onConfirmFinish()
+                onConfirmFinish(saveToRoutine)
             },
             onDismiss = { finishDialog = false },
         )

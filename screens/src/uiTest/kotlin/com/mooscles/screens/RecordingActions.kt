@@ -86,8 +86,7 @@ class RecordingActions : MoosclesActions {
     override fun restoreSet(entryId: String, position: Int, set: SetUi) = record("restoreSet", entryId, position, set)
     override fun updateSet(setId: String, reps: Int, weightKg: Double, completed: Boolean, warmup: Boolean, assistance: Boolean) =
         record("updateSet", setId, reps, weightKg, completed, warmup, assistance)
-    override fun finishWorkout() = record("finishWorkout")
-    override fun saveWorkoutToRoutine(workoutId: String) = record("saveWorkoutToRoutine", workoutId)
+    override fun finishWorkout(saveToRoutine: Boolean) = record("finishWorkout", saveToRoutine)
     override fun discardWorkout() = record("discardWorkout")
     override fun deleteWorkout(id: String) = record("deleteWorkout", id)
     override fun setPounds(pounds: Boolean) = record("setPounds", pounds)

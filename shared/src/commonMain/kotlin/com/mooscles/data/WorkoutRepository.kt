@@ -785,8 +785,11 @@ class WorkoutRepository(private val db: WorkoutDatabase) {
         dao.insertSet(item.copy(workoutExerciseId = workoutExerciseId, position = target))
     }
 
-    /** All child mutations are already durable; final status/end time changes atomically once. */
-    suspend fun finishWorkout(id: String, now: Long = currentTimeMillis()): Boolean = db.writeTransaction {
+    /**
+     * All child mutations are already durable; final status/end time changes atomically once. With [saveExercises]
+     * the workout's routine also takes its exercise list and order, in the same transaction.
+     */
+    suspend fun finishWorkout(id: String, now: Long = currentTimeMillis(), saveExercises: Boolean = false): Boolean = db.writeTransaction {
         val workout = dataRequireNotNull(dao.workout(id), DataError.WORKOUT_NOT_FOUND) { "Workout not found." }
         if (workout.status == WorkoutStatus.FINISHED) return@writeTransaction false
         val sets = dao.workoutSets(id)
@@ -795,6 +798,7 @@ class WorkoutRepository(private val db: WorkoutDatabase) {
         dao.updateWorkout(workout.copy(status = WorkoutStatus.FINISHED, endedAt = now.coerceAtLeast(workout.startedAt)))
         writeCompletedSetsToRoutine(workout)
         synchronizeRoutineTargets()
+        if (saveExercises) writeExercisesToRoutine(workout)
         true
     }
 
@@ -839,16 +843,15 @@ class WorkoutRepository(private val db: WorkoutDatabase) {
     }
 
     /**
-     * Spec D4: the routine [workoutId] came from takes the finished workout's exercise list and order. Each exercise
-     * reuses the first unused plan of the same exercise (its sets, targets and rest stay), a new one is added as
-     * [addRoutineExercise] adds it, and a plan left unused is deleted with its planned sets. History is untouched.
+     * Spec D4: the routine [workout] came from takes its exercise list and order. Each exercise reuses the first
+     * unused plan of the same exercise (its sets, targets and rest stay), a new one is added as
+     * [addRoutineExercise] adds it, and a plan left unused is deleted with its planned sets. History is untouched,
+     * and a workout without a routine, or whose routine is gone, just finishes.
      */
-    suspend fun applyWorkoutExercisesToRoutine(workoutId: String) = db.writeTransaction {
-        val workout = dataRequireNotNull(dao.workout(workoutId), DataError.WORKOUT_NOT_FOUND) { "Workout not found." }
-        dataRequire(workout.status == WorkoutStatus.FINISHED, DataError.INVALID_VALUE) { "Only saved workouts can be applied." }
-        val routine = dataRequireNotNull(workout.sourceRoutineId?.let { dao.routine(it) }, DataError.ROUTINE_NOT_FOUND) { "Routine not found." }
+    private suspend fun writeExercisesToRoutine(workout: Workout) {
+        val routine = workout.sourceRoutineId?.let { dao.routine(it) } ?: return
         val unused = dao.routineItems(routine.id).toMutableList()
-        val order = dao.workoutItems(workoutId).map { entry ->
+        val order = dao.workoutItems(workout.id).map { entry ->
             val reused = unused.firstOrNull { it.exerciseId == entry.exerciseId }
             if (reused != null) reused.id.also { unused.remove(reused) } else addRoutineExercise(routine.id, entry.exerciseId)
         }

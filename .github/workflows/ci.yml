@@ -394,7 +394,8 @@ jobs:
           # the English sentences it checked left :shared; SettingsTextsHostTest checks their replacements. 1433 + 27 - 8 = 1452.
           # Rest end vibration (2026-12-29): RestProgressNotificationHostTest +4 (:app). Three uiTests of the retired
           # RestFinished haptic went (they do not run on the host). 1452 + 4 = 1456.
-          MIN_HOST_TESTS: 1456
+          # Save or not when finishing (2026-12-30): WorkoutRoutineSyncTest +1, ShellNavigationHostTest +1 (:app). 1456 + 2 = 1458.
+          MIN_HOST_TESTS: 1458
         run: |
           $files = @(
               'app/build/test-results/testDebugUnitTest',

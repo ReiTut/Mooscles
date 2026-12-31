@@ -56,6 +56,27 @@ class MDialogTest {
         assertEquals(0, dismissed)
     }
 
+    /** Three actions stack, uncut at 200 %, the confirmation first; the alternate calls only its own callback. */
+    @OptIn(ExperimentalTestApi::class)
+    @Test
+    fun anAlternateActionStacksUnderTheConfirmation() = runComposeUiTest {
+        val calls = mutableListOf<String>()
+        withTheme(fontScale = 2f) {
+            MDialog("Finish?", "Saved.", "Save and finish", onConfirm = { calls += "confirm" }, onDismiss = { calls += "dismiss" },
+                dismissLabel = "Keep training", alternateLabel = "Finish without saving", onAlternate = { calls += "alternate" })
+        }
+        waitForIdle()
+        val bounds = listOf(DialogConfirmTag, DialogAlternateTag, DialogDismissTag).map { onNodeWithTag(it).getBoundsInRoot() }
+        assertTrue(bounds.zipWithNext().all { (above, below) -> below.top >= above.bottom }, "not stacked: $bounds")
+        assertEquals(1, bounds.map { it.left to it.right }.distinct().size, "not the same width: $bounds")
+        // At 200 % it may wrap inside its button, but every line shows.
+        val label = labelLayout("Finish without saving")
+        assertTrue(label.multiParagraph.height <= label.size.height + 0.5f, "the alternate label is cut off")
+        onNodeWithTag(DialogAlternateTag).performScrollTo().performClick()
+        waitForIdle()
+        assertEquals(listOf("alternate"), calls)
+    }
+
     @OptIn(ExperimentalTestApi::class)
     @Test
     fun nullTextLeavesNoTextNodeAndNoGap() = runComposeUiTest {

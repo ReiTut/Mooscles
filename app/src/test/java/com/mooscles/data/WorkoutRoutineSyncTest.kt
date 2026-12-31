@@ -8,7 +8,6 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -16,7 +15,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Spec 2026-12-19 (save workout changes to routine): D8 at finish and D4, the summary's save. */
+/** Spec 2026-12-19 (save workout changes to routine): D8 at every finish and D4, the exercises saved on request. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class WorkoutRoutineSyncTest {
@@ -47,7 +46,8 @@ class WorkoutRoutineSyncTest {
     }
 
     private suspend fun start(routine: String) = repo.startRoutine(routine, now = clock.also { clock += 1000 })
-    private suspend fun finish(workout: String) = assertTrue(repo.finishWorkout(workout, now = clock.also { clock += 1000 }))
+    private suspend fun finish(workout: String, saveExercises: Boolean = false) =
+        assertTrue(repo.finishWorkout(workout, now = clock.also { clock += 1000 }, saveExercises = saveExercises))
     private suspend fun entries(workout: String) = repo.snapshot().workoutItems(workout)
     private suspend fun sets(entryId: String) = repo.snapshot().exerciseSets(entryId)
     private suspend fun plans(routine: String) = repo.snapshot().routineItems(routine)
@@ -151,7 +151,7 @@ class WorkoutRoutineSyncTest {
         assertEquals(7 to 15.0, after[1].targetReps to after[1].targetWeightKg)
     }
 
-    @Test fun applyGivesTheRoutineTheWorkoutsExercisesAndOrder() = runBlocking {
+    @Test fun savingGivesTheRoutineTheWorkoutsExercisesAndOrder() = runBlocking {
         val (a, b, c, d) = List(4) { movement() }
         val routine = routine(a, b, c)
         val planA = plans(routine).first { it.exerciseId == a }
@@ -163,10 +163,9 @@ class WorkoutRoutineSyncTest {
         val entryD = entries(workout).last()
         repo.reorderWorkoutExercises(workout, listOf(entryC.id, entryD.id, entryA.id))
         complete(sets(entryC.id).first(), 10.0, 10)
-        finish(workout)
         val history = repo.snapshot().let { data -> data.workoutItems(workout) to data.sets.filter { s -> data.workoutItems(workout).any { it.id == s.workoutExerciseId } } }
 
-        repo.applyWorkoutExercisesToRoutine(workout)
+        finish(workout, saveExercises = true)
 
         val after = plans(routine)
         assertEquals(listOf(c, d, a), after.map { it.exerciseId })
@@ -178,15 +177,34 @@ class WorkoutRoutineSyncTest {
         assertEquals(history, repo.snapshot().let { data -> data.workoutItems(workout) to data.sets.filter { s -> data.workoutItems(workout).any { it.id == s.workoutExerciseId } } })
     }
 
-    @Test fun applyRefusesAnActiveWorkoutAndADeletedRoutine() = runBlocking {
+    @Test fun notSavingKeepsTheRoutinesExercisesButStillWritesWhatWasDone() = runBlocking {
+        val (a, b, c) = List(3) { movement() }
+        val routine = routine(a, b)
+        val workout = start(routine)
+        val (entryA, entryB) = entries(workout)
+        repo.addWorkoutExercise(workout, c)
+        val entryC = entries(workout).last()
+        repo.reorderWorkoutExercises(workout, listOf(entryC.id, entryB.id, entryA.id))
+        complete(sets(entryA.id).first(), 55.0, 9)
+        finish(workout)
+
+        val after = plans(routine)
+        assertEquals(listOf(a, b), after.map { it.exerciseId })
+        assertEquals(9 to 55.0, rows(after.first().id).first().let { it.targetReps to it.targetWeightKg })
+    }
+
+    @Test fun savingWithADeletedRoutineOrNoneStillFinishes() = runBlocking {
         val routine = routine(movement())
-        val active = start(routine)
-        assertEquals(DataError.INVALID_VALUE,
-            assertThrows(DataRuleException::class.java) { runBlocking { repo.applyWorkoutExercisesToRoutine(active) } }.error)
-        complete(sets(entries(active).single().id).first(), 20.0, 5)
-        finish(active)
+        val orphan = start(routine)
+        complete(sets(entries(orphan).single().id).first(), 20.0, 5)
         repo.deleteRoutine(routine)
-        assertEquals(DataError.ROUTINE_NOT_FOUND,
-            assertThrows(DataRuleException::class.java) { runBlocking { repo.applyWorkoutExercisesToRoutine(active) } }.error)
+        finish(orphan, saveExercises = true)
+
+        val empty = repo.startEmpty()
+        repo.addWorkoutExercise(empty, movement())
+        complete(sets(entries(empty).single().id).first(), 20.0, 5)
+        assertTrue(repo.finishWorkout(empty, saveExercises = true))
+        assertTrue(repo.snapshot().workouts.all { it.status == WorkoutStatus.FINISHED })
+        assertTrue(repo.snapshot().routines.none { it.id == routine })
     }
 }

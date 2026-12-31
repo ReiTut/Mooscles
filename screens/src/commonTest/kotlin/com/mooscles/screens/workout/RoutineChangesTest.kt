@@ -1,4 +1,4 @@
-package com.mooscles.screens.summary
+package com.mooscles.screens.workout
 
 import com.mooscles.ui.ExerciseUi
 import com.mooscles.ui.PlannedExerciseUi

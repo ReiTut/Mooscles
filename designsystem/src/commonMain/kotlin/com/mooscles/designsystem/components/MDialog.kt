@@ -42,11 +42,13 @@ internal const val DialogTag = "dialog"
 internal const val DialogScrimTag = "dialog-scrim"
 internal const val DialogDismissTag = "dialog-dismiss"
 internal const val DialogConfirmTag = "dialog-confirm"
+internal const val DialogAlternateTag = "dialog-alternate"
 internal const val DialogConfirmDangerTag = "dialog-confirm-danger"
 
 /**
  * A confirmation dialog: [title], [text] (none when null) and actions at the end, with the confirmation last.
- * [destructive] makes the confirmation the filled `Danger` button.
+ * [destructive] makes the confirmation the filled `Danger` button. [alternateLabel] adds a second way to confirm
+ * ([onAlternate]); the three actions then stack at full width: confirmation, alternate, dismissal.
  *
  * Uses an Android window through `androidx.compose.ui.window.Dialog` to trap focus and give
  * the dialog its own accessibility pane. Back, Escape and a tap on the scrim call [onDismiss]
@@ -66,12 +68,15 @@ fun MDialog(
     onDismiss: () -> Unit,
     dismissLabel: String? = null,
     destructive: Boolean = false,
+    alternateLabel: String? = null,
+    onAlternate: () -> Unit = {},
 ) {
     val colors = MTheme.colors
     val motion = MTheme.motion
     val reduced = MTheme.reducedMotion
     val currentConfirm by rememberUpdatedState(onConfirm)
     val currentDismiss by rememberUpdatedState(onDismiss)
+    val currentAlternate by rememberUpdatedState(onAlternate)
     val progress = remember { Animatable(0f) }
     var closing by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -125,27 +130,47 @@ fun MDialog(
                     MText(title, style = MTheme.type.titleLg, modifier = Modifier.semantics { heading() })
                     // A null text is a dialog of a title alone: no block and no gap for it.
                     if (text != null) MText(text, style = MTheme.type.bodyLg, color = colors.textSecondary)
-                    // Long labels wrap onto a second line, still at the end, instead of squeezing the confirmation.
-                    FlowRow(
-                        Modifier.fillMaxWidth().padding(top = MTheme.space.s2),
-                        horizontalArrangement = Arrangement.spacedBy(MTheme.space.s2, Alignment.End),
-                        verticalArrangement = Arrangement.spacedBy(MTheme.space.s2),
-                        itemVerticalAlignment = Alignment.CenterVertically,
-                    ) {
+                    val dismiss = @Composable { modifier: Modifier ->
                         if (dismissLabel != null) {
                             MButton(
                                 dismissLabel,
                                 onClick = { close { currentDismiss() } },
                                 variant = MButtonVariant.Text,
-                                modifier = Modifier.testTag(DialogDismissTag),
+                                modifier = modifier.testTag(DialogDismissTag),
                             )
                         }
+                    }
+                    val confirm = @Composable { modifier: Modifier ->
                         MButton(
                             confirmLabel,
                             onClick = { close { currentConfirm() } },
                             variant = if (destructive) MButtonVariant.Danger else MButtonVariant.Primary,
-                            modifier = Modifier.testTag(if (destructive) DialogConfirmDangerTag else DialogConfirmTag),
+                            modifier = modifier.testTag(if (destructive) DialogConfirmDangerTag else DialogConfirmTag),
                         )
+                    }
+                    val actions = Modifier.fillMaxWidth().padding(top = MTheme.space.s2)
+                    if (alternateLabel != null) {
+                        Column(actions, verticalArrangement = Arrangement.spacedBy(MTheme.space.s2)) {
+                            confirm(Modifier.fillMaxWidth())
+                            MButton(
+                                alternateLabel,
+                                onClick = { close { currentAlternate() } },
+                                variant = MButtonVariant.Secondary,
+                                modifier = Modifier.fillMaxWidth().testTag(DialogAlternateTag),
+                            )
+                            dismiss(Modifier.fillMaxWidth())
+                        }
+                    } else {
+                        // Long labels wrap onto a second line, still at the end, instead of squeezing the confirmation.
+                        FlowRow(
+                            actions,
+                            horizontalArrangement = Arrangement.spacedBy(MTheme.space.s2, Alignment.End),
+                            verticalArrangement = Arrangement.spacedBy(MTheme.space.s2),
+                            itemVerticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            dismiss(Modifier)
+                            confirm(Modifier)
+                        }
                     }
                 }
             }
