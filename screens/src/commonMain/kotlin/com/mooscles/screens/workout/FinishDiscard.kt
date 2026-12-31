@@ -13,9 +13,12 @@ import com.mooscles.screens.resources.workout_discard_title
 import com.mooscles.screens.resources.workout_exercises_count
 import com.mooscles.screens.resources.workout_finish
 import com.mooscles.screens.resources.workout_finish_pending
+import com.mooscles.screens.resources.workout_finish_routine_changed
 import com.mooscles.screens.resources.workout_finish_summary
 import com.mooscles.screens.resources.workout_finish_title
+import com.mooscles.screens.resources.workout_finish_without_saving
 import com.mooscles.screens.resources.workout_keep_training
+import com.mooscles.screens.resources.workout_save_and_finish
 import com.mooscles.screens.resources.workout_sets_count
 import com.mooscles.screens.shell.elapsedSeconds
 import com.mooscles.ui.WorkoutUi
@@ -43,13 +46,17 @@ internal data class WorkoutCounts(val doneSets: Int, val pendingSets: Int, val d
  * "Finish workout?" (spec "Finalizar"): "9 sets across 4 exercises · 42 min." and, with sets not
  * done, "3 incomplete sets will be left out."; "Keep training" and "Finish" (primary, at the
  * end). The time is the elapsed time when the dialog opened ([nowMillis]).
+ *
+ * With [changedRoutineName], the routine whose exercises or order the workout changed, a line says so, and
+ * "Save and finish" (`onConfirm(true)`) and "Finish without saving" (`onConfirm(false)`) replace "Finish".
  */
 @Composable
 internal fun FinishDialog(
     workout: WorkoutUi,
     counts: WorkoutCounts,
     nowMillis: () -> Long,
-    onConfirm: () -> Unit,
+    changedRoutineName: String?,
+    onConfirm: (saveToRoutine: Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val elapsed = remember(workout.startedAt) { elapsedSeconds(workout.startedAt, nowMillis()) }
@@ -61,18 +68,21 @@ internal fun FinishDialog(
     )
     // The pending sets on a line of their own: run on after "42 min.", the count read as part of
     // the duration ("12 min. 7 / incomplete sets").
-    val text = if (counts.pendingSets > 0) {
-        summary + "\n" + pluralCount(Res.plurals.workout_finish_pending, counts.pendingSets)
-    } else {
-        summary
-    }
+    val text = listOfNotNull(
+        summary,
+        if (counts.pendingSets > 0) pluralCount(Res.plurals.workout_finish_pending, counts.pendingSets) else null,
+        changedRoutineName?.let { stringResource(Res.string.workout_finish_routine_changed, it) },
+    ).joinToString("\n")
+    val changed = changedRoutineName != null
     MDialog(
         title = stringResource(Res.string.workout_finish_title),
         text = text,
-        confirmLabel = stringResource(Res.string.workout_finish),
-        onConfirm = onConfirm,
+        confirmLabel = stringResource(if (changed) Res.string.workout_save_and_finish else Res.string.workout_finish),
+        onConfirm = { onConfirm(changed) },
         onDismiss = onDismiss,
         dismissLabel = stringResource(Res.string.workout_keep_training),
+        alternateLabel = if (changed) stringResource(Res.string.workout_finish_without_saving) else null,
+        onAlternate = { onConfirm(false) },
     )
 }
 

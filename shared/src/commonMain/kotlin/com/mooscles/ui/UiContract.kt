@@ -239,9 +239,8 @@ interface MoosclesActions : UpdateActions, DataActions {
     /** Undoes [removeSet]: puts [set] back in [entryId] at [position], with its id and values. */
     fun restoreSet(entryId: String, position: Int, set: SetUi)
     fun updateSet(setId: String, reps: Int, weightKg: Double, completed: Boolean, warmup: Boolean, assistance: Boolean)
-    fun finishWorkout()
-    /** Gives the routine [workoutId] came from that finished workout's exercise list and order (spec 2026-12-19 D4); a failure counts against [workoutId]. */
-    fun saveWorkoutToRoutine(workoutId: String)
+    /** Finishes the active workout; with [saveToRoutine] its routine also takes its exercise list and order (spec 2026-12-19 D4). */
+    fun finishWorkout(saveToRoutine: Boolean = false)
     fun discardWorkout()
     fun deleteWorkout(id: String)
     fun setPounds(pounds: Boolean)

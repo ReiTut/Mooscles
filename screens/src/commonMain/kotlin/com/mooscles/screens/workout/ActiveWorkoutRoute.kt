@@ -45,7 +45,8 @@ import com.mooscles.ui.UiState
  * ([UndoRemovalToast]) and the error toast ([WorkoutErrorToast]: the localized [UiState.errorCode],
  * never [UiState.error]) share that host.
  *
- * Confirming "Finish" keeps the workout's id ([rememberSaveable], so it survives recreation) and
+ * Confirming the finish, with or without saving the exercises to the routine, keeps the
+ * workout's id ([rememberSaveable], so it survives recreation) and
  * calls `finishWorkout`; once the workout is in [UiState.history], [onOpenSummary] gets its id.
  * Meanwhile the finish buttons show their loading state. An error while the workout is still the
  * active one gives them back; the id is kept all the same, since the error may come from after
@@ -112,10 +113,11 @@ fun ActiveWorkoutRoute(
                 host = host,
                 actions = actions,
                 finishing = finishingId == active.id && finishRefused != active.id,
-                onConfirmFinish = {
+                changedRoutineName = changedRoutine(active, state.routines)?.name,
+                onConfirmFinish = { saveToRoutine ->
                     finishRefused = null
                     finishingId = active.id
-                    actions.finishWorkout()
+                    actions.finishWorkout(saveToRoutine)
                 },
                 onMinimize = onMinimize,
                 onExerciseHistory = onExerciseHistory,

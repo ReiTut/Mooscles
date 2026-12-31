@@ -81,6 +81,10 @@
         <item quantity="one">%1$d incomplete set will be left out.</item>
         <item quantity="other">%1$d incomplete sets will be left out.</item>
     </plurals>
+    <!-- The workout's exercises or their order differ from its routine's (%1$s): this line, and two ways to finish. -->
+    <string name="workout_finish_routine_changed">You changed the exercises of %1$s.</string>
+    <string name="workout_save_and_finish">Save and finish</string>
+    <string name="workout_finish_without_saving">Finish without saving</string>
     <string name="workout_discard_title">Discard workout?</string>
     <plurals name="workout_discard_text">
         <item quantity="one">The %1$d logged set will be deleted.</item>

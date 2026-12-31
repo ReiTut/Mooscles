@@ -63,8 +63,10 @@ import com.mooscles.screens.screenRestoration
 import com.mooscles.screens.withScreen
 import com.mooscles.ui.ExerciseUi
 import com.mooscles.ui.MoosclesActions
+import com.mooscles.ui.PlannedExerciseUi
 import com.mooscles.ui.PreviousSetUi
 import com.mooscles.ui.RoutineTargetUi
+import com.mooscles.ui.RoutineUi
 import com.mooscles.ui.TargetSetUi
 import com.mooscles.ui.SetUi
 import com.mooscles.ui.TimerUi
@@ -403,6 +405,36 @@ class ActiveWorkoutScreenTest {
         onNodeWithText("Finalizar treino?").assertDoesNotExist()
     }
 
+    /** [nineOfTwelve] started from a routine whose exercises are [planned]. */
+    private fun fromRoutine(planned: List<ExerciseUi>) = stateOf(nineOfTwelve.copy(sourceRoutineId = "r1"))
+        .copy(routines = listOf(RoutineUi("r1", "Treino A", planned.mapIndexed { i, exercise -> PlannedExerciseUi("p$i", exercise) })))
+
+    @Test
+    fun changedExercisesOfferSavingThemOrNot() {
+        for ((label, call) in listOf("Salvar e finalizar" to "finishWorkout:true", "Finalizar sem salvar" to "finishWorkout:false")) {
+            runComposeUiTest {
+                val fake = Fake(fromRoutine(exercises.reversed()))
+                show(fake)
+                onNodeWithTag(WorkoutHeaderTags.FINISH).performClick()
+                waitForIdle()
+                onNodeWithText("Você mudou os exercícios de Treino A.", substring = true).assertIsDisplayed()
+                assertEquals(listOf("Salvar e finalizar", "Finalizar sem salvar", "Continuar treinando"), dialogButtons())
+                dialogButton(label).performClick()
+                waitForIdle()
+                assertEquals(call, fake.calls.last())
+                onNodeWithTag(WorkoutHeaderTags.FINISH).assertContentDescriptionEquals("Carregando")
+            }
+        }
+    }
+
+    @Test
+    fun unchangedExercisesKeepTheSingleFinish() = runComposeUiTest {
+        show(Fake(fromRoutine(exercises)))
+        onNodeWithTag(WorkoutHeaderTags.FINISH).performClick()
+        waitForIdle()
+        assertEquals(listOf("Continuar treinando", "Finalizar"), dialogButtons())
+    }
+
     @Test
     fun finishDialogUsesTheSingular() = runComposeUiTest {
         show(Fake(stateOf(workout(sets = listOf(1, 1, 1, 1), done = listOf(1, 1, 1, 0)))))
@@ -420,7 +452,7 @@ class ActiveWorkoutScreenTest {
         waitForIdle()
         dialogButton("Finalizar").performClick()
         waitForIdle()
-        assertEquals("finishWorkout:", fake.calls.last())
+        assertEquals("finishWorkout:false", fake.calls.last())
         // Saving: the button shows its loading state and the summary waits for the history.
         onNodeWithTag(WorkoutHeaderTags.FINISH).assertContentDescriptionEquals("Carregando")
         assertTrue(events.list.isEmpty(), "opened too soon: ${events.list}")
@@ -640,7 +672,7 @@ class ActiveWorkoutScreenTest {
         waitForIdle()
         dialogButton("Finalizar").performClick()
         waitForIdle()
-        assertEquals(listOf("finishWorkout:"), fake.calls.drop(before))
+        assertEquals(listOf("finishWorkout:false"), fake.calls.drop(before))
         toast("Série 4 removida").assertDoesNotExist()
         assertFalse(fake.calls.any { it.startsWith("restoreSet") })
     }
@@ -841,7 +873,7 @@ class ActiveWorkoutScreenTest {
         waitForIdle()
         dialogButton("Finish").performClick()
         waitForIdle()
-        assertEquals("finishWorkout:", fake.calls.last())
+        assertEquals("finishWorkout:false", fake.calls.last())
         restoration.emulateSaveAndRestore()
         waitForIdle()
         // Still waiting for the summary after the recreation.
@@ -853,7 +885,7 @@ class ActiveWorkoutScreenTest {
         restoration.emulateSaveAndRestore()
         waitForIdle()
         assertEquals(listOf("summary:w1"), events.list)
-        assertEquals(1, fake.calls.count { it == "finishWorkout:" })
+        assertEquals(1, fake.calls.count { it == "finishWorkout:false" })
     }
 
     @Test

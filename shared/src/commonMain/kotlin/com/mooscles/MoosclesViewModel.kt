@@ -279,12 +279,11 @@ abstract class MoosclesViewModel(
         }
         }
     }
-    override fun finishWorkout() = act {
+    override fun finishWorkout(saveToRoutine: Boolean) = act {
         val active = repo.activeWorkout() ?: return@act
-        if (repo.finishWorkout(active.id)) services.timer.clear()
+        if (repo.finishWorkout(active.id, saveExercises = saveToRoutine)) services.timer.clear()
         services.updates.onTrainingChanged()
     }
-    override fun saveWorkoutToRoutine(workoutId: String) = act(workoutId) { repo.applyWorkoutExercisesToRoutine(workoutId) }
     override fun discardWorkout() {
         if (!discardingWorkout.compareAndSet(false, true)) return
         show(null)

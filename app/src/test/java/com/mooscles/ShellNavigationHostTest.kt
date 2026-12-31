@@ -239,7 +239,21 @@ class ShellNavigationHostTest {
         back()
         assertLibraryRoot()
         compose.onNodeWithTag("workout-route").assertDoesNotExist()
-        compose.runOnIdle { assertEquals(listOf("finishWorkout:"), calls.filter { it.startsWith("finish") }) }
+        compose.runOnIdle { assertEquals(listOf("finishWorkout:false"), calls.filter { it.startsWith("finish") }) }
+    }
+
+    @Test fun aWorkoutWithChangedExercisesOffersToSaveThemWhenFinishing() {
+        val initial = activeState(completed = true)
+        show(initial.copy(active = initial.active!!.copy(sourceRoutineId = "push"),
+            routines = listOf(RoutineUi("push", "Push day", listOf(PlannedExerciseUi("plan", row))))))
+        openFromTheBar()
+        compose.onNodeWithTag("workout-header-finish").performClick()
+        compose.onNodeWithText("You changed the exercises of Push day.", substring = true).assertExists()
+        compose.onNodeWithText("Finish without saving").assertExists()
+        compose.onNodeWithText("Save and finish").performScrollTo().performClick()
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Workout complete").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Save changes to routine").assertDoesNotExist()
+        compose.runOnIdle { assertEquals(listOf("finishWorkout:true"), calls.filter { it.startsWith("finish") }) }
     }
 
     @Test fun savedDetailSystemBackLeavesEditingBeforeNavigatingAway() {

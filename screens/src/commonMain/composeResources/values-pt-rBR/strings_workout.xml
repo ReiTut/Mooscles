@@ -81,6 +81,10 @@
         <item quantity="one">%1$d série não concluída fica de fora.</item>
         <item quantity="other">%1$d séries não concluídas ficam de fora.</item>
     </plurals>
+    <!-- The workout's exercises or their order differ from its routine's (%1$s): this line, and two ways to finish. -->
+    <string name="workout_finish_routine_changed">Você mudou os exercícios de %1$s.</string>
+    <string name="workout_save_and_finish">Salvar e finalizar</string>
+    <string name="workout_finish_without_saving">Finalizar sem salvar</string>
     <string name="workout_discard_title">Descartar treino?</string>
     <plurals name="workout_discard_text">
         <item quantity="one">A %1$d série registrada será apagada.</item>
