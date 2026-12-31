@@ -31,7 +31,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
-import androidx.compose.ui.test.v2.runComposeUiTest
+import com.mooscles.screens.runComposeUiTest
 import androidx.compose.ui.unit.IntSize
 import com.mooscles.data.Equipment
 import com.mooscles.data.MuscleGroup

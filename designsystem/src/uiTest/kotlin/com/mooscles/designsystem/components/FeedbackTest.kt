@@ -12,7 +12,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.v2.runComposeUiTest
+import com.mooscles.designsystem.runComposeUiTest
 import com.mooscles.designsystem.icons.MIcons
 import com.mooscles.designsystem.withTheme
 import com.mooscles.designsystem.tokens.MoosclesSizes

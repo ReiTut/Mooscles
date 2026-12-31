@@ -44,7 +44,7 @@ import androidx.compose.ui.test.performScrollToNode
 import com.mooscles.designsystem.components.ExerciseAddSetTag
 import com.mooscles.screens.workout.ActiveWorkoutTags
 import com.mooscles.screens.workout.exerciseFooterTag
-import androidx.compose.ui.test.v2.runComposeUiTest
+import com.mooscles.screens.runComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize

@@ -8,7 +8,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.v2.runComposeUiTest
+import com.mooscles.designsystem.runComposeUiTest
 import com.mooscles.designsystem.tokens.MoosclesTiming
 import com.mooscles.designsystem.withTheme
 import kotlin.test.Test
