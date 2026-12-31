@@ -44,7 +44,7 @@ import androidx.compose.ui.test.performScrollToNode
 import com.mooscles.designsystem.components.ExerciseAddSetTag
 import com.mooscles.screens.workout.ActiveWorkoutTags
 import com.mooscles.screens.workout.exerciseFooterTag
-import androidx.compose.ui.test.v2.runComposeUiTest
+import com.mooscles.screens.runComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
@@ -273,18 +273,8 @@ class WorkoutAccessibilitySweepTest {
             println("SWEEP $state: ${combos.size} combinations x ${passes.size} passes, $buttonTexts button texts measured, ${failures.size} failing")
             assertTrue(failures.isEmpty(), "${failures.size} of ${combos.size} combinations fail:\n" + failures.joinToString("\n"))
         } finally {
-            releaseClock()
+            mainClock.autoAdvance = true
         }
-    }
-
-    /**
-     * Lets the stopped clock run and the screen settle. A frame still queued when the test ends is run
-     * by the teardown on the test thread, where its layout can collide with the main thread's and crash
-     * the run ("performMeasureAndLayout called during measure layout").
-     */
-    private fun ComposeUiTest.releaseClock() {
-        mainClock.autoAdvance = true
-        waitForIdle()
     }
 
     /**
@@ -526,7 +516,7 @@ class WorkoutAccessibilitySweepTest {
             // Nothing after the dock either, of what this test does not name.
             assertEquals(TimerDockTag, regionOf(order.last(), setOf(TimerDockTag)), "the dock is not read last: ${order.last().config}")
         } finally {
-            releaseClock()
+            mainClock.autoAdvance = true
         }
     }
 
